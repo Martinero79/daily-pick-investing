@@ -803,12 +803,9 @@ const COMPANIES = [
     subIndustry: "China Discount E-Commerce / Global Cross-Border (Temu)",
     tags: ["E-Commerce"],
     dateFeatured: "2026-08-30",
-    price: "$85.69",
-    score: "11 / 14",
-    martinero: 85,                    // Martinero Index (weighted 1-100 score, see About)
-    momentum: { status: "decelerating", recent: 9.6, prior: 58.9 },  // revenue growth, most recent FY vs prior FY (non-scored)
-    quarterYoY: { period: "Q2 2026", growth: 8.0 },  // latest reported quarter revenue YoY (non-scored, separate from annual trend)
-    blurb: "One of the strongest scorecards on this entire site — 11/14 criteria met, Martinero Index 85 — yet the stock is down nearly 30% over the past year. Pinduoduo has overtaken JD.com by domestic GMV, operating margin sits at 21.56%, ROIC-WACC spread is a huge 10.7 points, and net cash of $66.5B is worth more than half the market cap. The drag is Temu: the US ended its de minimis tariff exemption (May 2025) and the EU added its own per-item duty (Jul 2026), pushing Temu's global MAU down from ~525M to ~467M and cooling overall revenue growth from 89.68% (FY2023) to 9.65% (FY2025). ROIC missed this framework's 15% bar by just 0.08pt. Trades at 9.35x P/E against a 25.10x five-year average.",
+    price: "$87.42",
+    score: "12 / 14",
+    martinero: 87,
     file: "companies/pdd.html",
     personalNote: "PDD is the sharpest gap I've found yet between what the scorecard says and what the stock price says — 11 of 14 criteria met, a Martinero Index of 85, and the stock is still down almost 30% over the last year. The business itself is genuinely excellent: Pinduoduo has grown past JD.com domestically, the balance sheet carries more cash than half the market cap, and founder Colin Huang still holds nearly 32% of the company, the strongest founder alignment of any e-commerce name I've built. What's actually weighing on the stock is real, not sentiment-only — Temu lost its US tariff exemption, the EU just added its own duty on top, and Temu's user base has genuinely shrunk as the company retools its shipping model from direct-from-China to local warehousing. That's a real headwind to the growth story, not a made-up one. The ROIC miss is almost comically close — 14.92% against a 15% bar — which tells me this framework's binary cutoffs can occasionally punish a company for being a hair on the wrong side of an arbitrary line. Cheap for a real reason, or genuinely mispriced? I lean toward the latter, but I'd want to see Temu's MAU trend stabilize before calling this an obvious buy."
   },
@@ -955,12 +952,9 @@ const COMPANIES = [
     subIndustry: "Superconducting-Qubit Quantum Computing Hardware",
     tags: ["Speculative Growth", "Pre-Profit", "Quantum Computing"],
     dateFeatured: "2026-09-01",
-    price: "$9.62",
+    price: "$7.16",
     score: "2 / 14",
-    martinero: 43,                    // Martinero Index (weighted 1-100 score, see About)
-    momentum: { status: "decelerating", recent: -34.3, prior: -10.0 },  // revenue growth, most recent FY vs prior FY (non-scored)
-    quarterYoY: { period: "Q3 2026", growth: -27.5 },  // latest reported quarter revenue YoY (non-scored, separate from annual trend)
-    blurb: "The weakest of four quantum-computing names on this site's standard 14-criterion scorecard: revenue shrank over FY2021-FY2025 (-5.6% CAGR), operating losses have widened, and capex ran at roughly 2.6x revenue. Q2 2026 spiked on Novera shipments (+185% YoY), but Q3 2026 revenue fell back to $1.41M (-27.5% YoY) with a $33.2M operating loss, so the pattern is lumpy rather than a trend. The balance sheet still carries $436M in net cash from a large 2025 raise. Result: 2 of 14 criteria met, Martinero Index 43/100.",
+    martinero: 43,
     file: "companies/rigetti.html",
     personalNote: "Rigetti is the one company in this batch where the standard scorecard caught something I don't think I'd have seen otherwise: revenue actually went down over the FY2021-2025 window, even though the stock has had a wild multi-year run and just landed a $100M CHIPS Act letter of intent. That's a real, mechanical finding from plugging the same numbers into the same framework every other company here gets — exactly what a bespoke, gentler scorecard for early-stage names might have talked around. Q2 2026 looks like a genuine inflection (+185% YoY on actual system shipments), but one good quarter against a five-year decline is a start, not a trend. Of the four quantum names here, this is the one I'd want two or three more quarters of real growth from before taking the recent momentum at face value."
   },
@@ -2439,12 +2433,12 @@ const COMPANIES = [
     subIndustry: "Mass-Market Automakers",
     tags: ["Autos", "South Korea", "Captive Finance"],
     dateFeatured: "2026-10-06",
-    price: "₩348,000",
+    price: "₩295,500",
     score: "3 / 14",
     martinero: 31,
     momentum: { status: "steady", recent: 6.3, prior: 7.7 },
     quarterYoY: { period: "Q3 2026", growth: -3.4 },
-    blurb: "South Korea's largest carmaker (Hyundai and Genesis brands, 4.14M vehicles in 2025), with a captive finance arm and a roughly one-third stake in Kia. Revenue is at a record (FY2025 ₩186.3T, Q2 2026 +1.9% YoY), but operating profit is 24% below its FY2023 peak (6.2% margin) as tariffs, incentives and raw-material costs bite. The shares are about 56% below their 2026 high and trade at roughly twice their own five-year average trailing P/E.",
+    blurb: "South Korea's largest carmaker (Hyundai and Genesis brands, 4.14M vehicles in 2025), with a captive finance arm and a roughly one-third stake in Kia. Q3 2026 revenue fell 3.4% to ₩45.1T on strike-hit volume (-11.3%), while operating profit rose 5.5% to ₩2.68T (5.9% margin) off a tariff-depressed base. Management cut FY2026 guidance to a 5.5-6.5% margin and 4.0M units and held the ₩2,500 quarterly dividend. The shares are about 62% below their 2026 high and trade at roughly 1.8x their own five-year average trailing P/E.",
     file: "companies/hyundai-motor.html"
   },
   {
@@ -2490,12 +2484,12 @@ const COMPANIES = [
     subIndustry: "Premium Automakers",
     tags: ["Autos", "Premium", "Net Cash (Industrial)"],
     dateFeatured: "2026-10-06",
-    price: "€40.20",
+    price: "€38.69",
     score: "5 / 14",
-    martinero: 28,
+    martinero: 29,
     momentum: { status: "decelerating", recent: -9.2, prior: -4.5 },
-    quarterYoY: { period: "Q3 2026", growth: -4.4 },
-    blurb: "Stuttgart-based premium carmaker (Mercedes-Benz, AMG, Maybach, Sprinter vans) with a captive finance arm, and a pure-play cars and vans company since the Dec 2021 Daimler Truck spin-off. Group EBIT fell from €20.5B (FY2022) to €5.8B (FY2025) as China volumes, tariffs, FX and pricing weighed, but the industrial business holds about €30B of net cash and has cut its share count about 14% since FY2021. The stock trades near its 52-week low at about 7.6x trailing earnings.",
+    quarterYoY: { period: "Q3 2026", growth: -4.5 },
+    blurb: "Stuttgart-based premium carmaker (Mercedes-Benz, AMG, Maybach, Sprinter vans) with a captive finance arm, and a pure-play cars and vans company since the Dec 2021 Daimler Truck spin-off. Q3 2026 revenue fell 4.5% to €30.7B, adjusted Group EBIT fell 15% to €1.78B (Cars adjusted return on sales 2.5%) and 2026 guidance was cut again on China, but the industrial business still holds about €31B of net cash and has cut its share count about 14% since FY2021. The stock trades near its 52-week low at about 6.8x trailing earnings.",
     file: "companies/mercedes-benz.html"
   },
   {
@@ -2753,12 +2747,12 @@ const COMPANIES = [
     subIndustry: "Networking & Communications Equipment",
     tags: ["Networking", "AI Infrastructure", "Dividend", "Cybersecurity"],
     dateFeatured: "2026-10-08",
-    price: "$117.39",
+    price: "$90.64",
     score: "7 / 14",
-    martinero: 53,
+    martinero: 56,
     momentum: { status: "accelerating", recent: 11.8, prior: 5.3 },
-    quarterYoY: { period: "Q1 FY2027 (Oct 2026)", growth: 24.0 },
-    blurb: "Cisco is the largest Ethernet switch and enterprise networking vendor, with security, observability (Splunk, acquired 2024) and a $15B services business. Revenue grew 11.8% in FY2026 after a slow FY2022-26 (+5.3% a year), and AI infrastructure orders reached $9.3B. The shares trade at about 35x trailing earnings against a roughly 23x own five-year average.",
+    quarterYoY: { period: "Q1 FY2027 (Oct 2026)", growth: 24.4 },
+    blurb: "Cisco is the largest Ethernet switch and enterprise networking vendor, with security, observability (Splunk) and a $15B services business. Q1 FY2027 revenue was a record $18.5B (+24%), networking grew 43%, and FY2027 guidance was raised to $74.8-75.8B with about $9B of hyperscaler AI revenue expected. The shares fell about 30% from the June record to $90.64 despite the beat, and now trade at about 24x trailing earnings, close to the roughly 23x own FY22-26 average.",
     file: "companies/cisco.html"
   },
   {
@@ -2909,12 +2903,12 @@ const COMPANIES = [
     subIndustry: "Global Universal Banking",
     tags: ["Bank", "Global Banking", "Asia", "Wealth Management", "Dividend"],
     dateFeatured: "2026-10-25",
-    price: "1,352.00p",
+    price: "1,245.40p",
     score: "8 / 14",
     martinero: 56,
     momentum: { status: "accelerating", recent: 3.7, prior: -0.3 },
-    quarterYoY: { period: "Q3 2026", growth: 4.5 },
-    blurb: "HSBC is a London-headquartered global bank focused on Asia, the UK and international wholesale banking and trade finance. FY2025 revenue was about $68.3bn, with a net margin of about 30.9% and a cost/income ratio of about 53.4%. The share price ended 2021 at 448.65p and closed at 1,352.00p (£13.52) on Oct 23, 2026.",
+    quarterYoY: { period: "Q3 2026", growth: 6.0 },
+    blurb: "HSBC is a London-headquartered global bank focused on Asia, the UK and international wholesale banking and trade finance. Q3 2026 (reported Oct 27) brought profit before tax of $9.6bn (+32% reported, +10% excluding notable items), revenue of $18.6bn (+5%), a cost/income ratio of 47.4%, annualised RoTE of 17.7%, CET1 of 13.9% and a further buyback of up to $1bn. The share price ended 2021 at 448.65p and closed at 1,245.40p (£12.45) on Nov 26, 2026.",
     file: "companies/hsbc.html"
   },
   {
@@ -2926,12 +2920,12 @@ const COMPANIES = [
     subIndustry: "Diversified Banking, Insurance & Asset Management",
     tags: ["Bank", "Eurozone Banking", "Corporate & Investment Banking", "Insurance", "Dividend"],
     dateFeatured: "2026-10-25",
-    price: "€83.52",
+    price: "€90.64",
     score: "7 / 14",
-    martinero: 52,
+    martinero: 50,
     momentum: { status: "steady", recent: 4.8, prior: 6.8 },
     quarterYoY: { period: "Q3 2026", growth: 9.5 },
-    blurb: "BNP Paribas is France's largest bank and one of the two largest in the euro area by assets, with corporate and institutional banking, commercial and personal banking, and insurance and asset management. FY2025 reported net banking income was €51.2bn and net income group share €12.2bn, with RoTE of 11.6%, CET1 of 12.6% and cost/income of 61.2%. Q2 2026 net income of €4.3bn included an €858m one-off gain.",
+    blurb: "BNP Paribas is France's largest bank and one of the two largest in the euro area by assets, with corporate and institutional banking, commercial and personal banking, and insurance and asset management. Q3 2026 revenues were €13.76bn (+9.5% YoY) and net income group share €3.46bn (+13.5%), with a 58.3% cost/income ratio and CET1 of 12.9% (including ~15bp for the Athlon acquisition). The 9M 2026 RoTE of 13.2% includes one-off gains, and a €1.3bn buyback was launched in November 2026.",
     file: "companies/bnp-paribas.html"
   },
   {
@@ -2943,12 +2937,12 @@ const COMPANIES = [
     subIndustry: "Retail & Commercial Banking",
     tags: ["Bank", "Retail Banking", "Spain", "Latin America", "Dividend"],
     dateFeatured: "2026-10-25",
-    price: "€11.51",
+    price: "€10.44",
     score: "7 / 14",
-    martinero: 55,
+    martinero: 54,
     momentum: { status: "decelerating", recent: -2.0, prior: 10.5 },
-    quarterYoY: { period: "Q3 2026", growth: 12.0 },
-    blurb: "Banco Santander is Spain's largest bank by assets, with retail and commercial banking in Spain, the UK, Brazil, Mexico and the US. FY2025 reported total income was €62.4bn and attributable profit €14.1bn, with RoTE of 16.3% and an efficiency ratio of 41.2%. H1 2026 profit of €9.0bn included a €1.9bn net gain on the Santander Bank Polska sale, and the Webster acquisition closed on Aug 20, 2026.",
+    quarterYoY: { period: "Q3 2026", growth: 8.8 },
+    blurb: "Banco Santander is Spain's largest bank by assets, with retail and commercial banking in Spain, the UK, Brazil, Mexico and the US. FY2025 reported total income was €62.4bn and attributable profit €14.1bn, with RoTE of 16.3% and an efficiency ratio of 41.2%. Q3 2026 was the first quarter to include both TSB and Webster (closed Aug 20, 2026): 9M underlying profit was a record €11.2bn (+14% in constant euros), efficiency 42.6% and CET1 12.7% after Webster.",
     file: "companies/banco-santander.html"
   },
   {
@@ -2977,12 +2971,12 @@ const COMPANIES = [
     subIndustry: "Diversified Banks",
     tags: ["G-SIB", "Netherlands", "Retail Banking"],
     dateFeatured: "2026-10-25",
-    price: "€29.04",
+    price: "€26.84",
     score: "8 / 14",
     martinero: 58,
     momentum: { status: "accelerating", recent: 1.9, prior: -1.7 },
     quarterYoY: { period: "Q3 2026", growth: 5.6 },
-    blurb: "One of Europe's largest retail and wholesale banks, with a 13.6% ROTE, a 13.1% CET1 ratio and capital returns of about 107% of FY25 profit that have cut the share count ~23% since FY21. Income and net result CAGRs of ~5.6% and ~7.3% miss the 15% growth bar, and the stock now trades well above its own FY21-FY25 P/E and P/B averages.",
+    blurb: "One of Europe's largest retail and wholesale banks, with a 16.3% ROTE in Q3 2026 (FY25: 13.6%), a 13.3% CET1 ratio and capital returns of about 107% of FY25 profit that have cut the share count ~23% since FY21. Q3 net result was €1.85bn (+3.5% YoY, below consensus) on income up 5.6%, and ING announced a further €1.9bn distribution. Income and net result CAGRs of ~5.6% and ~7.3% miss the 15% growth bar, and the stock still trades above its own FY21-FY25 P/E and P/B averages.",
     file: "companies/ing-groep.html"
   },
   {
@@ -3217,12 +3211,12 @@ const COMPANIES = [
     subIndustry: "Integrated Oil & Gas",
     tags: ["Oil & Gas", "Energy", "LNG", "Dividend", "Cyclical", "Europe"],
     dateFeatured: "2026-10-27",
-    price: "€83.00",
+    price: "€78.36",
     score: "3 / 14",
-    martinero: 28,
+    martinero: 31,
     momentum: { status: "accelerating", recent: -6.8, prior: -10.7 },
     quarterYoY: { period: "Q3 2026", growth: 40.5 },
-    blurb: "French integrated energy major with a large LNG business, refining and marketing, and a growing integrated-power segment. FY2021-25 revenue, EBIT and FCF are flat to falling after the 2022 price spike, but leverage is modest and the share count is down about 15%. Q3 2026 revenue rose 40.5% year on year and reported net income reached $8.26B ($9.10B adjusted) with Brent above $100, so current earnings sit at a cycle high.",
+    blurb: "French integrated energy major with a large LNG business, refining and marketing, and a growing integrated-power segment. FY2021-25 revenue, EBIT and FCF are flat to falling after the 2022 price spike, but leverage is modest and the share count is down about 15%. Q3 2026 revenue rose 40.5% year on year, with reported net income of $8.26B ($9.10B adjusted) and Brent above $100, so current earnings sit at a cycle high. The company kept its €0.90 interim dividend and announced $2.5B of buybacks for each of Q4 2026 and Q1 2027.",
     file: "companies/totalenergies.html"
   },
   {
@@ -3234,12 +3228,12 @@ const COMPANIES = [
     subIndustry: "Integrated Oil & Gas",
     tags: ["Oil & Gas", "Energy", "UK", "Dividend", "Turnaround", "Cyclical"],
     dateFeatured: "2026-10-27",
-    price: "612.7p",
+    price: "549.8p",
     score: "3 / 14",
     martinero: 34,
     momentum: { status: "accelerating", recent: 0.1, prior: -10.1 },
-    quarterYoY: { period: "Q3 2026", growth: 45.6 },
-    blurb: "BP is a UK integrated oil and gas major in the middle of a strategy reset: it pivoted back to oil and gas, is selling assets (including 65% of Castrol), and has kept the buyback suspended since Feb 2026 while holding the dividend at 8.66 cents a share. Q3 2026 revenue was about $69.9B (+45.6% YoY); BP's underlying profit was $8.5B on a refining-margin windfall, but about $4B of impairments cut reported profit to $4.7B, and net debt fell to $13.9B. Margins on the reported basis are thin and growth is low, but leverage is now moderate and the share count is down about 24% in five years.",
+    quarterYoY: { period: "Q3 2026", growth: 41.3 },
+    blurb: "BP is a UK integrated oil and gas major in the middle of a strategy reset: it pivoted back to oil and gas, is selling assets (Castrol sale reportedly completed 2 Nov), and has kept the buyback suspended since Feb 2026 while holding the dividend at 8.66 cents a share. Q3 2026 revenue was $68.4B (+41.3% YoY); underlying RC profit was $8.5B on much stronger refining margins, but $4.0B of post-tax impairments held reported profit to $4.7B, and net debt fell $8.4B to $13.9B. Margins on the reported basis are thin and growth is low, but leverage is moderate and the share count is down about 24% in five years.",
     file: "companies/bp.html"
   },
   {
@@ -3251,12 +3245,12 @@ const COMPANIES = [
     subIndustry: "Integrated Oil & Gas",
     tags: ["Oil & Gas", "Europe", "State-Owned", "Natural Gas", "Dividend"],
     dateFeatured: "2026-10-27",
-    price: "NOK 440.50",
-    score: "4 / 14",
-    martinero: 33,
+    price: "NOK 383.70",
+    score: "5 / 14",
+    martinero: 37,
     momentum: { status: "accelerating", recent: 3.2, prior: -4.1 },
-    quarterYoY: { period: "Q3 2026", growth: 27.4 },
-    blurb: "Norway's state-controlled energy major (state owns about 67%) and Europe's largest pipeline gas supplier. FY2025 EBIT margin was 25.0% with low net debt, but EBIT and free cash flow have fallen since the FY2022 gas-crisis peak while capex has risen. The share count is down about 26% in five years through buybacks.",
+    quarterYoY: { period: "Q3 2026", growth: 26.6 },
+    blurb: "Norway's state-controlled energy major (state owns about 67%) and Europe's largest pipeline gas supplier. Q3 2026 adjusted operating income was $12.35B (about double a year earlier) on higher oil and gas prices, with a $0.39 dividend and a fourth buyback tranche of up to $1.125B. FY2025 EBIT and free cash flow are still well below the FY2022 peak with capex higher, but net debt has fallen to about $5.7B and the P/E is back near its five-year average on spike-level earnings.",
     file: "companies/equinor.html"
   },
   {
@@ -3285,12 +3279,12 @@ const COMPANIES = [
     subIndustry: "Oil & Gas Exploration & Production",
     tags: ["Oil & Gas", "E&P", "Pure-play", "Cyclical", "Dividend"],
     dateFeatured: "2026-10-27",
-    price: "$147.96",
+    price: "$135.02",
     score: "5 / 14",
-    martinero: 37,
+    martinero: 41,
     momentum: { status: "accelerating", recent: 6.8, prior: -2.4 },
-    quarterYoY: { period: "Q3 2026", growth: 29.2 },
-    blurb: "ConocoPhillips is the largest independent, pure-play oil and gas producer, with no refining since the 2012 Phillips 66 spin-off. It closed the all-stock Marathon Oil acquisition in Nov 2024. FY2025 revenue was $60.3B with a 20.9% operating margin, and Q2 2026 revenue rose 35.5% YoY as oil prices surged.",
+    quarterYoY: { period: "Q3 2026", growth: 29.3 },
+    blurb: "ConocoPhillips is the largest independent, pure-play oil and gas producer, with no refining since the 2012 Phillips 66 spin-off. In Q3 2026 revenue rose 29.3% YoY to $19.9B on higher prices. Adjusted earnings were $3.92B ($3.27 per share), it returned $3.4B to shareholders, and it raised the quarterly dividend 11% to $0.93.",
     file: "companies/conocophillips.html"
   },
   {
@@ -3374,12 +3368,12 @@ const COMPANIES = [
     subIndustry: "Analog & Mixed-Signal Semiconductors",
     tags: ["Semiconductors", "Analog", "Industrial", "Automotive", "Dividend growth"],
     dateFeatured: "2026-11-01",
-    price: "$417.11",
-    score: "8 / 14",
-    martinero: 58,
-    momentum: { status: "accelerating", recent: 16.9, prior: -23.4 },
-    quarterYoY: { period: "Q3 FY2026 (Aug 2026)", growth: 39.6 },
-    blurb: "Analog Devices designs and manufactures analog, mixed-signal and power chips used in industrial, automotive, communications and data-centre equipment. Q3 FY26 revenue was $4.02B (+39.6% YoY) with a 39.5% GAAP operating margin, as the cyclical recovery from the FY2024 trough accelerated. The balance sheet is low-leverage (~1.0x net debt/EBITDA), but the trailing GAAP P/E of ~49.5x is above its own five-year average.",
+    price: "$333.11",
+    score: "9 / 14",
+    martinero: 61,
+    momentum: { status: "accelerating", recent: 37.7, prior: 16.9 },
+    quarterYoY: { period: "Q4 FY2026", growth: 42.2 },
+    blurb: "Analog Devices designs and manufactures analog, mixed-signal and power chips used in industrial, automotive, communications and data-centre equipment. Q4 FY2026 revenue was $4.37B (+42.2% YoY) with a 42.7% GAAP operating margin, and FY2026 revenue reached a record $15.18B (+37.7%). The shares fell 17% on results day and closed at $333.11 on 25 Nov, about 32.6x trailing GAAP earnings and below their own five-year average of roughly 42x.",
     file: "companies/analog-devices.html"
   },
 
@@ -3500,12 +3494,12 @@ const COMPANIES = [
     subIndustry: "Aerospace Components & Aftermarket",
     tags: ["Aerospace & Defense", "Aftermarket", "Proprietary Parts", "High Leverage", "Negative Equity"],
     dateFeatured: "2026-11-01",
-    price: "$1,146.81",
+    price: "$1,150.73",
     score: "10 / 14",
-    martinero: 69,
-    momentum: { status: "decelerating", recent: 11.2, prior: 20.6 },
+    martinero: 68,
+    momentum: { status: "accelerating", recent: 19.6, prior: 11.2 },
     quarterYoY: { period: "Q4 FY2026 (Sep 2026)", growth: 22.6 },
-    blurb: "TransDigm makes proprietary, mostly sole-source aircraft components and sells them to commercial OEMs, the commercial aftermarket and defense. FY2025 revenue was $8.83bn at a 47.6% GAAP operating margin. Q3 FY2026 revenue grew 22.5% (13% organic) and guidance was raised. It runs about 5.8x net debt/EBITDA and a $9.8bn stockholders' deficit, funded by debt-financed special dividends and buybacks.",
+    blurb: "TransDigm makes proprietary, mostly sole-source aircraft components and sells them to commercial OEMs, the commercial aftermarket and defense. FY2026 revenue was $10.56bn (+19.6%, 11% organic) at a 46.5% GAAP operating margin, and Q4 revenue grew 22.6%; FY2027 guidance is $11.95-12.15bn of sales (+14% at the midpoint). It runs about 5.9x net debt/EBITDA and a $10.0bn stockholders' deficit, funded by debt-financed special dividends and buybacks, with a record $2.8bn of buybacks in FY2026.",
     file: "companies/transdigm.html"
   },
 
@@ -3993,6 +3987,42 @@ const COMPANIES = [
     quarterYoY: { period: "Q2 FY2027", growth: 29.9 },
     blurb: "Samsara sells a subscription Connected Operations Platform (fleet telematics, AI dashcams and video safety, equipment and asset monitoring, IoT sensors) to transportation, construction, field services, utilities and other physical-operations customers. ARR reached $2.125B (+30%) in Q2 FY2027, and the company has been GAAP net profitable for four straight quarters, though GAAP operating margin is only about 1%. The founders control about 78% of votes through ten-vote Class B shares.",
     file: "companies/samsara.html"
+  },
+
+  {
+    slug: "symbotic",
+    name: "Symbotic Inc.",
+    ticker: "Nasdaq: SYM",
+    sector: "Industrials",
+    industry: "Machinery & Automation",
+    subIndustry: "Warehouse Automation & Robotics",
+    tags: ["Warehouse Automation","Robotics","AI","Founder-Controlled","Customer Concentration"],
+    dateFeatured: "2026-11-27",
+    price: "$38.02",
+    score: "6 / 14",
+    martinero: 62,
+    momentum: { status: "steady", recent: 24.8, prior: 25.7 },
+    quarterYoY: { period: "Q4 FY2026", growth: 25.7 },
+    blurb: "Symbotic sells AI-enabled robotic warehouse systems, software and services, mainly to Walmart (about 87% of FY2026 revenue). FY2026 revenue was $2.8B (+25%), with a first full year of GAAP net income ($133M) and a $22.3B backlog. Cash is $2.0B, but $1.9B of deferred revenue (customer deposits) sits against it.",
+    file: "companies/symbotic.html"
+  },
+
+  {
+    slug: "cloudflare",
+    name: "Cloudflare, Inc.",
+    ticker: "NYSE: NET",
+    sector: "Technology",
+    industry: "Software",
+    subIndustry: "Edge Cloud / Network Security & Developer Platform",
+    tags: ["Software","Cybersecurity","Edge cloud","AI inference","Founder-led","Dual-class"],
+    dateFeatured: "2026-12-01",
+    price: "$331.28",
+    score: "4 / 14",
+    martinero: 40,
+    momentum: { status: "steady", recent: 29.8, prior: 28.8 },
+    quarterYoY: { period: "Q3 2026", growth: 39.2 },
+    blurb: "Cloudflare runs a global edge network and sells application security, Zero Trust and a developer platform (Workers, AI inference). Q3 2026 revenue grew 39% to $782.5M, the fastest in nearly four years, with a record 17.5% non-GAAP operating margin but a GAAP operating loss of 8.7% and gross margin down to 71.2%. Co-founders Prince and Zatlyn control the vote through ten-vote Class B shares, and the stock trades at about 43x trailing sales.",
+    file: "companies/cloudflare.html"
   },
 
   // Add the next company below this line, as a new {...} block ⬇
