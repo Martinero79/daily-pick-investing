@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Rheinmetall AG — Investment Case Dashboard</title>
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="alternate icon" href="../favicon.ico">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Not Your Financial Advisor">
+<meta property="og:url" content="https://notyourfinancialadvisor.com/companies/rheinmetall.html">
+<meta property="og:title" content="Rheinmetall AG — Investment Case Dashboard">
+<meta property="og:description" content="Personal, fixed-checklist investment research dashboards covering 60+ companies. Not financial advice.">
+<meta property="og:image" content="https://notyourfinancialadvisor.com/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Rheinmetall AG — Investment Case Dashboard">
+<meta name="twitter:description" content="Personal, fixed-checklist investment research dashboards covering 60+ companies. Not financial advice.">
+<meta name="twitter:image" content="https://notyourfinancialadvisor.com/assets/og-image.png">
+<style>
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; }
+body { margin:0; background:#0a0e1a; color:#e2e8f0; font-family: 'Segoe UI', Arial, sans-serif; }
+.page { width: 210mm; height: 297mm; padding: 11mm 13mm; background: #0a0e1a; position: relative; overflow: hidden; page-break-after: always; }
+.page:last-child { page-break-after: auto; }
+.page{ margin:0 auto; }
+@media screen{ .page{ width:min(1100px, 94vw); } }
+@media print{ .page{ width:210mm !important; margin:0 !important; } }
+.eyebrow { color:#2dd4bf; font-size:11px; font-weight:700; letter-spacing:1.3px; text-transform:uppercase; margin-bottom:6px; }
+h1 { color:#f8fafc; font-size:26px; margin:0 0 10px 0; font-weight:700; }
+.badges { display:flex; gap:6px; margin-bottom:12px; flex-wrap:wrap; }
+.badge { background:#141b2e; border:1px solid #263049; border-radius:6px; padding:4px 10px; font-size:12px; color:#cbd5e1; }
+.badge.warn { background:#2a2110; border:1px solid #6b4a10; color:#fbbf24; font-weight:600; }
+.price { font-size:30px; font-weight:700; color:#f8fafc; margin:2px 0 0 0; }
+.price-sub { color:#7c8aa5; font-size:12px; margin-bottom:14px; }
+.metrics-row { display:flex; gap:10px; margin-bottom:12px; }
+.mcard { flex:1; background:#111827; border:1px solid #232c42; border-radius:10px; padding:12px 13px; }
+.mcard .label { font-size:11px; letter-spacing:0.8px; color:#7c8aa5; text-transform:uppercase; font-weight:700; margin-bottom:6px; }
+.mcard .val { font-size:20px; font-weight:700; color:#f8fafc; line-height:1.15; }
+.mcard .val.green { color:#34d399; } .mcard .val.red { color:#f87171; }
+.mcard .sub { font-size:11.5px; color:#7c8aa5; margin-top:4px; }
+.mcard .note { font-size:10.5px; color:#64748b; margin-top:6px; line-height:1.35; }
+.summary-card { background:#111827; border:1px solid #232c42; border-radius:10px; padding:14px 16px; margin-bottom:12px; display:flex; align-items:center; gap:18px; }
+.summary-legend { flex:1; font-size:12.5px; color:#cbd5e1; line-height:1.75; }
+.dot { display:inline-block; width:9px; height:9px; border-radius:50%; margin-right:7px; }
+.narrative { font-size:13px; color:#cbd5e1; line-height:1.65; margin-bottom:10px; }
+.callout { border-left:3px solid #f59e0b; background:#1a1710; border-radius:6px; padding:10px 13px; font-size:12.5px; color:#d6d3c4; line-height:1.55; }
+.callout b { color:#fbbf24; }
+.callout.blue { border-left-color:#3b82f6; background:#0f1a2e; color:#cfe0f5; } .callout.blue b { color:#60a5fa; }
+.callout.gray { border-left-color:#475569; background:#12151f; color:#cbd5e1; }
+.bignum-corner { position:absolute; right:13mm; bottom:9mm; font-size:15px; font-weight:700; color:#1c2438; letter-spacing:1px; }
+.sec-head { display:flex; align-items:center; gap:9px; margin-bottom:5px; }
+.sec-num { width:22px; height:22px; border-radius:50%; background:#2dd4bf; color:#052e2a; font-weight:700; font-size:13px; display:flex; align-items:center; justify-content:center; }
+.sec-title { font-size:18px; font-weight:700; color:#f8fafc; }
+.sec-sub { font-size:12px; color:#7c8aa5; margin:0 0 9px 31px; line-height:1.4; }
+.chart-card { background:#111827; border:1px solid #232c42; border-radius:10px; padding:10px 14px; margin-bottom:7px; }
+.chart-title { font-size:13.5px; font-weight:700; color:#f1f5f9; margin-bottom:2px; }
+.chart-sub { font-size:11.5px; color:#7c8aa5; margin-bottom:4px; line-height:1.35; }
+.legend-row { display:flex; gap:14px; margin-bottom:3px; font-size:11.5px; color:#94a3b8; flex-wrap:wrap; }
+.legend-row .dot { width:8px; height:8px; }
+.chart-card svg { width:100%; display:block; }
+.cagr-row { display:flex; gap:10px; margin-bottom:10px; }
+.cagr-card { flex:1; background:#111827; border:1px solid #232c42; border-radius:10px; padding:11px 13px; }
+.cagr-card .label { font-size:11px; letter-spacing:0.8px; color:#7c8aa5; text-transform:uppercase; font-weight:700; margin-bottom:5px; }
+.cagr-card .val { font-size:19px; font-weight:700; }
+.cagr-card .sub { font-size:11.5px; color:#7c8aa5; margin-top:3px; }
+table.datatable { width:100%; border-collapse:collapse; font-size:12px; }
+table.datatable th { text-align:left; color:#5eead4; font-size:11px; letter-spacing:0.6px; text-transform:uppercase; padding:6px 8px; border-bottom:1px solid #263049; font-weight:700; }
+table.datatable td { padding:6px 8px; border-bottom:1px solid #1a2236; color:#dbe4f0; }
+table.datatable tr:last-child td { border-bottom:none; }
+.criteria-table th, .criteria-table td { font-size:12px; }
+.status-pill { font-weight:700; font-size:10.5px; padding:2px 8px; border-radius:5px; display:inline-block; }
+.status-met { background:#0d2b20; color:#34d399; } .status-not { background:#301414; color:#f87171; } .status-score { background:#2a2110; color:#fbbf24; }
+.two-col { display:flex; gap:10px; margin-top:10px; }
+.info-box { flex:1; background:#111827; border:1px solid #232c42; border-radius:10px; padding:11px 13px; }
+.info-box .title { font-size:12.5px; font-weight:700; margin-bottom:6px; letter-spacing:0.4px; text-transform:uppercase; }
+.info-box.working .title { color:#34d399; } .info-box.watch .title { color:#f87171; }
+.info-box p { font-size:12px; color:#cbd5e1; line-height:1.55; margin:0; }
+.footer-note { font-size:10.5px; color:#5b6b85; line-height:1.5; margin-top:10px; text-align:center; } .footer-note b { color:#8a97ad; }
+.headline-box { background:#0f1a2e; border:1px solid #24406b; border-radius:10px; padding:10px 14px; margin-bottom:8px; }
+.headline-box .title { color:#60a5fa; font-size:13.5px; font-weight:700; margin-bottom:5px; } .headline-box p { font-size:12px; color:#cfe0f5; line-height:1.6; margin:0; }
+.ownership-row { display:flex; align-items:center; gap:22px; }
+.ownership-legend div { font-size:12.5px; color:#cbd5e1; margin-bottom:8px; }
+@media screen{ .page{ width:min(1100px, 94vw); } }
+.personal-note { background:#151024; border:1px solid #3b2a5c; border-radius:10px; padding:12px 15px; margin-bottom:10px; }
+.personal-note .title { color:#c4b5fd; font-size:13px; font-weight:700; margin-bottom:6px; }
+.personal-note p { font-size:12px; color:#dcd6ee; line-height:1.6; margin:0 0 7px 0; }
+.personal-note p:last-child { margin-bottom:0; }
+@media screen{ .page{ height:auto !important; overflow:visible !important; } }
+
+.callout.green { border-left-color:#22c55e; background:#0f1a10; color:#d4f5d8; } .callout.green b { color:#4ade80; }
+.callout.red { border-left-color:#ef4444; background:#1f0f0f; color:#f5d4d4; } .callout.red b { color:#f87171; }
+.badge.star { background:#241a05; border:1px solid #92650f; color:#fcd34d; font-weight:700; }
+.status-na { background:#1a2030; color:#94a3b8; }
+.status-part { background:#2a2110; color:#fbbf24; }
+.mini { width:100%; border-collapse:collapse; font-size:12px; margin-top:6px; }
+.mini th { text-align:left; color:#5eead4; font-size:11px; padding:5px 8px; border-bottom:1px solid #263049; text-transform:uppercase; letter-spacing:0.5px; }
+.mini td { padding:5px 8px; border-bottom:1px solid #1a2236; color:#dbe4f0; }
+</style>
+</head>
+<body>
+
+<!-- ============ PAGE 1 — COVER / SUMMARY ============ -->
+<div class="page">
+  <div class="eyebrow">Investment Case Dashboard &middot; Industrials / Aerospace &amp; Defense</div>
+  <h1>Rheinmetall AG</h1>
+  <div class="badges">
+    <div class="badge">Xetra: RHM</div>
+    <div class="badge">FY = Calendar Year</div>
+    <div class="badge">HQ: D&uuml;sseldorf, Germany</div>
+    <div class="badge">Reports &amp; trades in EUR</div>
+    <div class="badge">CEO: Armin Papperger</div>
+    <div class="badge warn">&minus;50% in 2026 and &asymp;61% below the 2025 peak &mdash; guidance cut twice in 2026; 2030 sales target reset to &euro;33&ndash;37B on Nov 27</div>
+    <div class="badge star">Tenbagger-pitch test: starting size fails; revenue acceleration, ROIC and dilution partial; profitability and P/S pass (see Section 5). Research only, not a recommendation.</div>
+  </div>
+
+  <div class="price">€784.80</div>
+  <div class="price-sub">Nov 30, 2026 close (Xetra, EUR; the month-end close shown by boerse.de; the Dec 1 close could not be verified) &middot; Market cap &asymp; €36.1B (46.0M shares issued at Dec 31, 2025 &times; €784.80; share count not re-verified since) &middot; 52-wk range €679.90 &ndash; €1,931.00 (intraday, boerse.de); all-time intraday high €1,993.50 in 2025 &middot; 2026 change -49.7% (from the €1,561.00 Dec 31, 2025 Xetra close) &middot; Analyst consensus: not verified after the Nov 27 capital markets day (a May 2026 S&amp;P Global consensus of Strong Buy with a mean target near €1,911 is stale and should not be relied on) &middot; Latest reported: Q3 2026 (quarterly statement of Nov 5, 2026)</div>
+  <div style="font-size:10.5px;color:#7c8aa5;margin-bottom:8px;"><b style="color:#94a3b8;">Main competitors (listed):</b> Hensoldt (Xetra: HAG; sensors and radar), Thales (Euronext Paris: HO; electronics, air defence), Leonardo (Borsa Italiana: LDO; helicopters, electronics, vehicles), BAE Systems (LSE: BA.; land, ammunition, naval, air), Saab (Nasdaq Stockholm: SAAB B; air defence, naval, ammunition) and Renk (Xetra: R3NK; tank drives); KNDS (private, Franco-German; Leopard 2, Boxer partner and rival in land systems). Related dashboards on this site: <a href="airbus.html" style="color:#5eead4;">Airbus</a> (defence and space), <a href="rolls-royce.html" style="color:#5eead4;">Rolls-Royce</a> (defence engines and power), <a href="ge-aerospace.html" style="color:#5eead4;">GE Aerospace</a>, <a href="heico.html" style="color:#5eead4;">HEICO</a> and <a href="transdigm.html" style="color:#5eead4;">TransDigm</a> (aerospace and defence components), <a href="palantir.html" style="color:#5eead4;">Palantir</a> (defence software). Hensoldt, Thales, Leonardo, BAE, Saab and Renk do not have dashboards here yet.</div>
+  <div class="callout gray" style="margin-bottom:12px;"><b style="color:#94a3b8;">Definition note:</b> all figures are euros from Rheinmetall's own releases (Q3 2026 statement Nov 5, 2026; FY2025 results Mar 11, 2026; FY2023 and FY2022 releases). &ldquo;Operating result&rdquo; is Rheinmetall's EBIT before special items (and before purchase price allocations); Rheinmetall does not report a gross profit line (costs are shown by nature), so the margin-stability criterion uses the operating margin as a proxy. &ldquo;Operating free cash flow&rdquo; is Rheinmetall's own measure (before interest and tax) and is not the same as operating cash flow minus capex; it is swung by customer prepayments and inventory. <b>Basis break:</b> since the FY2025 report the automotive business (Power Systems, up for sale) is shown as discontinued operations and FY2024 was restated (FY2024 sales &euro;7,715M restated, about &euro;9.8B as first reported); FY2021&ndash;FY2023 below are as originally reported and still include automotive, so the five-year growth rates mix two bases and the true defence-only growth was faster. Where an item is a site estimate or from a third party, it is labelled.</div>
+
+  <div class="metrics-row">
+    <div class="mcard">
+      <div class="label">Revenue (FY2025)</div>
+      <div class="val">€9.9B</div>
+      <div class="sub green" style="color:#34d399;">+28.8% YoY (restated, continuing)</div>
+      <div class="note">FY2026 guide cut to about &euro;13.2B (+33%) from &euro;14.0&ndash;14.5B in March. Q3 2026 sales &euro;3.15B, +36% YoY; nine months &euro;8.4B, +38%. The as-reported FY2021&ndash;25 CAGR is +15.1% on a mixed basis.</div>
+    </div>
+    <div class="mcard">
+      <div class="label">Operating margin</div>
+      <div class="val" style="color:#34d399;">18.5%</div>
+      <div class="sub">FY2025; 16.0% in 9M 2026; FY2026 guide about 18.5%</div>
+      <div class="note">Up from 10.5% in FY2021 and 12.0% in FY2022. Margin guide was cut from about 19% in November. Management's 2030 aim is about 20%.</div>
+    </div>
+    <div class="mcard">
+      <div class="label">ROIC vs Est. WACC</div>
+      <div class="val" style="color:#fbbf24;">~14% vs ~8.5%</div>
+      <div class="sub">Site estimate, not company-reported</div>
+      <div class="note">After-tax operating result (25% tax) over roughly &euro;9&ndash;10B of equity plus net debt; WACC is an assumption. Capital base is growing fast with capacity build-out and the NVL acquisition.</div>
+    </div>
+    <div class="mcard">
+      <div class="label">Net financial debt / EBITDA</div>
+      <div class="val" style="color:#fbbf24;">~1.3x</div>
+      <div class="sub">&euro;2.7B net debt (Jun 30, 2026) over FY2025 EBITDA</div>
+      <div class="note">EBITDA of about &euro;2.0B is third-party (S&amp;P Global); net debt is the H1 2026 figure for continuing operations (&euro;1.66B a year earlier). Equity ratio fell to 28.3% at Sep 30, 2026. Q3 net debt not verified.</div>
+    </div>
+    <div class="mcard" style="border-color:#4c1d95;">
+      <div class="label" style="color:#a78bfa;">Martinero Index</div>
+      <div class="val" style="color:#c4b5fd;">66/100</div>
+      <div class="sub">Weighted score (see About)</div>
+      <div class="note">Strong growth and margin trend, but cash conversion is weak in the ramp, entry multiple is not cheap versus its own history, dilution and capex are not met, and several inputs are estimates.</div>
+    </div>
+  </div>
+
+  <div class="summary-card">
+    <svg width="120" height="120" viewBox="0 0 120 120">
+      <circle cx="60" cy="60" r="50" fill="none" stroke="#1a2236" stroke-width="18"/>
+      <circle cx="60" cy="60" r="50" fill="none" stroke="#34d399" stroke-width="18" stroke-dasharray="157.1 314.16" stroke-dashoffset="0" transform="rotate(-90 60 60)"/>
+      <circle cx="60" cy="60" r="50" fill="none" stroke="#f87171" stroke-width="18" stroke-dasharray="157.1 314.16" stroke-dashoffset="-157.1" transform="rotate(-90 60 60)"/>
+      <text x="60" y="56" text-anchor="middle" font-size="20" font-weight="700" fill="#f8fafc">7/14</text>
+      <text x="60" y="72" text-anchor="middle" font-size="8" fill="#7c8aa5">fully met</text>
+    </svg>
+    <div class="summary-legend">
+      <div><span class="dot" style="background:#34d399;"></span><b>7 criteria fully met</b> &mdash; revenue CAGR (+15.1%, on a mixed basis), EBIT CAGR, FCF CAGR, market position (a top European land and ammunition player), ROIC above WACC (estimate), net debt/EBITDA under 2x, and margin stability (operating margin up 6.5pp in three years)</div>
+      <div><span class="dot" style="background:#f87171;"></span><b>7 not met</b> &mdash; operating margin below 20%, market concentration (national champions, moderate), FCF conversion (66% in FY2025, only about 13% over the last twelve months), entry multiple (about 2% above own average), share count (+5.6% since 2021), insider ownership (no verified block) and capex intensity (8&ndash;9% of sales in 2026)</div>
+    </div>
+  </div>
+
+  <div class="narrative">
+    Rheinmetall AG (D&uuml;sseldorf; DAX and EURO STOXX 50 member) is Germany's largest defence group and has moved from an automotive-and-defence conglomerate to a pure defence business. Since January 2026 it reports five segments: Vehicle Systems (wheeled and tracked vehicles, trucks), Weapon and Ammunition (artillery, tank and medium-calibre ammunition, the most profitable segment at 23&ndash;29% margin), Air Defence (Skyranger and Skynex), Digital Systems (digitalisation, soldier systems, satellites, drones) and, since the end-February 2026 acquisition of NVL (L&uuml;rssen naval yards), Naval Systems. The civilian Power Systems business is being divested and is reported as discontinued. Sales reached &euro;9.9B in FY2025 (+28.8%) with an operating margin of 18.5%, and the order backlog (including signed framework agreements) is a record &euro;78.0B at Sep 30, 2026, about 6.4 times trailing sales. The share price tells a different story from the fundamentals: from &euro;83 at the end of 2021 it rose to a peak of about &euro;1,994 in 2025, then lost roughly half of its value in 2026 as guidance was cut twice, the F126 frigate contract was lost, the large Arminius vehicle contract slipped into 2027, cash flow turned sharply negative on inventory build-up, and the 2030 sales target was reset. The stock has not stagnated: it has fallen about 50% this year and still stands at 9.4 times its Dec 2021 close.
+  </div>
+
+  <div class="callout">
+    <b>Three distortions to keep in mind:</b> (1) <b>Basis break:</b> FY2021&ndash;23 include the automotive business; FY2024&ndash;25 exclude it, so growth and margin comparisons across the break are indicative only. (2) <b>Cash timing:</b> operating free cash flow is dominated by customer prepayments and inventory: &euro;1,218M in FY2025 (helped by higher-than-expected customer payments) but &minus;&euro;1,698M in the first nine months of 2026 after &minus;&euro;798M a year earlier. (3) <b>Government dependence:</b> 41.3% of nine-month 2026 sales came from Germany and 93% of the backlog is NATO-related, so budgets, political decisions and contract signing dates drive the numbers more than demand does. Rheinmetall's &ldquo;Nomination&rdquo; and &ldquo;Backlog&rdquo; include signed framework agreements (about 30% of the backlog is not yet a fixed order), which is broader than a classic order book.
+  </div>
+
+  <div class="bignum-corner">RHM</div>
+</div>
+
+<!-- ============ PAGE 2 — FIVE-YEAR ANNUAL FINANCIALS ============ -->
+<div class="page">
+  <div class="sec-head"><div class="sec-num">1</div><div class="sec-title">Five-Year Financial Trajectory (FY2021&ndash;FY2025 + TTM)</div></div>
+  <div class="sec-sub">FY2021-FY2025, &euro; millions as reported by Rheinmetall (Op. result = EBIT before special items; Op. FCF = Rheinmetall's operating free cash flow). FY2021&ndash;23 are as originally reported including automotive; FY2024&ndash;25 are continuing operations (IFRS 5 restated).</div>
+
+  <div class="chart-card">
+    <div class="chart-title">Revenue, Operating Result &amp; Operating Free Cash Flow &mdash; Annual (&euro;m)</div>
+    <div class="chart-sub">Sales have risen every year and the step from FY2023 to FY2024 is partly a basis effect (automotive removed from FY2024 on). Operating free cash flow is volatile: &minus;&euro;151M in FY2022 (strategic materials purchases and advance performance), +&euro;1,218M in FY2025 on customer prepayments, and &minus;&euro;1,698M in nine months of 2026 on inventory build-up.</div>
+    <div class="legend-row"><span><span class="dot" style="background:#2dd4bf;"></span>Revenue</span><span><span class="dot" style="background:#60a5fa;"></span>Operating result (EBIT before special items)</span><span><span class="dot" style="background:#fbbf24;"></span>Operating free cash flow</span></div>
+    <svg viewBox="0 0 860 280" xmlns="http://www.w3.org/2000/svg">
+    <line x1="60" y1="240.0" x2="840" y2="240.0" stroke="#1e293b" stroke-width="1"/><text x="50" y="244.0" text-anchor="end" font-size="11" fill="#64748b">0</text>
+    <line x1="60" y1="185.0" x2="840" y2="185.0" stroke="#1e293b" stroke-width="1"/><text x="50" y="189.0" text-anchor="end" font-size="11" fill="#64748b">3bn</text>
+    <line x1="60" y1="130.0" x2="840" y2="130.0" stroke="#1e293b" stroke-width="1"/><text x="50" y="134.0" text-anchor="end" font-size="11" fill="#64748b">6bn</text>
+    <line x1="60" y1="75.0" x2="840" y2="75.0" stroke="#1e293b" stroke-width="1"/><text x="50" y="79.0" text-anchor="end" font-size="11" fill="#64748b">9bn</text>
+    <line x1="60" y1="20.0" x2="840" y2="20.0" stroke="#1e293b" stroke-width="1"/><text x="50" y="24.0" text-anchor="end" font-size="11" fill="#64748b">12bn</text>
+    <line x1="60" y1="240" x2="840" y2="240" stroke="#475569" stroke-width="1.3"/>
+    <rect x="85.0" y="136.3" width="30" height="103.7" rx="2" fill="#2dd4bf"/>
+    <text x="100.0" y="131.3" text-anchor="middle" font-size="10" fill="#cbd5e1" font-weight="400">5,658</text>
+    <rect x="123.0" y="229.1" width="30" height="10.9" rx="2" fill="#60a5fa"/>
+    <text x="138.0" y="224.1" text-anchor="middle" font-size="10" fill="#ffffff" font-weight="700">594</text>
+    <rect x="161.0" y="231.6" width="30" height="8.4" rx="2" fill="#fbbf24"/>
+    <text x="176.0" y="226.6" text-anchor="middle" font-size="10" fill="#fde68a" font-weight="400">458</text>
+    <text x="138.0" y="262" text-anchor="middle" font-size="11" fill="#94a3b8">2021</text>
+    <rect x="241.0" y="122.5" width="30" height="117.5" rx="2" fill="#2dd4bf"/>
+    <text x="256.0" y="117.5" text-anchor="middle" font-size="10" fill="#cbd5e1" font-weight="400">6,410</text>
+    <rect x="279.0" y="225.9" width="30" height="14.1" rx="2" fill="#60a5fa"/>
+    <text x="294.0" y="220.9" text-anchor="middle" font-size="10" fill="#ffffff" font-weight="700">769</text>
+    <rect x="317.0" y="240.0" width="30" height="2.8" rx="2" fill="#fbbf24"/>
+    <text x="332.0" y="233.0" text-anchor="middle" font-size="10" fill="#fde68a" font-weight="400">-151</text>
+    <text x="294.0" y="262" text-anchor="middle" font-size="11" fill="#94a3b8">2022</text>
+    <rect x="397.0" y="108.4" width="30" height="131.6" rx="2" fill="#2dd4bf"/>
+    <text x="412.0" y="103.4" text-anchor="middle" font-size="10" fill="#cbd5e1" font-weight="400">7,176</text>
+    <rect x="435.0" y="223.2" width="30" height="16.8" rx="2" fill="#60a5fa"/>
+    <text x="450.0" y="218.2" text-anchor="middle" font-size="10" fill="#ffffff" font-weight="700">918</text>
+    <rect x="473.0" y="233.5" width="30" height="6.5" rx="2" fill="#fbbf24"/>
+    <text x="488.0" y="228.5" text-anchor="middle" font-size="10" fill="#fde68a" font-weight="400">356</text>
+    <text x="450.0" y="262" text-anchor="middle" font-size="11" fill="#94a3b8">2023</text>
+    <rect x="553.0" y="98.6" width="30" height="141.4" rx="2" fill="#2dd4bf"/>
+    <text x="568.0" y="93.6" text-anchor="middle" font-size="10" fill="#cbd5e1" font-weight="400">7,715</text>
+    <rect x="591.0" y="214.5" width="30" height="25.5" rx="2" fill="#60a5fa"/>
+    <text x="606.0" y="209.5" text-anchor="middle" font-size="10" fill="#ffffff" font-weight="700">1,389</text>
+    <rect x="629.0" y="220.6" width="30" height="19.4" rx="2" fill="#fbbf24"/>
+    <text x="644.0" y="215.6" text-anchor="middle" font-size="10" fill="#fde68a" font-weight="400">1,056</text>
+    <text x="606.0" y="262" text-anchor="middle" font-size="11" fill="#94a3b8">2024</text>
+    <rect x="709.0" y="57.9" width="30" height="182.1" rx="2" fill="#2dd4bf"/>
+    <text x="724.0" y="52.9" text-anchor="middle" font-size="10" fill="#cbd5e1" font-weight="400">9,935</text>
+    <rect x="747.0" y="206.2" width="30" height="33.8" rx="2" fill="#60a5fa"/>
+    <text x="762.0" y="201.2" text-anchor="middle" font-size="10" fill="#ffffff" font-weight="700">1,841</text>
+    <rect x="785.0" y="217.7" width="30" height="22.3" rx="2" fill="#fbbf24"/>
+    <text x="800.0" y="212.7" text-anchor="middle" font-size="10" fill="#fde68a" font-weight="400">1,218</text>
+    <text x="762.0" y="262" text-anchor="middle" font-size="11" fill="#f8fafc">2025</text>
+    </svg>
+  </div>
+
+  <div class="cagr-row">
+    <div class="cagr-card">
+      <div class="label">Revenue CAGR (4yr, FY21-25)</div>
+      <div class="val" style="color:#34d399;">+15.1%</div>
+      <div class="sub">&euro;5.66B &rarr; &euro;9.94B as reported; mixed basis (FY2021 includes about &euro;2.3B of automotive), so defence-only growth was faster</div>
+    </div>
+    <div class="cagr-card">
+      <div class="label">EBIT CAGR (4yr, FY21-25)</div>
+      <div class="val" style="color:#34d399;">+32.7%</div>
+      <div class="sub">Operating result &euro;594M &rarr; &euro;1,841M (FY2021 derived from the 10.5% margin); mixed basis</div>
+    </div>
+    <div class="cagr-card">
+      <div class="label">FCF CAGR (4yr, FY21-25)</div>
+      <div class="val" style="color:#34d399;">+27.7%</div>
+      <div class="sub">Operating FCF &euro;458M &rarr; &euro;1,218M; path 458 / &minus;151 / 356 / 1,056 / 1,218 and falling again in 2026</div>
+    </div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">Operating Margin Trend &mdash; operating result / sales</div>
+    <div class="chart-sub">Margin rose from 10.5% (FY2021) to 18.5% (FY2025) as volumes rose, the mix shifted to ammunition and air defence and the lower-margin automotive business was removed from FY2024 on. The FY2026 guide is a flat about 18.5%, not a further step up; Q1 2026 was only about 11.6% and Q4 is seasonally the strongest.</div>
+    <svg viewBox="0 0 700 107">
+      <line x1="30" y1="90" x2="690" y2="90" stroke="#263049" stroke-width="1"/>
+      <line x1="30" y1="52.5" x2="690" y2="52.5" stroke="#1a2236" stroke-width="1" stroke-dasharray="3 3"/>
+      <line x1="30" y1="15" x2="690" y2="15" stroke="#1a2236" stroke-width="1" stroke-dasharray="3 3"/>
+      <text x="8" y="93" font-size="7.5" fill="#64748b">0%</text>
+      <text x="2" y="55.5" font-size="7.5" fill="#64748b">10%</text>
+      <text x="2" y="18" font-size="7.5" fill="#64748b">20%</text>
+      <polyline points="60,50.6 205,45.0 350,42.0 495,22.5 640,20.6" fill="none" stroke="#34d399" stroke-width="2.2"/>
+      <circle cx="60" cy="50.6" r="3.2" fill="#34d399"/><text x="60" y="97" text-anchor="middle" font-size="8" fill="#94a3b8">2021</text><text x="60" y="43.6" text-anchor="middle" font-size="8" fill="#cbd5e1">10.5%</text>
+      <circle cx="205" cy="45.0" r="3.2" fill="#34d399"/><text x="205" y="97" text-anchor="middle" font-size="8" fill="#94a3b8">2022</text><text x="205" y="38.0" text-anchor="middle" font-size="8" fill="#cbd5e1">12.0%</text>
+      <circle cx="350" cy="42.0" r="3.2" fill="#34d399"/><text x="350" y="97" text-anchor="middle" font-size="8" fill="#94a3b8">2023</text><text x="350" y="35.0" text-anchor="middle" font-size="8" fill="#cbd5e1">12.8%</text>
+      <circle cx="495" cy="22.5" r="3.2" fill="#34d399"/><text x="495" y="97" text-anchor="middle" font-size="8" fill="#94a3b8">2024</text><text x="495" y="15.5" text-anchor="middle" font-size="8" fill="#cbd5e1">18.0%</text>
+      <circle cx="640" cy="20.6" r="3.2" fill="#34d399"/><text x="640" y="97" text-anchor="middle" font-size="8" fill="#94a3b8">2025</text><text x="640" y="13.6" text-anchor="middle" font-size="8" fill="#cbd5e1">18.5%</text>
+    </svg>
+  </div>
+
+  <table class="datatable">
+    <tr><th>FY (&euro; m)</th><th>Revenue</th><th>Op. result</th><th>Op. margin</th><th>Net income*</th><th>EPS (&euro;)**</th><th>Op. FCF</th><th>FCF/EBIT</th><th>DPS (&euro;)</th></tr>
+    <tr><td>FY2021</td><td>5,658</td><td>594</td><td>10.5%</td><td>291</td><td>6.72</td><td>458</td><td>77.1%</td><td>3.30</td></tr>
+    <tr><td>FY2022</td><td>6,410</td><td>769</td><td>12.0%</td><td>474</td><td>10.94</td><td>&minus;151</td><td>n/m</td><td>4.30</td></tr>
+    <tr><td>FY2023</td><td>7,176</td><td>918</td><td>12.8%</td><td>535</td><td>12.32</td><td>356</td><td>38.8%</td><td>5.70</td></tr>
+    <tr><td>FY2024 (restated)</td><td>7,715</td><td>1,389</td><td>18.0%</td><td>717</td><td>16.51</td><td>1,056</td><td>76.0%</td><td>8.10</td></tr>
+    <tr><td>FY2025</td><td>9,935</td><td>1,841</td><td>18.5%</td><td>696</td><td>25.28</td><td>1,218</td><td>66.2%</td><td>11.50</td></tr>
+    <tr><td>TTM (Sep'26)</td><td>12,254</td><td>2,385</td><td>19.5%</td><td>n/a</td><td>29.34***</td><td>318</td><td>13.3%</td><td>n/a</td></tr>
+  </table>
+  <div class="footer-note" style="margin-top:6px;">*Net income attributable to Rheinmetall shareholders as reported each year (FY2025 &euro;696M after a &minus;&euro;332M loss from discontinued operations; continuing operations basic EPS was &euro;22.73, up from &euro;17.19). **EPS is the &ldquo;adjusted, undiluted, continuing operations&rdquo; series from Rheinmetall's investor-relations key-figure table; FY2025 total basic EPS including discontinued operations was about &euro;15.4 (third party). ***TTM EPS is a site derivation of basic continuing-operations EPS: FY2025 &euro;22.73 &minus; nine months 2025 &euro;7.83 + nine months 2026 &euro;14.44; it is a different basis from the adjusted series and is shown for the P/E cross-check only. TTM figures: sales FY2025 &euro;9,935M &minus; 9M 2025 &euro;6,057M + 9M 2026 &euro;8,376M; operating result &euro;1,841M &minus; &euro;795M + &euro;1,339M; operating FCF &euro;1,218M + &euro;798M &minus; &euro;1,698M. FY2021 operating result is derived from the stated 10.5% margin; FY2022 shows the restated &euro;769M (first reported &euro;754M). Dividends: &euro;11.50 proposed for FY2025 (payout 45.5%); the company's new target is 35&ndash;40%.</div>
+  <div class="footer-note">Source: Rheinmetall press releases for FY2022 (Mar 16, 2023), FY2023 (Mar 14, 2024) and FY2025 (Mar 11, 2026), the Q3 2026 statement (Nov 5, 2026), investor-relations key figures page (EPS, dividends, shares), and stockanalysis.com (S&amp;P Global) for cross-checks. All figures in EUR.</div>
+</div>
+
+<!-- ============ PAGE 3 — LATEST QUARTER ============ -->
+<div class="page">
+  <div class="sec-head"><div class="sec-num">2</div><div class="sec-title">Latest Quarter (Q3 2026) &amp; the Guidance Cut</div></div>
+  <div class="sec-sub">Q3 2026 was reported on Nov 5, 2026 after an evening pre-announcement on Nov 4. The quarter itself was strong; the full-year guidance and the cash flow were the problem. The capital markets day followed on Nov 26&ndash;27.</div>
+
+  <div class="headline-box">
+    <div class="title">What actually moved the stock</div>
+    <p>Q3 sales were &euro;3,149M (+36% YoY) and the operating result &euro;553M (+62%, margin 17.5&ndash;17.6%), with record nine-month sales of &euro;8,376M (+38%) and operating result of &euro;1,339M (+68%). But Rheinmetall cut FY2026 sales guidance to about &euro;13.2B from &euro;13.7&ndash;14.2B (which had itself been cut from &euro;14.0&ndash;14.5B after the F126 frigate loss) and the margin to about 18.5% from about 19%, because the Bundeswehr's &euro;12B-plus Arminius project (Boxer modernisation) cannot be contracted before 2027 and artillery ammunition lot acceptance tests slipped. Operating free cash flow guidance went from a 40%-plus conversion rate to merely positive. Reports put the share-price fall at about 19% by Nov 6, and Bank of America removed its buy rating on Nov 9 (press report). Nominations (orders including framework agreements) were &euro;2.9B in Q3, down 13% YoY, and the backlog of &euro;78.0B is below the &ldquo;over &euro;80B&rdquo; reported at the end of Q2 and short of management's earlier &euro;100B year-end aim. The stock closed Nov 2026 at &euro;784.80, down 24% in the month.</p>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">Revenue &mdash; Last 7 Quarters (&euro; bn)</div>
+    <div class="chart-sub">Sales are lumpy and Q4 is seasonally the largest (&euro;3.88B in Q4'25). YoY: Q1'26 +8%, Q2'26 +69% (helped by deferred Q1 deliveries), Q3'26 +36%. Q1'25 to Q3'25 are derived from the reported YoY rates and the nine-month 2025 total (&euro;6,057M) and are approximate; Q4'24 is omitted because the restated figure was not verified.</div>
+    <div class="legend-row"><span><span class="dot" style="background:#2dd4bf;"></span>Quarterly revenue, &euro; bn</span></div>
+    <svg viewBox="0 0 700 160">
+      <line x1="10" y1="130" x2="690" y2="130" stroke="#263049" stroke-width="1"/>
+      <rect x="40" y="89.6" width="60" height="40.4" fill="#2dd4bf"/><text x="70" y="84.6" text-anchor="middle" font-size="9" fill="#cbd5e1">1.79</text><text x="70" y="145" text-anchor="middle" font-size="9.5" fill="#94a3b8">Q1'25</text>
+      <rect x="130" y="86.2" width="60" height="43.8" fill="#2dd4bf"/><text x="160" y="81.2" text-anchor="middle" font-size="9" fill="#cbd5e1">1.95</text><text x="160" y="145" text-anchor="middle" font-size="9.5" fill="#94a3b8">Q2'25</text>
+      <rect x="220" y="77.9" width="60" height="52.1" fill="#2dd4bf"/><text x="250" y="72.9" text-anchor="middle" font-size="9" fill="#cbd5e1">2.31</text><text x="250" y="145" text-anchor="middle" font-size="9.5" fill="#94a3b8">Q3'25</text>
+      <rect x="310" y="42.7" width="60" height="87.3" fill="#2dd4bf"/><text x="340" y="37.7" text-anchor="middle" font-size="9" fill="#cbd5e1">3.88</text><text x="340" y="145" text-anchor="middle" font-size="9.5" fill="#94a3b8">Q4'25</text>
+      <rect x="400" y="86.4" width="60" height="43.6" fill="#2dd4bf"/><text x="430" y="81.4" text-anchor="middle" font-size="9" fill="#cbd5e1">1.94</text><text x="430" y="145" text-anchor="middle" font-size="9.5" fill="#94a3b8">Q1'26</text>
+      <rect x="490" y="56.0" width="60" height="74.0" fill="#2dd4bf"/><text x="520" y="51.0" text-anchor="middle" font-size="9" fill="#cbd5e1">3.29</text><text x="520" y="145" text-anchor="middle" font-size="9.5" fill="#94a3b8">Q2'26</text>
+      <rect x="580" y="59.1" width="60" height="70.9" fill="#2dd4bf"/><text x="610" y="54.1" text-anchor="middle" font-size="9" fill="#cbd5e1">3.15</text><text x="610" y="145" text-anchor="middle" font-size="9.5" fill="#94a3b8">Q3'26</text>
+    </svg>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">Operating Result &mdash; Last 7 Quarters (&euro;m)</div>
+    <div class="chart-sub">Operating margin by quarter: Q1'25 10.6%, Q2'25 13.5%, Q3'25 14.7%, Q4'25 27.0% (year-end loading), Q1'26 11.6%, Q2'26 17.1%, Q3'26 17.6%. Q4'25 is FY2025 (&euro;1,841M) less nine months (&euro;795M); Q1'26 is H1 (&euro;786M) less Q2; prior-year quarters are derived from reported growth rates and are approximate.</div>
+    <div class="legend-row"><span><span class="dot" style="background:#60a5fa;"></span>Operating result, &euro;m</span></div>
+    <svg viewBox="0 0 700 160">
+      <line x1="10" y1="130" x2="690" y2="130" stroke="#263049" stroke-width="1"/>
+      <rect x="40" y="114.4" width="60" height="15.6" fill="#60a5fa"/><text x="70" y="109.4" text-anchor="middle" font-size="9" fill="#cbd5e1">191</text><text x="70" y="145" text-anchor="middle" font-size="9.5" fill="#94a3b8">Q1'25</text>
+      <rect x="130" y="108.6" width="60" height="21.4" fill="#60a5fa"/><text x="160" y="103.6" text-anchor="middle" font-size="9" fill="#cbd5e1">262</text><text x="160" y="145" text-anchor="middle" font-size="9.5" fill="#94a3b8">Q2'25</text>
+      <rect x="220" y="102.1" width="60" height="27.9" fill="#60a5fa"/><text x="250" y="97.1" text-anchor="middle" font-size="9" fill="#cbd5e1">341</text><text x="250" y="145" text-anchor="middle" font-size="9.5" fill="#94a3b8">Q3'25</text>
+      <rect x="310" y="44.4" width="60" height="85.6" fill="#60a5fa"/><text x="340" y="39.4" text-anchor="middle" font-size="9" fill="#cbd5e1">1,046</text><text x="340" y="145" text-anchor="middle" font-size="9.5" fill="#94a3b8">Q4'25</text>
+      <rect x="400" y="111.7" width="60" height="18.3" fill="#60a5fa"/><text x="430" y="106.7" text-anchor="middle" font-size="9" fill="#cbd5e1">224</text><text x="430" y="145" text-anchor="middle" font-size="9.5" fill="#94a3b8">Q1'26</text>
+      <rect x="490" y="84.0" width="60" height="46.0" fill="#60a5fa"/><text x="520" y="79.0" text-anchor="middle" font-size="9" fill="#cbd5e1">562</text><text x="520" y="145" text-anchor="middle" font-size="9.5" fill="#94a3b8">Q2'26</text>
+      <rect x="580" y="84.8" width="60" height="45.2" fill="#60a5fa"/><text x="610" y="79.8" text-anchor="middle" font-size="9" fill="#cbd5e1">553</text><text x="610" y="145" text-anchor="middle" font-size="9.5" fill="#94a3b8">Q3'26</text>
+    </svg>
+  </div>
+
+  <table class="datatable">
+    <tr><th>Metric (&euro; m)</th><th>Prior-year quarter</th><th>Latest quarter</th><th>Change</th></tr>
+    <tr><td>Sales (Q3)</td><td>~2,315</td><td>3,149</td><td>+36%</td></tr>
+    <tr><td>Operating result (Q3)</td><td>~341</td><td>553</td><td>+62%</td></tr>
+    <tr><td>Reported EBIT (Q3)</td><td>294</td><td>515</td><td>+75%</td></tr>
+    <tr><td>Earnings after tax (Q3)</td><td>202</td><td>347</td><td>+72%</td></tr>
+    <tr><td>Basic EPS (Q3, &euro;)</td><td>3.33</td><td>6.36</td><td>+91%</td></tr>
+    <tr><td>Operating free cash flow (Q3)</td><td>~&minus;167</td><td>&minus;82</td><td>Romanian prepayments arrived early Oct</td></tr>
+    <tr><td>Nomination (Q3)</td><td>~3,330</td><td>2,893</td><td>&minus;13%</td></tr>
+    <tr><td>Sales, 9M (Vehicle Systems)</td><td>3,236</td><td>3,898</td><td>+20% (margin 12.0%)</td></tr>
+    <tr><td>Sales, 9M (Weapon &amp; Ammunition)</td><td>2,014</td><td>2,705</td><td>+34% (margin 23.4%)</td></tr>
+    <tr><td>Sales, 9M (Air Defence)</td><td>448</td><td>731</td><td>+63% (margin 18.5%)</td></tr>
+    <tr><td>Sales, 9M (Digital Systems)</td><td>1,031</td><td>1,328</td><td>+29% (margin 8.9%)</td></tr>
+    <tr><td>Sales, 9M (Naval Systems, from Feb 2026)</td><td>&mdash;</td><td>679</td><td>margin 10.5%; backlog 3,896</td></tr>
+    <tr><td>Backlog (Sep 30)</td><td>56,700</td><td>78,012</td><td>+38% (about 70% fixed orders)</td></tr>
+  </table>
+  <div class="footer-note" style="margin-top:4px;">Prior-year Q3 sales, operating result, FCF and nomination are derived from reported growth rates or nine-month totals and are approximate; Q3 2026 EBIT, EAT and EPS and the prior-year comparisons are from a third-party summary (Quartr) of the company's Q3 materials. Segment nine-month figures are from the company's Q3 release; the prior-year Vehicle Systems figure is derived from the stated +20%.</div>
+
+  <div class="two-col" style="margin-top:6px;">
+    <div class="callout blue" style="flex:1;">
+      <b>Guidance (FY2026):</b> sales about &euro;13.2B (+33% on &euro;9.9B; was &euro;14.0&ndash;14.5B in March), operating margin about 18.5% (flat; was about 19%), operating free cash flow positive (conversion above 0%; was above 40%), capex above &euro;1B (8&ndash;9% of sales). Arminius contract signing is now expected in Q1 2027 after customer price audits, so its sales and prepayments move into FY2027. 2027 guidance is due in Q1 2027.
+    </div>
+    <div class="callout blue" style="flex:1;">
+      <b>2030 target (capital markets day, Nov 27, 2026):</b> organic sales of &euro;33&ndash;37B at about a 20% operating margin, reset from the roughly &euro;45&ndash;50B ambition shown in Nov 2025, plus positive free cash flow and above 50% three-year cash conversion. A target, not guidance. Segment targets: Vehicle &euro;11&ndash;13B, Weapon and Ammunition &euro;10&ndash;12B, Digital &euro;7&ndash;9B, Naval &euro;3.5&ndash;4B, Air Defence &euro;3&ndash;3.5B.
+    </div>
+  </div>
+  <div class="callout" style="margin-top:8px;">
+    <b>Note on the figure in the brief:</b> the commonly quoted &ldquo;&euro;40&ndash;50B by 2030&rdquo; is out of date. The Nov 2025 target of about &euro;50B (including acquisitions) was lowered at the Nov 27, 2026 capital markets day to &euro;33&ndash;37B organic; management cited the F126 cancellation, the Arminius delay (about &euro;300M of sales each), ammunition acceptance tests and the after-effects of the Murcia (Spain) plant explosion. Even &euro;35B implies about 29% a year growth from the last twelve months.
+  </div>
+</div>
+
+<!-- ============ PAGE 4 — VALUATION / BALANCE SHEET / OWNERSHIP ============ -->
+<div class="page">
+  <div class="sec-head"><div class="sec-num">3</div><div class="sec-title">Valuation, Balance Sheet, Dependence &amp; Ownership</div></div>
+  <div class="sec-sub">Valuation uses year-end price over Rheinmetall's published adjusted continuing-operations EPS (the only consistent five-year series available), cross-checked against trailing sales. Defence names are driven by budgets and order timing, so multiples have swung widely.</div>
+
+  <div class="chart-card">
+    <div class="chart-title">Trailing P/E on Reported (Adjusted, Continuing) EPS &mdash; FY-End vs. Current</div>
+    <div class="chart-sub">Current P/E (31.0x = &euro;784.80 / FY2025 EPS &euro;25.28) is about 1.02 times Rheinmetall's FY2021-25 year-end average (30.3x; year-ends 12.4x / 17.0x / 23.3x / 37.2x / 61.7x). Scored on this like-for-like basis the entry multiple is 2% above its own average. On site-derived TTM basic EPS of &euro;29.34 the P/E would be 26.7x, about 0.88 of the average, so the verdict is sensitive to the EPS definition. The FY2025 year-end multiple (61.7x) came at the peak of the rally.</div>
+    <div class="legend-row">
+      <span><span class="dot" style="background:#60a5fa;"></span>Trailing P/E (fiscal year-end)</span>
+      <span><span class="dot" style="background:#2dd4bf;"></span>Trailing P/E (current)</span>
+      <span><span class="dot" style="background:#fbbf24;"></span>FY21-25 average</span>
+    </div>
+    <svg viewBox="0 0 700 140">
+      <line x1="10" y1="110" x2="690" y2="110" stroke="#263049" stroke-width="1"/>
+      <rect x="20" y="94.8" width="70" height="15.2" fill="#60a5fa"/><text x="55" y="89.8" text-anchor="middle" font-size="9" fill="#cbd5e1">12.4x</text><text x="55" y="123" text-anchor="middle" font-size="9" fill="#94a3b8">FY2021</text>
+      <rect x="115" y="89.1" width="70" height="20.9" fill="#60a5fa"/><text x="150" y="84.1" text-anchor="middle" font-size="9" fill="#cbd5e1">17.0x</text><text x="150" y="123" text-anchor="middle" font-size="9" fill="#94a3b8">FY2022</text>
+      <rect x="210" y="81.3" width="70" height="28.7" fill="#60a5fa"/><text x="245" y="76.3" text-anchor="middle" font-size="9" fill="#cbd5e1">23.3x</text><text x="245" y="123" text-anchor="middle" font-size="9" fill="#94a3b8">FY2023</text>
+      <rect x="305" y="64.2" width="70" height="45.8" fill="#60a5fa"/><text x="340" y="59.2" text-anchor="middle" font-size="9" fill="#cbd5e1">37.2x</text><text x="340" y="123" text-anchor="middle" font-size="9" fill="#94a3b8">FY2024</text>
+      <rect x="400" y="34.0" width="70" height="76.0" fill="#60a5fa"/><text x="435" y="29.0" text-anchor="middle" font-size="9" fill="#cbd5e1">61.7x</text><text x="435" y="123" text-anchor="middle" font-size="9" fill="#94a3b8">FY2025</text>
+      <rect x="495" y="71.8" width="70" height="38.2" fill="#2dd4bf"/><text x="530" y="66.8" text-anchor="middle" font-size="9" fill="#cbd5e1">31.0x</text><text x="530" y="123" text-anchor="middle" font-size="9" fill="#94a3b8">Current</text>
+      <line x1="10" y1="72.7" x2="690" y2="72.7" stroke="#fbbf24" stroke-width="1.2" stroke-dasharray="5 4"/><text x="688" y="68.7" text-anchor="end" font-size="9" fill="#fbbf24">FY21-25 avg 30.3x</text>
+    </svg>
+  </div>
+
+  <div class="callout blue">
+    <b>Forward P/E, P/S &amp; yield:</b> management guided to 2026 EPS growth of more than 25% and sales growth of more than 30% at the capital markets day; on EPS of roughly &euro;28.4 (22.73 &times; 1.25, a site estimate on the continuing basic basis) the forward P/E is at most about 28x. No verified analyst consensus was available after the Nov 27 event. Price/sales is 2.95x on trailing sales of &euro;12.25B (market cap &euro;36.1B), against about 7.2x at the end of 2025 (market cap &euro;71.8B on &euro;9.9B) and 0.6x at the end of 2021. The dividend of &euro;11.50 is a 1.5% yield at today's price; the proposed 2026 dividend is not yet known and the stated payout target is 35&ndash;40%.
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">Share Price in 2026 &mdash; Month-End Closes (&euro;, Xetra)</div>
+    <div class="chart-sub">The stagnation test in one chart: &euro;1,561 at the end of 2025, &euro;1,776.50 at the end of January (intraday high &euro;1,931.00), then lower in eight of the next ten months to &euro;784.80, with an intraday low of &euro;679.90 in November. 2026 change -49.7%; &asymp;-60.6% from the 2025 intraday peak of &euro;1,993.50. Month-end closes are from boerse.de; its Dec 31, 2025 close (&euro;1,554.00) differs by &euro;7 from Rheinmetall's published &euro;1,561.00, which is used elsewhere.</div>
+    <svg viewBox="0 0 700 175">
+      <line x1="10" y1="140" x2="690" y2="140" stroke="#263049" stroke-width="1"/>
+      <rect x="20" y="53.7" width="40" height="86.3" fill="#60a5fa"/><text x="40" y="48.7" text-anchor="middle" font-size="9" fill="#cbd5e1">1,561</text><text x="40" y="155" text-anchor="middle" font-size="9" fill="#94a3b8">Dec'25</text>
+      <rect x="76" y="41.8" width="40" height="98.2" fill="#60a5fa"/><text x="96" y="36.8" text-anchor="middle" font-size="9" fill="#cbd5e1">1,776</text><text x="96" y="155" text-anchor="middle" font-size="9" fill="#94a3b8">Jan</text>
+      <rect x="132" y="48.0" width="40" height="92.0" fill="#60a5fa"/><text x="152" y="43.0" text-anchor="middle" font-size="9" fill="#cbd5e1">1,664</text><text x="152" y="155" text-anchor="middle" font-size="9" fill="#94a3b8">Feb</text>
+      <rect x="188" y="59.7" width="40" height="80.3" fill="#60a5fa"/><text x="208" y="54.7" text-anchor="middle" font-size="9" fill="#cbd5e1">1,452</text><text x="208" y="155" text-anchor="middle" font-size="9" fill="#94a3b8">Mar</text>
+      <rect x="244" y="65.1" width="40" height="74.9" fill="#60a5fa"/><text x="264" y="60.1" text-anchor="middle" font-size="9" fill="#cbd5e1">1,355</text><text x="264" y="155" text-anchor="middle" font-size="9" fill="#94a3b8">Apr</text>
+      <rect x="300" y="68.6" width="40" height="71.4" fill="#60a5fa"/><text x="320" y="63.6" text-anchor="middle" font-size="9" fill="#cbd5e1">1,292</text><text x="320" y="155" text-anchor="middle" font-size="9" fill="#94a3b8">May</text>
+      <rect x="356" y="84.6" width="40" height="55.4" fill="#60a5fa"/><text x="376" y="79.6" text-anchor="middle" font-size="9" fill="#cbd5e1">1,002</text><text x="376" y="155" text-anchor="middle" font-size="9" fill="#94a3b8">Jun</text>
+      <rect x="412" y="76.9" width="40" height="63.1" fill="#60a5fa"/><text x="432" y="71.9" text-anchor="middle" font-size="9" fill="#cbd5e1">1,141</text><text x="432" y="155" text-anchor="middle" font-size="9" fill="#94a3b8">Jul</text>
+      <rect x="468" y="78.3" width="40" height="61.7" fill="#60a5fa"/><text x="488" y="73.3" text-anchor="middle" font-size="9" fill="#cbd5e1">1,116</text><text x="488" y="155" text-anchor="middle" font-size="9" fill="#94a3b8">Aug</text>
+      <rect x="524" y="87.1" width="40" height="52.9" fill="#60a5fa"/><text x="544" y="82.1" text-anchor="middle" font-size="9" fill="#cbd5e1">957</text><text x="544" y="155" text-anchor="middle" font-size="9" fill="#94a3b8">Sep</text>
+      <rect x="580" y="82.9" width="40" height="57.1" fill="#60a5fa"/><text x="600" y="77.9" text-anchor="middle" font-size="9" fill="#cbd5e1">1,032</text><text x="600" y="155" text-anchor="middle" font-size="9" fill="#94a3b8">Oct</text>
+      <rect x="636" y="96.6" width="40" height="43.4" fill="#f87171"/><text x="656" y="91.6" text-anchor="middle" font-size="9" fill="#cbd5e1">785</text><text x="656" y="155" text-anchor="middle" font-size="9" fill="#94a3b8">Nov</text>
+    </svg>
+  </div>
+
+  <div class="two-col" style="margin-top:0;">
+    <div class="info-box" style="flex:1.1;">
+      <div class="title" style="color:#60a5fa;">Ownership Structure</div>
+      <div class="ownership-row">
+        <svg width="100" height="100" viewBox="0 0 120 120">
+          <circle cx="60" cy="60" r="50" fill="none" stroke="#1a2236" stroke-width="18"/>
+          <circle cx="60" cy="60" r="50" fill="none" stroke="#60a5fa" stroke-width="18" stroke-dasharray="182.2 314.16" stroke-dashoffset="0" transform="rotate(-90 60 60)"/>
+          <circle cx="60" cy="60" r="50" fill="none" stroke="#fbbf24" stroke-width="18" stroke-dasharray="88.0 314.16" stroke-dashoffset="-182.2" transform="rotate(-90 60 60)"/>
+          <circle cx="60" cy="60" r="50" fill="none" stroke="#94a3b8" stroke-width="18" stroke-dasharray="44.0 314.16" stroke-dashoffset="-270.2" transform="rotate(-90 60 60)"/>
+          <text x="60" y="64" text-anchor="middle" font-size="12" font-weight="700" fill="#f8fafc">58% inst.</text>
+        </svg>
+        <div class="ownership-legend">
+          <div><span class="dot" style="background:#60a5fa;"></span>Institutional investors 58% (Europe 26%, North America 24%, other 8%)</div>
+          <div><span class="dot" style="background:#fbbf24;"></span>Private shareholders 28%</div>
+          <div><span class="dot" style="background:#94a3b8;"></span>Other / unallocated 14% (company data at Dec 31, 2025; treasury stock about 0.3%)</div>
+        </div>
+      </div>
+      <p style="margin-top:6px;font-size:11.5px;">Largest notified holder: BlackRock, Inc. 7.33% of voting rights (Mar 4, 2026); FMR (Fidelity) 2.88% (May 2026). Free float is effectively 100%; there is no controlling shareholder.</p>
+    </div>
+    <div class="info-box">
+      <div class="title" style="color:#60a5fa;">Share Count &amp; Dividend</div>
+      <p>Issued shares were 43.56M from 2021 to 2024, then 46.00M at Dec 31, 2025 (+5.6% versus 2021) after new shares were issued in 2025; I did not verify the 2025 issuance mechanism or any 2026 change. No buyback is running; management lists buybacks as an option subject to liquidity. Dividends per share: &euro;3.30 (FY2021), 4.30, 5.70, 8.10 and &euro;11.50 (FY2025).</p>
+    </div>
+  </div>
+
+  <div class="callout blue" style="margin-top:8px;">
+    <b>Leadership &amp; key-person risk:</b> Armin Papperger has been CEO since 2013 and is the public face of the 2025 and 2026 targets, the NVL deal and the &ldquo;Rheinmetall speed&rdquo; plant roll-out; the growth plan is closely tied to him. I could not verify his or other managers' shareholdings, so I make no insider-ownership claim and score that criterion at zero. Sales guidance has been cut twice since March (in August and November), with the margin and cash-conversion guidance lowered in November, which has cost credibility.
+  </div>
+  <div class="callout gray" style="margin-top:8px;">
+    <b>Balance sheet and dependence:</b> net financial debt of continuing operations was &euro;2,722M at Jun 30, 2026 (&euro;1,655M a year earlier; &euro;1,873M and 0.97x EBITDA at Sep 30, 2025) and the equity ratio was 28.3% at Sep 30, 2026 (32.9% a year earlier; equity &euro;6.2B on assets of &euro;21.8B). Working capital was about &euro;2.2B at Q3 and management expects a reversal in Q4 from Romanian prepayments. The group describes itself as investment-grade and sees capex normalising from about 10% of sales in 2026 to about 5% by 2030. Customer dependence: Germany 41.3% of nine-month sales (38% in FY2025), 93% of the backlog NATO-related, and Ukraine was the largest customer country in Weapon and Ammunition in 2025. Ceasefire or peace-talk headlines move the shares as a sentiment factor even though most near-term revenue (over 90% of the near-term backlog) is under fixed contracts; I did not verify the current status of any negotiations.
+  </div>
+</div>
+
+<!-- ============ PAGE 5 — SCORECARD ============ -->
+<div class="page">
+  <div class="sec-head"><div class="sec-num">4</div><div class="sec-title">14-Criterion Investment Scorecard</div></div>
+  <div class="sec-sub">Scored against this site's fixed checklist; no criterion is N/A, but several inputs are estimates and are flagged. Growth CAGRs are 4-year (FY2021-25) on the as-reported mixed basis (FY2021 includes automotive, which depresses the measured growth). Market concentration (#6) is scored 1&ndash;5 and folded into the tally (1&ndash;2 = Met). Criterion #14 uses operating margin as a proxy because Rheinmetall reports no gross profit line.</div>
+
+  <table class="datatable criteria-table">
+    <tr><th>#</th><th>Criterion</th><th>Threshold</th><th>Rheinmetall AG</th><th>Status</th></tr>
+    <tr><td>1</td><td>Revenue CAGR (4yr, FY21-25)</td><td>&ge;15%</td><td>+15.1% &mdash; &euro;5.66B &rarr; &euro;9.94B as reported; only just clears the bar and understates defence growth because FY2021 includes automotive (score 4/5)</td><td><span class="status-pill status-met">Met</span></td></tr>
+    <tr><td>2</td><td>EBIT CAGR (4yr, FY21-25)</td><td>&ge;15%</td><td>+32.7% &mdash; operating result &euro;594M (derived) &rarr; &euro;1,841M (score 5/5)</td><td><span class="status-pill status-met">Met</span></td></tr>
+    <tr><td>3</td><td>EBIT margin, latest FY</td><td>&ge;20%</td><td>18.5% (FY2025); 16.0% in nine months 2026; FY2026 guide about 18.5% (score 4/5)</td><td><span class="status-pill status-not">Not met</span></td></tr>
+    <tr><td>4</td><td>FCF CAGR (4yr, FY21-25)</td><td>&ge;15%</td><td>+27.7% &mdash; Rheinmetall operating FCF &euro;458M &rarr; &euro;1,218M; not operating cash flow minus capex, and negative in 2026 year to date (score 5/5)</td><td><span class="status-pill status-met">Met</span></td></tr>
+    <tr><td>5</td><td>Market share &mdash; #1 or #2 in category</td><td>#1 or #2</td><td>Germany's largest defence group and, by the company's own claim, Europe's largest ammunition maker; a leading European player in armoured vehicles alongside KNDS, BAE and Leonardo. No verified global or European percentage share, so this is a judgement (score 4/5)</td><td><span class="status-pill status-met">Met</span></td></tr>
+    <tr><td>6</td><td>Market concentration &mdash; 1&ndash;2 = Met, 3&ndash;5 = Not met</td><td>1 (mono) &ndash; 5 (open)</td><td>Score 3 &mdash; a handful of European national champions (KNDS, BAE, Leonardo, Thales, Saab, Hensoldt) plus US primes, and a single buyer per country, which gives customers pricing power (Arminius price audits). Boundary judgement (score 2/5)</td><td><span class="status-pill status-not">Not met (score 3)</span></td></tr>
+    <tr><td>7</td><td>ROIC vs WACC</td><td>ROIC clears WACC</td><td>Site estimate: ROIC about 14% (25% tax on the &euro;1,684M reported EBIT over roughly &euro;9&ndash;10B of equity plus net debt) vs an assumed WACC of about 8.5%, a spread near +5.5pp; not company-reported (score 2/5)</td><td><span class="status-pill status-met">Met</span></td></tr>
+    <tr><td>8</td><td>Net debt/EBITDA</td><td>&lt;2x</td><td>About 1.3x: &euro;2,722M net financial debt (Jun 30, 2026) over FY2025 EBITDA of about &euro;2.0B (third party); 0.97x a year earlier; excludes the full effect of 2026 cash outflows (score 3/5)</td><td><span class="status-pill status-met">Met</span></td></tr>
+    <tr><td>9</td><td>FCF conversion (FCF/EBIT)</td><td>&ge;80%</td><td>66.2% in FY2025 (&euro;1,218M / &euro;1,841M); path 77% / n/m / 39% / 76% / 66%; only about 13% over the last twelve months (&euro;318M / &euro;2,385M) on inventory build-up (score 3/5)</td><td><span class="status-pill status-not">Not met</span></td></tr>
+    <tr><td>10</td><td>Entry multiple vs. own history</td><td>at/below average</td><td>P/E 31.0x on FY2025 EPS vs FY21-25 year-end average 30.3x (ratio 1.02); on TTM basic EPS it would be 26.7x (0.88) &mdash; scored on the like-for-like adjusted basis (score 2/5)</td><td><span class="status-pill status-not">Not met</span></td></tr>
+    <tr><td>11</td><td>Share count trend &mdash; flat/declining</td><td>flat/declining</td><td>43.56M (2021) &rarr; 46.00M (Dec 2025), +5.6%; no buyback (score 1/5)</td><td><span class="status-pill status-not">Not met</span></td></tr>
+    <tr><td>12</td><td>Insider/founder ownership &mdash; meaningful</td><td>meaningful</td><td>No founder or controlling holder; 100% free float; management holdings not verified, so scored at zero (score 0/5)</td><td><span class="status-pill status-not">Not met</span></td></tr>
+    <tr><td>13</td><td>Capex intensity</td><td>low / asset-light</td><td>Guided 8&ndash;9% of sales for 2026 (above &euro;1B; Q3 2026 7.1% vs 10.6% in Q3 2025), falling toward about 5% by 2030; FY2025 capex not separately verified. Heavy capacity build-out (score 3/5)</td><td><span class="status-pill status-not">Not met</span></td></tr>
+    <tr><td>14</td><td>Margin Stability &mdash; EBIT margin (proxy: no gross margin)</td><td>&Delta; &ge; -1.0pp (3-yr)</td><td>Operating margin 12.0% (FY2022) &rarr; 18.5% (FY2025), +6.5pp; basis: operating result margin because Rheinmetall reports costs by nature and publishes no gross profit. Part of the rise is the removal of lower-margin automotive; FY2026 guide is flat (score 5/5)</td><td><span class="status-pill status-met">Met</span></td></tr>
+  </table>
+
+  <div class="callout gray" style="margin-top:6px;">
+    <b>Score arithmetic (Martinero Index = &Sigma; points/5 &times; weight &divide; 105 &times; 100):</b> #1 4&times;13=10.4 &middot; #2 5&times;11=11.0 &middot; #3 4&times;10=8.0 &middot; #4 5&times;8=8.0 &middot; #5 4&times;7=5.6 &middot; #6 2&times;6=2.4 &middot; #7 2&times;10=4.0 &middot; #8 3&times;6=3.6 &middot; #9 3&times;8=4.8 &middot; #10 2&times;8=3.2 &middot; #11 1&times;4=0.8 &middot; #12 0&times;5=0.0 &middot; #13 3&times;4=2.4 &middot; #14 5&times;5=5.0 &rarr; total 69.2 / 105 = 65.9, rounded to <b>66</b>. Criteria met: 7 of 14. Estimates behind the score: #7 (ROIC and WACC), #8 (third-party EBITDA, mid-year net debt) and #5/#6 (judgement).
+  </div>
+
+  <div class="two-col">
+    <div class="info-box working">
+      <div class="title">What's Working</div>
+      <p>Demand and visibility: a &euro;78.0B backlog (about 6.4 years of trailing sales, 70% fixed orders, 93% NATO-related) and more than 70% of the next two years' revenue already booked. Operating margin has risen from about 10% to 18.5% while sales roughly doubled, with Weapon and Ammunition earning 23&ndash;29% margins. Nine-month 2026 sales are +38% and the operating result +68%, and the company is broadening into air defence, digital, naval and space. Net debt is modest at about 1.3x EBITDA and the dividend has grown every year.</p>
+    </div>
+    <div class="info-box watch">
+      <div class="title">What to Watch</div>
+      <p>Execution and timing: two sales-guidance cuts since March (plus lower margin and cash guidance), the F126 frigate loss, the Arminius slip to 2027, artillery acceptance tests and a plant explosion in Spain. Cash: operating free cash flow was &minus;&euro;1.7B in nine months and 2026 is guided only to be positive, with inventories and prepayments driving it. A reset 2030 target (&euro;33&ndash;37B vs about &euro;50B) removes the growth upside that supported the 2025 multiple. Customer and political concentration (Germany, NATO budgets, Ukraine and ceasefire sentiment), key-person dependence on the CEO, 5.6% dilution, and a share price that fell about 50% in 2026 so that sentiment can swing either way. Next catalysts: a Boxer financing decision reported by a third-party article as expected on Dec 9 (not verified), 2027 guidance in Q1 2027 and Arminius signing.</p>
+    </div>
+  </div>
+
+  <div class="footer-note">
+    <b>Sources:</b> Rheinmetall press releases and investor-relations pages: Q3 2026 statement (Nov 5, 2026), FY2025 results (Mar 11, 2026), FY2023 (Mar 14, 2024) and FY2022 (Mar 16, 2023) results, key-figure and shareholder-structure pages, voting-rights register; Quartr summaries of the Q2 2026, Q3 2026 calls and the Nov 27, 2026 capital markets day (AI-generated, third party); boerse.de (Xetra daily, monthly and annual price history); stockanalysis.com / S&amp;P Global (EBITDA, cross-checks); press reports on the Nov 2026 share-price move (Stuttgarter Zeitung, MarketScreener, AllInvestView). Third-party and derived figures are labelled where used.
+  </div>
+</div>
+
+<!-- PAGE 6 — TENBAGGER -->
+<div class="page">
+  <div class="sec-head"><div class="sec-num">5</div><div class="sec-title">Tenbagger check</div></div>
+  <div class="sec-sub">A six-point checklist for stocks that might multiply tenfold, tested against Rheinmetall's numbers. Result: <b style="color:#34d399;">2 pass</b> (profitability; the P/S warning is not triggered), <b style="color:#fbbf24;">3 partial</b> (revenue acceleration, ROIC, dilution), <b style="color:#f87171;">1 fail</b> (starting size). These tests are separate from, and do not change, the 14-criterion scorecard.</div>
+
+  <div class="callout red">
+    <b>1. Small starting cap (under ~$5&ndash;10B) &mdash; FAIL.</b> Market cap is about &euro;36.1B (&euro;784.80 &times; 46.0M shares, Nov 30, 2026 close), roughly 3.6 to 7 times the checklist ceiling in euro terms. For context it was about &euro;3.5B at the end of 2021, &euro;8.1B at 2022, &euro;12.5B at 2023, &euro;26.8B at 2024 and &euro;71.8B at 2025 (company year-end data); the stock has already done a tenfold from a small base, and then halved. A further tenfold from here implies a market cap near &euro;361.0B (arithmetic below, not a forecast).
+  </div>
+
+  <div class="callout">
+    <b>2. Revenue acceleration toward 40%+ &mdash; PARTIAL.</b> Annual growth: FY2022 +13.3%, FY2023 +12%, FY2024 about +36% as first reported (including automotive), FY2025 +28.8% restated; FY2026 is guided to about +33%, down from +40&ndash;45% in March. By quarter in 2026: Q1 +8%, Q2 +69%, Q3 +36%; nine months +38%. Growth is above 30% but is being guided down, management's 2030 target now implies roughly 29% a year from the last twelve months, and it depends on contract signings (Arminius) that slipped. Not accelerating toward 40%.
+  </div>
+
+  <div class="callout green">
+    <b>3. Profitability flip (operating margin moving from negative toward positive) &mdash; PASS.</b> There is no flip to wait for: the group has been profitable throughout and the operating margin rose from 10.5% (FY2021) to 18.5% (FY2025), with a management aim of about 20% by 2030. The caveat is that the FY2026 guide is flat at about 18.5% and that the gain from FY2023 to FY2024 includes the removal of automotive from the figures.
+  </div>
+
+  <div class="callout">
+    <b>4. ROIC trending toward ~20% &mdash; PARTIAL.</b> The site estimate is about 14% (not company-reported), well above an assumed 8.5% WACC but not obviously moving toward 20% while capital employed grows with capex of 8&ndash;9% of sales, the NVL acquisition and working capital of about &euro;2.2B. Management's own 2030 aim of a 20% margin and above 50% cash conversion would lift returns if achieved.
+  </div>
+
+  <div class="callout green">
+    <b>5. Warning: P/S above 50x &mdash; NOT TRIGGERED (pass).</b> P/S is 2.95x on trailing sales of &euro;12.25B (about 2.7x FY2026 guided sales of &euro;13.2B). Year-end P/S was 0.6x (FY2021), 1.3x, 1.7x, about 3.5x (restated sales) and 7.2x for FY2022-25. P/E is 31.0x on FY2025 adjusted EPS and about 28x on the management EPS-growth guidance, so the multiple is demanding on earnings even though the sales multiple is modest for a stock that has been this volatile.
+  </div>
+
+  <div class="callout">
+    <b>6. Warning: dilution (share-count change over 3&ndash;5 years) &mdash; PARTIAL.</b> Issued shares: 43.56M (2021&ndash;2024) &rarr; 46.00M (Dec 2025), +5.6%, in the &lsquo;rising 5&ndash;15%&rsquo; band; no buyback, and the group lists buybacks only as an option. The equity ratio fell to 28.3% and net debt and capex are rising; I found no announced capital raise.
+  </div>
+
+  <div class="headline-box" style="margin-top:8px;">
+    <div class="title">What would have to be true for 2x, 5x and 10x in 5 years (arithmetic only, not a forecast)</div>
+    <p>Starting point: market cap &euro;36.1B (Nov 30, 2026), trailing sales &euro;12.25B, P/S 2.95x. The table shows what a 2x (&euro;72.2B), 5x (&euro;180.5B) and 10x (&euro;361.0B) market cap would require by about Nov 2031, holding the share count flat; it does not predict any outcome. The two multiples are: today's 2.95x, and 1.5x as an illustrative round number for a mature, lower-growth defence and industrial multiple.</p>
+    <table class="mini">
+      <tr><th>Target</th><th>Required market cap</th><th>Revenue needed at 2.95x P/S</th><th>Implied 5-yr revenue CAGR</th><th>Revenue needed at 1.5x P/S</th><th>Implied 5-yr revenue CAGR</th></tr>
+      <tr><td>2x (+100%)</td><td>€72.2B</td><td>€24.5B (2.0x TTM)</td><td>+14.9% a year</td><td>€48.1B (3.9x TTM)</td><td>+31.5% a year</td></tr>
+      <tr><td>5x (+400%)</td><td>€180.5B</td><td>€61.3B (5.0x TTM)</td><td>+38.0% a year</td><td>€120.3B (9.8x TTM)</td><td>+57.9% a year</td></tr>
+      <tr><td>10x (+900%)</td><td>€361.0B</td><td>€122.5B (10.0x TTM)</td><td>+58.5% a year</td><td>€240.7B (19.6x TTM)</td><td>+81.4% a year</td></tr>
+    </table>
+    <p style="margin-top:8px;">How to read it: if the multiple stays at 2.95x, 2x needs revenue of about &euro;24.5B (about +15% a year, below the +33% guided for 2026); 5x needs about &euro;61B (+38% a year) and 10x about &euro;123B (+58% a year). For comparison, management's 2030 target of &euro;33&ndash;37B (midpoint &euro;35B) at today's multiple would be a market cap of about &euro;103B, or 2.9x today's. If revenue compounded at 30% for five years it would reach about &euro;45.5B; at today's multiple that is a market cap of about &euro;134B (3.7x) and at 1.5x about 1.9x. At 20% a year (&euro;30.5B) the figures would be 2.5x at today's multiple and 1.3x at 1.5x. If the multiple compresses back toward 1x sales, even a doubling of revenue would not double the share price. If the share count rises further, the same per-share result needs a larger market cap. This is a what-has-to-be-true calculation with round assumptions, not a price target or probability.</p>
+  </div>
+
+  <div class="callout blue">
+    <b>Caveat:</b> Checklists like this are built from the winners we remember (survivorship bias): many stocks that matched them did not multiply, and most that did looked risky and expensive at the time. This is research, not a recommendation.
+  </div>
+</div>
+
+<!-- PAGE: SHARE PRICE HISTORY -->
+<div class="page">
+  <div class="sec-head"><div class="sec-num">6</div><div class="sec-title">Share Price &mdash; Last 5 Years</div></div>
+  <div class="sec-sub">Rheinmetall AG &mdash; Xetra, EUR share price trend. Points are calendar year-end closes (last Xetra close of each year as published by Rheinmetall, unadjusted for dividends; no stock split) plus the Nov 30, 2026 close. The first point is the Dec 31, 2021 close.</div>
+
+  <div class="chart-card">
+    <div class="chart-title">Rheinmetall AG &mdash; Year-End Close (Xetra, EUR)</div>
+    <div class="chart-sub">A defence re-rating followed by a sharp reversal: &euro;83.06 (Dec 2021) to &euro;186.05 (Dec 2022, +124%), &euro;287.00 (Dec 2023, +54%), &euro;614.60 (Dec 2024, +114%) and &euro;1,561.00 (Dec 2025, +154%), then &euro;784.80 on Nov 30, 2026 (-49.7% in 2026). The all-time intraday high of &euro;1,993.50 in 2025 is not shown because only year-end closes are plotted; from that peak the stock is down about 61%. The dashed line is the annualised price CAGR over about 4.9 years, excluding dividends (&euro;11.50 paid for FY2025, about a 1.5% yield).</div>
+<svg viewBox="0 0 700 210" xmlns="http://www.w3.org/2000/svg">
+<defs><linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2dd4bf" stop-opacity="0.28"/><stop offset="100%" stop-color="#2dd4bf" stop-opacity="0"/></linearGradient></defs>
+<line x1="46" y1="20" x2="680" y2="20" stroke="#1a2236" stroke-width="1"/>
+<line x1="46" y1="60" x2="680" y2="60" stroke="#1a2236" stroke-width="1"/>
+<line x1="46" y1="100" x2="680" y2="100" stroke="#1a2236" stroke-width="1"/>
+<line x1="46" y1="140" x2="680" y2="140" stroke="#1a2236" stroke-width="1"/>
+<line x1="46" y1="180" x2="680" y2="180" stroke="#1a2236" stroke-width="1"/>
+<text x="200" y="24" text-anchor="middle" font-size="10.5" fill="#fbbf24" font-weight="700">5-Yr CAGR (FY21&rarr;Now): +57.9%</text>
+<path d="M 46.0,172.6 L 172.8,163.4 L 299.6,154.3 L 426.4,125.0 L 553.2,40.4 L 680.0,109.8 L 680.0,180.0 L 46.0,180.0 Z" fill="url(#lg)" stroke="none"/>
+<line x1="46.0" y1="172.6" x2="680.0" y2="109.8" stroke="#fbbf24" stroke-width="1.6" stroke-dasharray="5 4"/>
+<path d="M 46.0,172.6 L 172.8,163.4 L 299.6,154.3 L 426.4,125.0 L 553.2,40.4 L 680.0,109.8" fill="none" stroke="#2dd4bf" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="46.0" cy="172.6" r="3" fill="#0e1626" stroke="#2dd4bf" stroke-width="1.6"/><text x="46.0" y="162.6" font-size="10.5" fill="#e2e8f0" text-anchor="middle" font-weight="700">€83.06</text><text x="46.0" y="198.0" font-size="9.5" fill="#7c8aa5" text-anchor="middle">FY21</text>
+<circle cx="172.8" cy="163.4" r="3" fill="#0e1626" stroke="#2dd4bf" stroke-width="1.6"/><text x="172.8" y="153.4" font-size="10.5" fill="#e2e8f0" text-anchor="middle" font-weight="700">€186.05</text><text x="172.8" y="198.0" font-size="9.5" fill="#7c8aa5" text-anchor="middle">FY22</text>
+<circle cx="299.6" cy="154.3" r="3" fill="#0e1626" stroke="#2dd4bf" stroke-width="1.6"/><text x="299.6" y="144.3" font-size="10.5" fill="#e2e8f0" text-anchor="middle" font-weight="700">€287.00</text><text x="299.6" y="198.0" font-size="9.5" fill="#7c8aa5" text-anchor="middle">FY23</text>
+<circle cx="426.4" cy="125.0" r="3" fill="#0e1626" stroke="#2dd4bf" stroke-width="1.6"/><text x="426.4" y="115.0" font-size="10.5" fill="#e2e8f0" text-anchor="middle" font-weight="700">€614.60</text><text x="426.4" y="198.0" font-size="9.5" fill="#7c8aa5" text-anchor="middle">FY24</text>
+<circle cx="553.2" cy="40.4" r="3" fill="#0e1626" stroke="#2dd4bf" stroke-width="1.6"/><text x="553.2" y="30.4" font-size="10.5" fill="#e2e8f0" text-anchor="middle" font-weight="700">€1,561.00</text><text x="553.2" y="198.0" font-size="9.5" fill="#7c8aa5" text-anchor="middle">FY25</text>
+<circle cx="680.0" cy="109.8" r="4" fill="#2dd4bf" stroke="#2dd4bf" stroke-width="1.6"/><text x="678" y="127.8" font-size="10.5" fill="#e2e8f0" text-anchor="end" font-weight="700">€784.80</text><text x="680.0" y="198.0" font-size="9.5" fill="#e2e8f0" text-anchor="middle">Now</text>
+</svg>
+  </div>
+
+  <div class="callout">
+    <b>Has the stock stagnated?</b> No: over five years it is up about 9.4x (a +57.9% annual rate) and over the last two years up about 28% (from &euro;614.60), but in 2026 alone it has fallen about 50% and sits about 61% below its 2025 peak. It is a boom followed by a drawdown, not a flat line: the multiple and the 2030 growth story were repriced, while operating profit kept growing.
+  </div>
+
+  <div class="footer-note">
+    The first point is the Dec 31, 2021 close, before the Ukraine-war re-rating, so the CAGR (+57.9% a year) is measured from a low base and the entire gain comes from the 2022&ndash;2025 move; it is not a verdict on the business or a forecast. Year-end closes are the Xetra prices published on Rheinmetall's investor-relations page; the Nov 30, 2026 close and the 2026 monthly closes are from boerse.de (its Dec 31, 2025 close is &euro;1,554.00 against the company's &euro;1,561.00). Intra-year highs and lows are not shown. Currency: EUR throughout.<br>
+    Not investment advice &mdash; for personal research only.
+  </div>
+</div>
+
+<script src="../assets/live.js" defer></script>
+</body>
+</html>
