@@ -4025,6 +4025,24 @@ const COMPANIES = [
     file: "companies/cloudflare.html"
   },
 
+  {
+    slug: "rheinmetall",
+    name: "Rheinmetall AG",
+    ticker: "Xetra: RHM",
+    sector: "Industrials",
+    industry: "Aerospace & Defense",
+    subIndustry: "Defense Land Systems & Ammunition",
+    tags: ["Defense","Ammunition","Land Systems","German Defence Budget","NATO Rearmament"],
+    dateFeatured: "2026-12-02",
+    price: "€784.80",
+    score: "7 / 14",
+    martinero: 66,
+    momentum: { status: "decelerating", recent: 28.8, prior: 35.9 },
+    quarterYoY: { period: "Q3 2026", growth: 36.0 },
+    blurb: "Rheinmetall is Germany's largest defence group, making ammunition, armoured vehicles, air defence, digital systems and (since the NVL deal) naval vessels, while its automotive arm is divested. FY2025 sales grew 28.8% to €9.9B at an 18.5% operating margin, and the Sep 2026 backlog is a record €78.0B. The shares have fallen about 50% in 2026 after two sales-guidance cuts and a reset of the 2030 sales target to €33-37B.",
+    file: "companies/rheinmetall.html"
+  },
+
   // Add the next company below this line, as a new {...} block ⬇
 
 ];
