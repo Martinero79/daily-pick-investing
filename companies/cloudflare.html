@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Cloudflare, Inc. — Investment Case Dashboard</title>
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="alternate icon" href="../favicon.ico">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Not Your Financial Advisor">
+<meta property="og:url" content="https://notyourfinancialadvisor.com/companies/cloudflare.html">
+<meta property="og:title" content="Cloudflare, Inc. — Investment Case Dashboard">
+<meta property="og:description" content="Personal, fixed-checklist investment research dashboards covering 60+ companies. Not financial advice.">
+<meta property="og:image" content="https://notyourfinancialadvisor.com/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Cloudflare, Inc. — Investment Case Dashboard">
+<meta name="twitter:description" content="Personal, fixed-checklist investment research dashboards covering 60+ companies. Not financial advice.">
+<meta name="twitter:image" content="https://notyourfinancialadvisor.com/assets/og-image.png">
+<style>
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; }
+body { margin:0; background:#0a0e1a; color:#e2e8f0; font-family: 'Segoe UI', Arial, sans-serif; }
+.page { width: 210mm; height: 297mm; padding: 11mm 13mm; background: #0a0e1a; position: relative; overflow: hidden; page-break-after: always; }
+.page:last-child { page-break-after: auto; }
+.page{ margin:0 auto; }
+@media screen{ .page{ width:min(1100px, 94vw); } }
+@media print{ .page{ width:210mm !important; margin:0 !important; } }
+.eyebrow { color:#2dd4bf; font-size:11px; font-weight:700; letter-spacing:1.3px; text-transform:uppercase; margin-bottom:6px; }
+h1 { color:#f8fafc; font-size:26px; margin:0 0 10px 0; font-weight:700; }
+.badges { display:flex; gap:6px; margin-bottom:12px; flex-wrap:wrap; }
+.badge { background:#141b2e; border:1px solid #263049; border-radius:6px; padding:4px 10px; font-size:12px; color:#cbd5e1; }
+.badge.warn { background:#2a2110; border:1px solid #6b4a10; color:#fbbf24; font-weight:600; }
+.price { font-size:30px; font-weight:700; color:#f8fafc; margin:2px 0 0 0; }
+.price-sub { color:#7c8aa5; font-size:12px; margin-bottom:14px; }
+.metrics-row { display:flex; gap:10px; margin-bottom:12px; }
+.mcard { flex:1; background:#111827; border:1px solid #232c42; border-radius:10px; padding:12px 13px; }
+.mcard .label { font-size:11px; letter-spacing:0.8px; color:#7c8aa5; text-transform:uppercase; font-weight:700; margin-bottom:6px; }
+.mcard .val { font-size:20px; font-weight:700; color:#f8fafc; line-height:1.15; }
+.mcard .val.green { color:#34d399; } .mcard .val.red { color:#f87171; }
+.mcard .sub { font-size:11.5px; color:#7c8aa5; margin-top:4px; }
+.mcard .note { font-size:10.5px; color:#64748b; margin-top:6px; line-height:1.35; }
+.summary-card { background:#111827; border:1px solid #232c42; border-radius:10px; padding:14px 16px; margin-bottom:12px; display:flex; align-items:center; gap:18px; }
+.summary-legend { flex:1; font-size:12.5px; color:#cbd5e1; line-height:1.75; }
+.dot { display:inline-block; width:9px; height:9px; border-radius:50%; margin-right:7px; }
+.narrative { font-size:13px; color:#cbd5e1; line-height:1.65; margin-bottom:10px; }
+.callout { border-left:3px solid #f59e0b; background:#1a1710; border-radius:6px; padding:10px 13px; font-size:12.5px; color:#d6d3c4; line-height:1.55; }
+.callout b { color:#fbbf24; }
+.callout.blue { border-left-color:#3b82f6; background:#0f1a2e; color:#cfe0f5; } .callout.blue b { color:#60a5fa; }
+.callout.gray { border-left-color:#475569; background:#12151f; color:#cbd5e1; }
+.bignum-corner { position:absolute; right:13mm; bottom:9mm; font-size:15px; font-weight:700; color:#1c2438; letter-spacing:1px; }
+.sec-head { display:flex; align-items:center; gap:9px; margin-bottom:5px; }
+.sec-num { width:22px; height:22px; border-radius:50%; background:#2dd4bf; color:#052e2a; font-weight:700; font-size:13px; display:flex; align-items:center; justify-content:center; }
+.sec-title { font-size:18px; font-weight:700; color:#f8fafc; }
+.sec-sub { font-size:12px; color:#7c8aa5; margin:0 0 9px 31px; line-height:1.4; }
+.chart-card { background:#111827; border:1px solid #232c42; border-radius:10px; padding:10px 14px; margin-bottom:7px; }
+.chart-title { font-size:13.5px; font-weight:700; color:#f1f5f9; margin-bottom:2px; }
+.chart-sub { font-size:11.5px; color:#7c8aa5; margin-bottom:4px; line-height:1.35; }
+.legend-row { display:flex; gap:14px; margin-bottom:3px; font-size:11.5px; color:#94a3b8; flex-wrap:wrap; }
+.legend-row .dot { width:8px; height:8px; }
+.chart-card svg { width:100%; display:block; }
+.cagr-row { display:flex; gap:10px; margin-bottom:10px; }
+.cagr-card { flex:1; background:#111827; border:1px solid #232c42; border-radius:10px; padding:11px 13px; }
+.cagr-card .label { font-size:11px; letter-spacing:0.8px; color:#7c8aa5; text-transform:uppercase; font-weight:700; margin-bottom:5px; }
+.cagr-card .val { font-size:19px; font-weight:700; }
+.cagr-card .sub { font-size:11.5px; color:#7c8aa5; margin-top:3px; }
+table.datatable { width:100%; border-collapse:collapse; font-size:12px; }
+table.datatable th { text-align:left; color:#5eead4; font-size:11px; letter-spacing:0.6px; text-transform:uppercase; padding:6px 8px; border-bottom:1px solid #263049; font-weight:700; }
+table.datatable td { padding:6px 8px; border-bottom:1px solid #1a2236; color:#dbe4f0; }
+table.datatable tr:last-child td { border-bottom:none; }
+.criteria-table th, .criteria-table td { font-size:12px; }
+.status-pill { font-weight:700; font-size:10.5px; padding:2px 8px; border-radius:5px; display:inline-block; }
+.status-met { background:#0d2b20; color:#34d399; } .status-not { background:#301414; color:#f87171; } .status-score { background:#2a2110; color:#fbbf24; }
+.two-col { display:flex; gap:10px; margin-top:10px; }
+.info-box { flex:1; background:#111827; border:1px solid #232c42; border-radius:10px; padding:11px 13px; }
+.info-box .title { font-size:12.5px; font-weight:700; margin-bottom:6px; letter-spacing:0.4px; text-transform:uppercase; }
+.info-box.working .title { color:#34d399; } .info-box.watch .title { color:#f87171; }
+.info-box p { font-size:12px; color:#cbd5e1; line-height:1.55; margin:0; }
+.footer-note { font-size:10.5px; color:#5b6b85; line-height:1.5; margin-top:10px; text-align:center; } .footer-note b { color:#8a97ad; }
+.headline-box { background:#0f1a2e; border:1px solid #24406b; border-radius:10px; padding:10px 14px; margin-bottom:8px; }
+.headline-box .title { color:#60a5fa; font-size:13.5px; font-weight:700; margin-bottom:5px; } .headline-box p { font-size:12px; color:#cfe0f5; line-height:1.6; margin:0; }
+.ownership-row { display:flex; align-items:center; gap:22px; }
+.ownership-legend div { font-size:12.5px; color:#cbd5e1; margin-bottom:8px; }
+@media screen{ .page{ width:min(1100px, 94vw); } }
+.personal-note { background:#151024; border:1px solid #3b2a5c; border-radius:10px; padding:12px 15px; margin-bottom:10px; }
+.personal-note .title { color:#c4b5fd; font-size:13px; font-weight:700; margin-bottom:6px; }
+.personal-note p { font-size:12px; color:#dcd6ee; line-height:1.6; margin:0 0 7px 0; }
+.personal-note p:last-child { margin-bottom:0; }
+@media screen{ .page{ height:auto !important; overflow:visible !important; } }
+
+.callout.green { border-left-color:#22c55e; background:#0f1a10; color:#d4f5d8; } .callout.green b { color:#4ade80; }
+.callout.red { border-left-color:#ef4444; background:#1f0f0f; color:#f5d4d4; } .callout.red b { color:#f87171; }
+.badge.star { background:#241a05; border:1px solid #92650f; color:#fcd34d; font-weight:700; }
+.status-na { background:#1a2030; color:#94a3b8; }
+.status-part { background:#2a2110; color:#fbbf24; }
+.mini { width:100%; border-collapse:collapse; font-size:12px; margin-top:6px; }
+.mini th { text-align:left; color:#5eead4; font-size:11px; padding:5px 8px; border-bottom:1px solid #263049; text-transform:uppercase; letter-spacing:0.5px; }
+.mini td { padding:5px 8px; border-bottom:1px solid #1a2236; color:#dbe4f0; }
+</style>
+</head>
+<body>
+<!-- ============ PAGE 1 — COVER / SUMMARY ============ -->
+<div class="page">
+  <div class="eyebrow">Investment Case Dashboard &middot; Technology / Software</div>
+  <h1>Cloudflare, Inc.</h1>
+  <div class="badges">
+    <div class="badge">NYSE: NET</div>
+    <div class="badge">FY ends Dec 31 (FY2025 = calendar 2025)</div>
+    <div class="badge">HQ: San Francisco, California</div>
+    <div class="badge">Reports &amp; trades in USD</div>
+    <div class="badge">Founders: Matthew Prince (CEO) &amp; Michelle Zatlyn (President)</div>
+    <div class="badge">Dual-class: Class B = 10 votes</div>
+    <div class="badge star">Tenbagger-pitch test: revenue acceleration and P/S pass; profitability flip and dilution partial; starting size and ROIC fail (see Section 6). Research only, not a recommendation.</div>
+  </div>
+
+  <div class="price">$331.28</div>
+  <div class="price-sub">Nov 30, 2026 close (NYSE, USD; FactSet via Fox Business, +11.6% on the day; one source, not cross-checked against the exchange) &middot; Market cap &asymp; $118.7B (358.4M Class A + B shares at Oct 22, 2026 &times; $331.28; one quote page shows $100.8B on a stale share basis) &middot; 52-wk range $158.85 &ndash; $370.35 (intraday high Oct 6, 2026) &middot; 1-month change &asymp; +18% &middot; Analyst consensus: Overweight (38 ratings: 28 buy/overweight, 7 hold, 3 underweight/sell), mean PT ~$346.80 (FactSet) &middot; Latest reported: Q3 2026 (quarter ended Sep 30, 2026), reported Nov 5, 2026. Q4 2026 results are expected in early February 2027 (aggregator date, not confirmed by the company).</div>
+  <div style="font-size:10.5px;color:#7c8aa5;margin-bottom:8px;"><b style="color:#94a3b8;">Main competitors (listed):</b> <a href="zs.html" style="color:#5eead4;">Zscaler</a> (Zero Trust), <a href="panw.html" style="color:#5eead4;">Palo Alto Networks</a> (network security / SASE), <a href="crwd.html" style="color:#5eead4;">CrowdStrike</a> (endpoint and identity security), <a href="ddog.html" style="color:#5eead4;">Datadog</a> (observability), Akamai (Nasdaq: AKAM) and Fastly (NYSE: FSLY) in CDN, security and edge compute; the three hyperscalers compete in the developer platform and AI inference. Akamai and Fastly have no dashboard on this site yet. Details in Section 4.</div>
+
+  <div class="callout gray" style="margin-bottom:12px;"><b style="color:#94a3b8;">Definition note:</b> all figures are US dollars from Cloudflare's own earnings releases (Q3 2026 on Nov 5, 2026; Q2 2026 on Aug 6, 2026; Q4/FY2025 on Feb 10, 2026; FY2022 and FY2023 releases for FY2021-23), the Q3 2026 earnings-call summary and the Q3 2026 10-Q where possible. &ldquo;Op. Income / EBIT&rdquo; is <b>GAAP loss from operations</b>; non-GAAP excludes stock-based compensation and related payroll tax (about 20-22% of revenue), amortisation of acquired intangibles, restructuring and other items, and is shown separately. &ldquo;Free cash flow&rdquo; is Cloudflare's definition: operating cash flow minus purchases of property and equipment <i>and</i> capitalised internal-use software. Capex in this dashboard includes both. Fiscal year = calendar year. Quarterly figures marked as derived are differences of reported year-to-date totals.</div>
+
+  <div class="metrics-row">
+    <div class="mcard">
+      <div class="label">Revenue (Q3 2026)</div>
+      <div class="val">$782.5M</div>
+      <div class="sub green" style="color:#34d399;">+39% YoY &middot; fastest in nearly 4 years</div>
+      <div class="note">FY2025 revenue $2,167.9M (+29.8%; FY2024 +28.8%). TTM $2,732.8M. Guidance: Q4 $845-846M (+38%), FY2026 $2,963-2,964M (+37%), up from $2,785-2,795M in February. Annualised revenue passed $3B. RPO $2,877M (+34%), current RPO +37%.</div>
+    </div>
+    <div class="mcard">
+      <div class="label">GAAP Operating Margin</div>
+      <div class="val" style="color:#f87171;">-9.6% (FY25)</div>
+      <div class="sub">Q3 2026: -8.7% &middot; non-GAAP +17.5%</div>
+      <div class="note">GAAP operating loss was $67.9M in Q3 (Q2: $205.7M including $150.7M of restructuring). TTM GAAP margin -14.1%. Non-GAAP operating margin is a record 17.5%; the gap is stock-based compensation ($174M in Q3, 22% of revenue). GAAP profitability is guided for Q4 2026.</div>
+    </div>
+    <div class="mcard">
+      <div class="label">Gross margin</div>
+      <div class="val" style="color:#fbbf24;">71.2% (Q3 26)</div>
+      <div class="sub">FY22 76.1% &rarr; FY25 74.5% &rarr; TTM 71.9%</div>
+      <div class="note">Falling as the lower-margin Workers developer platform and AI inference grow. Management says it is inside its 70-77% long-term range. Dollar-based net retention 122% (119% a year earlier). About 5,000 customers pay over $100K a year (+25%) and they are 75% of revenue.</div>
+    </div>
+    <div class="mcard">
+      <div class="label">Net debt / EBITDA</div>
+      <div class="val" style="color:#34d399;">Net cash</div>
+      <div class="sub">$5.13B cash &amp; securities vs ~$4.5B converts</div>
+      <div class="note">Sep 30, 2026: cash $1,969.5M + available-for-sale securities $3,159.2M. Convertible senior notes carry $4,441.9M (principal about $4.5B: 2030 notes $2.0B plus 2031 notes $2.5B, derived from cash-flow items). The debt is convertible senior notes hedged with capped calls; see Section 3.</div>
+    </div>
+    <div class="mcard" style="border-color:#4c1d95;">
+      <div class="label" style="color:#a78bfa;">Martinero Index</div>
+      <div class="val" style="color:#c4b5fd;">40/100</div>
+      <div class="sub">Weighted score (see About)</div>
+      <div class="note">Growth (+34.8% revenue CAGR), net cash and a strong market position score well; GAAP margin, ROIC, concentration, entry multiple (P/S 1.4x its own average), dilution, capex and the gross-margin slide score low; 3 criteria are N/A (loss-making base years).</div>
+    </div>
+  </div>
+
+  <div class="summary-card">
+    <svg width="120" height="120" viewBox="0 0 120 120">
+      <circle cx="60" cy="60" r="50" fill="none" stroke="#1a2236" stroke-width="18"/><circle cx="60" cy="60" r="50" fill="none" stroke="#34d399" stroke-width="18" stroke-dasharray="89.8 224.40" stroke-dashoffset="0.0" transform="rotate(-90 60 60)"/><circle cx="60" cy="60" r="50" fill="none" stroke="#f87171" stroke-width="18" stroke-dasharray="157.1 157.08" stroke-dashoffset="-89.8" transform="rotate(-90 60 60)"/><circle cx="60" cy="60" r="50" fill="none" stroke="#64748b" stroke-width="18" stroke-dasharray="67.3 246.84" stroke-dashoffset="-246.8" transform="rotate(-90 60 60)"/>
+      <text x="60" y="56" text-anchor="middle" font-size="20" font-weight="700" fill="#f8fafc">4/14</text>
+      <text x="60" y="72" text-anchor="middle" font-size="8" fill="#7c8aa5">fully met</text>
+    </svg>
+    <div class="summary-legend">
+      <div><span class="dot" style="background:#34d399;"></span><b>4 criteria met</b> &mdash; revenue CAGR (+34.8%), market position (#1/#2 in edge/CDN-security, contested), net cash and founder/insider ownership (est. ~10% of shares, Class B holders ~51% of votes)</div>
+      <div><span class="dot" style="background:#f87171;"></span><b>7 not met</b> &mdash; GAAP operating margin (-9.6%), market concentration (fragmented), ROIC below WACC, entry multiple (P/S 43.4x vs 31.0x average), share count (+11.9%), capex intensity (15.8%) and gross-margin trend (-1.6pp)</div>
+      <div><span class="dot" style="background:#64748b;"></span><b>3 N/A</b> &mdash; EBIT CAGR and FCF CAGR (both start from losses) and FCF conversion (FCF/EBIT is meaningless on a negative EBIT)</div>
+    </div>
+  </div>
+
+  <div class="narrative">
+    Cloudflare, Inc. (San Francisco; founded 2009 by Matthew Prince, CEO, Michelle Zatlyn, President, and Lee Holloway; NYSE IPO Sep 2019) runs one of the world's largest networks and sells a &ldquo;connectivity cloud&rdquo;: application security and performance (CDN, DDoS, WAF, bot management, DNS), Zero Trust and network security (Cloudflare One), and a developer platform (Workers, storage, AI inference) that now has more than 10 million developers. Revenue grew from $656M in FY2021 to $2,168M in FY2025 (+34.8% a year) and the pace has re-accelerated in 2026: +34% in Q1, +36% in Q2 and +39% in Q3, with full-year guidance of +37%. Profitability is the open question. On a non-GAAP basis operating margin has moved from -1% to a record 17.5%, and free cash flow was $260.6M in FY2025 (12.0% of revenue). On a GAAP basis the company has never reported an operating profit: the FY2025 loss was $207M, stock-based compensation is about 21% of revenue, and 2026 added a $161.7M restructuring charge (about 1,100 jobs, roughly 20% of staff, announced May 7, 2026). Gross margin has slipped from 77.6% (FY2021) to 71.2% in Q3 2026 as lower-margin Workers usage grows. The stock closed 2025 at $197.15 and was $331.28 on Nov 30, 2026 (+68% year to date; +35% since the Nov 5 pre-earnings close of $244.51), a market cap near $119B and 43.4x trailing sales. Q4 2026 results are due in early February 2027 and are not in this page.
+  </div>
+
+  <div class="callout">
+    <b>Tenbagger check, in one paragraph:</b> the growth leg is real and improving (+39% at a $3B run rate) and the net-cash balance sheet is solid, but a tenfold from here implies a market cap near $1.19 trillion. At today's 43.4x trailing sales that needs revenue of about $27.3B (10x TTM) in five years, about +58% a year; at a 10x sales multiple it needs about $119B (+113% a year). The stock also trades at about 245x FY2026 guided non-GAAP EPS and has a 0.3% TTM FCF yield. Not a recommendation. See Sections 4 and 6.
+  </div>
+  <div class="bignum-corner">NET</div>
+</div>
+
+<!-- ============ PAGE 2 — FIVE-YEAR ANNUAL FINANCIALS ============ -->
+<div class="page">
+  <div class="sec-head"><div class="sec-num">1</div><div class="sec-title">Five-Year Financial Trajectory (FY2021&ndash;FY2025 + TTM)</div></div>
+  <div class="sec-sub">US$ millions. Fiscal years end Dec 31. FY2021-FY2025 are from Cloudflare's own Q4 earnings releases (FY2022, FY2023, FY2025 releases; FY2024 from the FY2025 release). TTM = four quarters to Sep 30, 2026 (Q4 2025 + Q1-Q3 2026; Q1 2026 derived from the six-month and Q2 figures). Op. income = GAAP loss from operations. FCF = operating cash flow less purchases of property and equipment less capitalised internal-use software (Cloudflare's definition).</div>
+
+  <div class="chart-card">
+    <div class="chart-title">Revenue, GAAP Operating Income &amp; Free Cash Flow &mdash; Annual (US$M)</div>
+    <div class="chart-sub">Revenue has grown every year (+48.6%, +33.0%, +28.8%, +29.8%) and is accelerating in 2026. GAAP operating loss narrowed from -$201M (FY2022) to -$155M (FY2024), then widened to -$207M in FY2025 and -$385M TTM on the 2026 restructuring charge. FCF turned positive in FY2023 and reached $260.6M in FY2025; TTM FCF is $322.0M.</div>
+    <div class="legend-row"><span><span class="dot" style="background:#2dd4bf;"></span>Revenue</span><span><span class="dot" style="background:#60a5fa;"></span>GAAP operating income</span><span><span class="dot" style="background:#fbbf24;"></span>Free cash flow</span></div>
+<svg viewBox="0 0 860 300" xmlns="http://www.w3.org/2000/svg">
+<line x1="60" y1="215.0" x2="840" y2="215.0" stroke="#1e293b" stroke-width="1"/><text x="52" y="219.0" text-anchor="end" font-size="11" fill="#64748b">0</text>
+<line x1="60" y1="156.7" x2="840" y2="156.7" stroke="#1e293b" stroke-width="1"/><text x="52" y="160.7" text-anchor="end" font-size="11" fill="#64748b">$1,000M</text>
+<line x1="60" y1="98.3" x2="840" y2="98.3" stroke="#1e293b" stroke-width="1"/><text x="52" y="102.3" text-anchor="end" font-size="11" fill="#64748b">$2,000M</text>
+<line x1="60" y1="40.0" x2="840" y2="40.0" stroke="#1e293b" stroke-width="1"/><text x="52" y="44.0" text-anchor="end" font-size="11" fill="#64748b">$3,000M</text>
+<line x1="60" y1="215.0" x2="840" y2="215.0" stroke="#475569" stroke-width="1.3"/>
+<rect x="70" y="176.7" width="30" height="38.3" rx="2" fill="#2dd4bf"/>
+<text x="85" y="171.7" text-anchor="middle" font-size="10" fill="#cbd5e1">656</text>
+<rect x="106" y="215.0" width="30" height="7.4" rx="2" fill="#60a5fa"/>
+<text x="121" y="233.4" text-anchor="middle" font-size="10" fill="#ffffff">-128</text>
+<rect x="142" y="215.0" width="30" height="2.5" rx="2" fill="#fbbf24"/>
+<text x="157" y="228.5" text-anchor="middle" font-size="10" fill="#fde68a">-43</text>
+<text x="115" y="290" text-anchor="middle" font-size="11" fill="#94a3b8">FY2021</text>
+<rect x="200" y="158.1" width="30" height="56.9" rx="2" fill="#2dd4bf"/>
+<text x="215" y="153.1" text-anchor="middle" font-size="10" fill="#cbd5e1">975</text>
+<rect x="236" y="215.0" width="30" height="11.7" rx="2" fill="#60a5fa"/>
+<text x="251" y="237.7" text-anchor="middle" font-size="10" fill="#ffffff">-201</text>
+<rect x="272" y="215.0" width="30" height="2.3" rx="2" fill="#fbbf24"/>
+<text x="287" y="228.3" text-anchor="middle" font-size="10" fill="#fde68a">-40</text>
+<text x="245" y="290" text-anchor="middle" font-size="11" fill="#94a3b8">FY2022</text>
+<rect x="330" y="139.4" width="30" height="75.6" rx="2" fill="#2dd4bf"/>
+<text x="345" y="134.4" text-anchor="middle" font-size="10" fill="#cbd5e1">1,297</text>
+<rect x="366" y="215.0" width="30" height="10.8" rx="2" fill="#60a5fa"/>
+<text x="381" y="236.8" text-anchor="middle" font-size="10" fill="#ffffff">-185</text>
+<rect x="402" y="208.0" width="30" height="7.0" rx="2" fill="#fbbf24"/>
+<text x="417" y="203.0" text-anchor="middle" font-size="10" fill="#fde68a">119</text>
+<text x="375" y="290" text-anchor="middle" font-size="11" fill="#94a3b8">FY2023</text>
+<rect x="460" y="117.6" width="30" height="97.4" rx="2" fill="#2dd4bf"/>
+<text x="475" y="112.6" text-anchor="middle" font-size="10" fill="#cbd5e1">1,670</text>
+<rect x="496" y="215.0" width="30" height="9.0" rx="2" fill="#60a5fa"/>
+<text x="511" y="235.0" text-anchor="middle" font-size="10" fill="#ffffff">-155</text>
+<rect x="532" y="205.3" width="30" height="9.7" rx="2" fill="#fbbf24"/>
+<text x="547" y="200.3" text-anchor="middle" font-size="10" fill="#fde68a">167</text>
+<text x="505" y="290" text-anchor="middle" font-size="11" fill="#94a3b8">FY2024</text>
+<rect x="590" y="88.5" width="30" height="126.5" rx="2" fill="#2dd4bf"/>
+<text x="605" y="83.5" text-anchor="middle" font-size="10" fill="#cbd5e1">2,168</text>
+<rect x="626" y="215.0" width="30" height="12.1" rx="2" fill="#60a5fa"/>
+<text x="641" y="238.1" text-anchor="middle" font-size="10" fill="#ffffff">-207</text>
+<rect x="662" y="199.8" width="30" height="15.2" rx="2" fill="#fbbf24"/>
+<text x="677" y="194.8" text-anchor="middle" font-size="10" fill="#fde68a">261</text>
+<text x="635" y="290" text-anchor="middle" font-size="11" fill="#94a3b8">FY2025</text>
+<rect x="720" y="55.6" width="30" height="159.4" rx="2" fill="#2dd4bf"/>
+<text x="735" y="50.6" text-anchor="middle" font-size="10" fill="#cbd5e1">2,733</text>
+<rect x="756" y="215.0" width="30" height="22.4" rx="2" fill="#60a5fa"/>
+<text x="771" y="248.4" text-anchor="middle" font-size="10" fill="#ffffff">-385</text>
+<rect x="792" y="196.2" width="30" height="18.8" rx="2" fill="#fbbf24"/>
+<text x="807" y="191.2" text-anchor="middle" font-size="10" fill="#fde68a">322</text>
+<text x="765" y="290" text-anchor="middle" font-size="11" fill="#f8fafc">TTM</text>
+</svg>
+  </div>
+
+  <div class="cagr-row">
+    <div class="cagr-card">
+      <div class="label">Revenue CAGR (4yr, FY21-25)</div>
+      <div class="val" style="color:#34d399;">+34.8%</div>
+      <div class="sub">$656.4M &rarr; $2,167.9M; growth eased from +49% (FY2022) to +29% (FY2024) and re-accelerated to +30% (FY2025) and +39% in Q3 2026</div>
+    </div>
+    <div class="cagr-card">
+      <div class="label">GAAP EBIT CAGR (FY21-25)</div>
+      <div class="val" style="color:#94a3b8;">n.m.</div>
+      <div class="sub">Operating loss of $127.7M &rarr; $207.2M: growth rate undefined from a negative base; the loss was 19.5% of revenue in FY2021 and 9.6% in FY2025</div>
+    </div>
+    <div class="cagr-card">
+      <div class="label">FCF CAGR (FY21-25)</div>
+      <div class="val" style="color:#94a3b8;">n.m.</div>
+      <div class="sub">FCF -$43.1M &rarr; +$260.6M; undefined from a negative base. FCF margin 12.0% in FY2025 and 11.8% TTM; stock-based compensation ($451M in FY2025) exceeds FCF</div>
+    </div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">GAAP vs Non-GAAP Operating Margin vs Free Cash Flow Margin</div>
+    <div class="chart-sub">The gap between non-GAAP (purple) and GAAP (blue) margin is about 17-29 points: mostly stock-based compensation (20.8% of revenue in FY2025, 20.8% in FY2022), plus restructuring ($161.7M in the first nine months of 2026) and amortisation. FCF margin is far above GAAP margin because SBC is non-cash and deferred revenue grows with billings in advance, but it is also held down by network capex (about 15% of revenue).</div>
+    <div class="legend-row"><span><span class="dot" style="background:#60a5fa;"></span>GAAP operating margin</span><span><span class="dot" style="background:#a78bfa;"></span>Non-GAAP operating margin</span><span><span class="dot" style="background:#fbbf24;"></span>FCF margin</span></div>
+<svg viewBox="0 0 700 150">
+<line x1="30" y1="20.0" x2="690" y2="20.0" stroke="#1a2236" stroke-width="1" stroke-dasharray="3 3"/><text x="2" y="23.0" font-size="7.5" fill="#64748b">+20%</text>
+<line x1="30" y1="60.0" x2="690" y2="60.0" stroke="#263049" stroke-width="1" stroke-dasharray=""/><text x="2" y="63.0" font-size="7.5" fill="#64748b">0%</text>
+<line x1="30" y1="100.0" x2="690" y2="100.0" stroke="#1a2236" stroke-width="1" stroke-dasharray="3 3"/><text x="2" y="103.0" font-size="7.5" fill="#64748b">-20%</text>
+<polyline points="60,98.9 185,101.3 310,88.6 435,78.5 560,79.1 685,88.2" fill="none" stroke="#60a5fa" stroke-width="2.2"/>
+<circle cx="60" cy="98.9" r="3.2" fill="#60a5fa"/>
+<circle cx="185" cy="101.3" r="3.2" fill="#60a5fa"/>
+<circle cx="310" cy="88.6" r="3.2" fill="#60a5fa"/>
+<circle cx="435" cy="78.5" r="3.2" fill="#60a5fa"/>
+<circle cx="560" cy="79.1" r="3.2" fill="#60a5fa"/>
+<circle cx="685" cy="88.2" r="3.2" fill="#60a5fa"/>
+<text x="60" y="110.9" text-anchor="middle" font-size="8.5" fill="#bfdbfe">-19.5%</text>
+<text x="185" y="113.3" text-anchor="middle" font-size="8.5" fill="#bfdbfe">-20.6%</text>
+<text x="310" y="100.6" text-anchor="middle" font-size="8.5" fill="#bfdbfe">-14.3%</text>
+<text x="435" y="90.5" text-anchor="middle" font-size="8.5" fill="#bfdbfe">-9.3%</text>
+<text x="560" y="91.1" text-anchor="middle" font-size="8.5" fill="#bfdbfe">-9.6%</text>
+<text x="685" y="100.2" text-anchor="middle" font-size="8.5" fill="#bfdbfe">-14.1%</text>
+<polyline points="60,62.1 185,67.3 310,41.2 435,32.4 560,32.0 685,31.0" fill="none" stroke="#a78bfa" stroke-width="2.2"/>
+<circle cx="60" cy="62.1" r="3.2" fill="#a78bfa"/>
+<circle cx="185" cy="67.3" r="3.2" fill="#a78bfa"/>
+<circle cx="310" cy="41.2" r="3.2" fill="#a78bfa"/>
+<circle cx="435" cy="32.4" r="3.2" fill="#a78bfa"/>
+<circle cx="560" cy="32.0" r="3.2" fill="#a78bfa"/>
+<circle cx="685" cy="31.0" r="3.2" fill="#a78bfa"/>
+<text x="60" y="56.1" text-anchor="middle" font-size="8.5" fill="#ddd6fe">-1.1%</text>
+<text x="185" y="61.3" text-anchor="middle" font-size="8.5" fill="#ddd6fe">-3.7%</text>
+<text x="310" y="35.2" text-anchor="middle" font-size="8.5" fill="#ddd6fe">9.4%</text>
+<text x="435" y="26.4" text-anchor="middle" font-size="8.5" fill="#ddd6fe">13.8%</text>
+<text x="560" y="26.0" text-anchor="middle" font-size="8.5" fill="#ddd6fe">14.0%</text>
+<text x="685" y="25.0" text-anchor="middle" font-size="8.5" fill="#ddd6fe">14.5%</text>
+<polyline points="60,73.1 185,68.2 310,41.6 435,40.0 560,36.0 685,36.4" fill="none" stroke="#fbbf24" stroke-width="2.2"/>
+<circle cx="60" cy="73.1" r="3.2" fill="#fbbf24"/>
+<circle cx="185" cy="68.2" r="3.2" fill="#fbbf24"/>
+<circle cx="310" cy="41.6" r="3.2" fill="#fbbf24"/>
+<circle cx="435" cy="40.0" r="3.2" fill="#fbbf24"/>
+<circle cx="560" cy="36.0" r="3.2" fill="#fbbf24"/>
+<circle cx="685" cy="36.4" r="3.2" fill="#fbbf24"/>
+<text x="60" y="85.1" text-anchor="middle" font-size="8.5" fill="#fde68a">-6.6%</text>
+<text x="185" y="80.2" text-anchor="middle" font-size="8.5" fill="#fde68a">-4.1%</text>
+<text x="310" y="53.6" text-anchor="middle" font-size="8.5" fill="#fde68a">9.2%</text>
+<text x="435" y="52.0" text-anchor="middle" font-size="8.5" fill="#fde68a">10.0%</text>
+<text x="560" y="48.0" text-anchor="middle" font-size="8.5" fill="#fde68a">12.0%</text>
+<text x="685" y="48.4" text-anchor="middle" font-size="8.5" fill="#fde68a">11.8%</text>
+<text x="60" y="146" text-anchor="middle" font-size="8.5" fill="#94a3b8">FY2021</text>
+<text x="185" y="146" text-anchor="middle" font-size="8.5" fill="#94a3b8">FY2022</text>
+<text x="310" y="146" text-anchor="middle" font-size="8.5" fill="#94a3b8">FY2023</text>
+<text x="435" y="146" text-anchor="middle" font-size="8.5" fill="#94a3b8">FY2024</text>
+<text x="560" y="146" text-anchor="middle" font-size="8.5" fill="#94a3b8">FY2025</text>
+<text x="685" y="146" text-anchor="middle" font-size="8.5" fill="#94a3b8">TTM</text>
+</svg>
+  </div>
+
+  <table class="datatable">
+    <tr><th>FY (US$M)</th><th>Revenue</th><th>Gross margin</th><th>GAAP op. income</th><th>GAAP op. margin</th><th>Non-GAAP op. margin</th><th>Net income</th><th>EPS</th><th>FCF</th><th>Capex*</th></tr>
+    <tr><td>FY2021</td><td>656.4</td><td>77.6%</td><td>-127.7</td><td>-19.5%</td><td>-1.1%</td><td>-260.3</td><td>-0.83</td><td>-43.1</td><td>107.7</td></tr>
+    <tr><td>FY2022</td><td>975.2</td><td>76.1%</td><td>-201.2</td><td>-20.6%</td><td>-3.7%</td><td>-193.4</td><td>-0.59</td><td>-39.8</td><td>163.4</td></tr>
+    <tr><td>FY2023</td><td>1,296.7</td><td>76.3%</td><td>-185.5</td><td>-14.3%</td><td>9.4%</td><td>-183.9</td><td>-0.55</td><td>119.5</td><td>134.9</td></tr>
+    <tr><td>FY2024</td><td>1,669.6</td><td>77.3%</td><td>-154.8</td><td>-9.3%</td><td>13.8%</td><td>-78.8</td><td>-0.23</td><td>166.9</td><td>213.5</td></tr>
+    <tr><td>FY2025</td><td>2,167.9</td><td>74.5%</td><td>-207.2</td><td>-9.6%</td><td>14.0%</td><td>-102.3</td><td>-0.29</td><td>260.6</td><td>342.6</td></tr>
+    <tr><td>TTM (Sep 30, 2026)</td><td>2,732.8</td><td>71.9%</td><td>-384.8</td><td>-14.1%</td><td>14.5%</td><td>-239.1</td><td>-0.67</td><td>322.0</td><td>359.7</td></tr>
+  </table>
+  <div class="footer-note" style="margin-top:6px;">*Capex = purchases of property and equipment plus capitalised internal-use software. Gross margin is GAAP gross profit over revenue (FY2021 77.6%, FY2022 76.1%, FY2023 76.3%, FY2024 77.3%, FY2025 74.5%). Non-GAAP operating margin FY2021-25: -1.1%, -3.7%, +9.4%, +13.8%, +14.0%. EPS is GAAP basic and diluted; TTM EPS = -$0.67 (sum of the last four quarters, derived). Weighted basic shares: 312.3M, 326.3M, 333.7M, 341.4M, 348.4M. Stock-based compensation expense (cash-flow statement): $90.1M, $202.8M, $274.0M, $338.5M, $451.5M. No dividends, no buybacks, no stock splits (a Class C share dividend is pending; see Section 3).</div>
+  <div class="footer-note">Source: Cloudflare earnings releases Q4 FY2022 (Feb 9, 2023), Q4 FY2023 (Feb 8, 2024), Q4 FY2025 (Feb 10, 2026), Q2 2026 (Aug 6, 2026) and Q3 2026 (Nov 5, 2026), Form 8-K Ex. 99.1; Fox Business/FactSet annual statement cross-checks.</div>
+</div>
+
+<!-- ============ PAGE 3 — LATEST QUARTER ============ -->
+<div class="page">
+  <div class="sec-head"><div class="sec-num">2</div><div class="sec-title">Latest Quarter (Q3 2026) &amp; the Reacceleration</div></div>
+  <div class="sec-sub">Quarter ended Sep 30, 2026, reported Nov 5, 2026 after the close. Q4 2026 (quarter ending Dec 31, 2026) is not yet reported; aggregators list it for early February 2027 (estimated). Nothing on this page includes it.</div>
+
+  <div class="headline-box">
+    <div class="title">What the quarter actually showed</div>
+    <p>Revenue was $782.5M (+39%), $46M above the top of the $736-737M guide (about 6% above the midpoint), and annualised revenue passed $3B. Non-GAAP operating income was $137.1M (17.5% margin, a record; +60% YoY), GAAP operating loss was $67.9M (-8.7%; -6.7% a year earlier), GAAP net loss $34.1M and FCF $82.1M (10% of revenue, versus 13%). Dollar-based net retention rose to 122% (120% in Q2, 119% a year ago); remaining performance obligations were $2,877M (+34%) and current RPO grew 37%. Customer counts hit records: more than 158,000 net new paying customers in the quarter (+110% YoY, company-reported, driven by developers on Workers, up from 7M to 10M developers in one quarter) and about 5,000 large customers paying over $100K (+25%; 308 added), who now provide 75% of revenue. Geography: US 52% of revenue (+44%), EMEA 26% (+32%), APAC 14% (+32%). Gross margin fell to 71.2% GAAP (72.4% non-GAAP, -290bp YoY), which management attributes mainly to the lower-margin Workers developer platform. Management also pulled forward its GAAP-profitability target to Q4 2026. The stock closed at $244.51 on Nov 5 (-8.3% that day, before the release) and $268.75 on Nov 6 (+9.9%); by Nov 30 it was $331.28.</p>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">Revenue &mdash; Last 8 Quarters (US$M)</div>
+    <div class="chart-sub">Quarter labels are calendar quarters (Q4'24 = quarter ended Dec 31, 2024). Growth troughed near +27% in Q4'24-Q1'25 and has risen every quarter since: +28%, +31%, +34%, +34%, +36%, +39%. Q1 2026 is derived (six months $1,335.8M less Q2 $696.1M).</div>
+    <div class="legend-row"><span><span class="dot" style="background:#2dd4bf;"></span>Quarterly revenue, US$M</span></div>
+<svg viewBox="0 0 700 160"><line x1="10" y1="130" x2="690" y2="130" stroke="#263049" stroke-width="1"/>
+<rect x="30" y="72.5" width="56" height="57.5" fill="#2dd4bf"/><text x="58" y="67.5" text-anchor="middle" font-size="9" fill="#cbd5e1">459.9</text><text x="58" y="145" text-anchor="middle" font-size="9.5" fill="#94a3b8">Q4'24</text>
+<rect x="112" y="70.1" width="56" height="59.9" fill="#2dd4bf"/><text x="140" y="65.1" text-anchor="middle" font-size="9" fill="#cbd5e1">479.1</text><text x="140" y="145" text-anchor="middle" font-size="9.5" fill="#94a3b8">Q1'25</text>
+<rect x="194" y="66.0" width="56" height="64.0" fill="#2dd4bf"/><text x="222" y="61.0" text-anchor="middle" font-size="9" fill="#cbd5e1">512.3</text><text x="222" y="145" text-anchor="middle" font-size="9.5" fill="#94a3b8">Q2'25</text>
+<rect x="276" y="59.7" width="56" height="70.3" fill="#2dd4bf"/><text x="304" y="54.7" text-anchor="middle" font-size="9" fill="#cbd5e1">562.0</text><text x="304" y="145" text-anchor="middle" font-size="9.5" fill="#94a3b8">Q3'25</text>
+<rect x="358" y="53.2" width="56" height="76.8" fill="#2dd4bf"/><text x="386" y="48.2" text-anchor="middle" font-size="9" fill="#cbd5e1">614.5</text><text x="386" y="145" text-anchor="middle" font-size="9.5" fill="#94a3b8">Q4'25</text>
+<rect x="440" y="50.0" width="56" height="80.0" fill="#2dd4bf"/><text x="468" y="45.0" text-anchor="middle" font-size="9" fill="#cbd5e1">639.8</text><text x="468" y="145" text-anchor="middle" font-size="9.5" fill="#94a3b8">Q1'26</text>
+<rect x="522" y="43.0" width="56" height="87.0" fill="#2dd4bf"/><text x="550" y="38.0" text-anchor="middle" font-size="9" fill="#cbd5e1">696.1</text><text x="550" y="145" text-anchor="middle" font-size="9.5" fill="#94a3b8">Q2'26</text>
+<rect x="604" y="32.2" width="56" height="97.8" fill="#2dd4bf"/><text x="632" y="27.2" text-anchor="middle" font-size="9" fill="#cbd5e1">782.5</text><text x="632" y="145" text-anchor="middle" font-size="9.5" fill="#94a3b8">Q3'26</text>
+</svg>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">Non-GAAP Operating Income vs GAAP Operating Loss &mdash; Last 8 Quarters (US$M)</div>
+    <div class="chart-sub">Green = non-GAAP income from operations (grew from $67M to $137M); red = GAAP loss from operations (-$35M to -$68M, with a -$206M spike in Q2'26 that includes $150.7M of restructuring and other charges). The GAAP loss has not narrowed because stock-based compensation keeps rising: SBC and related payroll tax were $174.1M in Q3'26 versus $119.7M a year earlier.</div>
+    <div class="legend-row"><span><span class="dot" style="background:#34d399;"></span>Non-GAAP operating income</span><span><span class="dot" style="background:#f87171;"></span>GAAP operating loss</span></div>
+<svg viewBox="0 0 700 230"><line x1="10" y1="90" x2="690" y2="90" stroke="#475569" stroke-width="1.2"/>
+<rect x="30" y="63.1" width="26" height="26.9" fill="#34d399"/><text x="43" y="59.1" text-anchor="middle" font-size="8.5" fill="#cbd5e1">+67</text>
+<rect x="60" y="90" width="26" height="13.9" fill="#f87171"/><text x="73" y="114.9" text-anchor="middle" font-size="8.5" fill="#cbd5e1">-35</text>
+<text x="58" y="215" text-anchor="middle" font-size="9.5" fill="#94a3b8">Q4'24</text>
+<rect x="112" y="67.6" width="26" height="22.4" fill="#34d399"/><text x="125" y="63.6" text-anchor="middle" font-size="8.5" fill="#cbd5e1">+56</text>
+<rect x="142" y="90" width="26" height="21.3" fill="#f87171"/><text x="155" y="122.3" text-anchor="middle" font-size="8.5" fill="#cbd5e1">-53</text>
+<text x="140" y="215" text-anchor="middle" font-size="9.5" fill="#94a3b8">Q1'25</text>
+<rect x="194" y="61.1" width="26" height="28.9" fill="#34d399"/><text x="207" y="57.1" text-anchor="middle" font-size="8.5" fill="#cbd5e1">+72</text>
+<rect x="224" y="90" width="26" height="26.9" fill="#f87171"/><text x="237" y="127.9" text-anchor="middle" font-size="8.5" fill="#cbd5e1">-67</text>
+<text x="222" y="215" text-anchor="middle" font-size="9.5" fill="#94a3b8">Q2'25</text>
+<rect x="276" y="55.6" width="26" height="34.4" fill="#34d399"/><text x="289" y="51.6" text-anchor="middle" font-size="8.5" fill="#cbd5e1">+86</text>
+<rect x="306" y="90" width="26" height="15.0" fill="#f87171"/><text x="319" y="116.0" text-anchor="middle" font-size="8.5" fill="#cbd5e1">-37</text>
+<text x="304" y="215" text-anchor="middle" font-size="9.5" fill="#94a3b8">Q3'25</text>
+<rect x="358" y="54.2" width="26" height="35.8" fill="#34d399"/><text x="371" y="50.2" text-anchor="middle" font-size="8.5" fill="#cbd5e1">+90</text>
+<rect x="388" y="90" width="26" height="19.7" fill="#f87171"/><text x="401" y="120.7" text-anchor="middle" font-size="8.5" fill="#cbd5e1">-49</text>
+<text x="386" y="215" text-anchor="middle" font-size="9.5" fill="#94a3b8">Q4'25</text>
+<rect x="440" y="60.8" width="26" height="29.2" fill="#34d399"/><text x="453" y="56.8" text-anchor="middle" font-size="8.5" fill="#cbd5e1">+73</text>
+<rect x="470" y="90" width="26" height="24.8" fill="#f87171"/><text x="483" y="125.8" text-anchor="middle" font-size="8.5" fill="#cbd5e1">-62</text>
+<text x="468" y="215" text-anchor="middle" font-size="9.5" fill="#94a3b8">Q1'26</text>
+<rect x="522" y="51.6" width="26" height="38.4" fill="#34d399"/><text x="535" y="47.6" text-anchor="middle" font-size="8.5" fill="#cbd5e1">+96</text>
+<rect x="552" y="90" width="26" height="82.3" fill="#f87171"/><text x="565" y="183.3" text-anchor="middle" font-size="8.5" fill="#cbd5e1">-206</text>
+<text x="550" y="215" text-anchor="middle" font-size="9.5" fill="#94a3b8">Q2'26</text>
+<rect x="604" y="35.2" width="26" height="54.8" fill="#34d399"/><text x="617" y="31.2" text-anchor="middle" font-size="8.5" fill="#cbd5e1">+137</text>
+<rect x="634" y="90" width="26" height="27.2" fill="#f87171"/><text x="647" y="128.2" text-anchor="middle" font-size="8.5" fill="#cbd5e1">-68</text>
+<text x="632" y="215" text-anchor="middle" font-size="9.5" fill="#94a3b8">Q3'26</text>
+</svg>
+  </div>
+
+  <table class="datatable">
+    <tr><th>US$M</th><th>Q4'24</th><th>Q1'25</th><th>Q2'25</th><th>Q3'25</th><th>Q4'25</th><th>Q1'26</th><th>Q2'26</th><th>Q3'26</th></tr>
+    <tr><td>Revenue</td><td>459.9</td><td>479.1</td><td>512.3</td><td>562.0</td><td>614.5</td><td>639.8</td><td>696.1</td><td>782.5</td></tr>
+    <tr><td>Revenue YoY</td><td>+27%</td><td>+27%</td><td>+28%</td><td>+31%</td><td>+34%</td><td>+34%</td><td>+36%</td><td>+39%</td></tr>
+    <tr><td>GAAP gross margin</td><td>76.4%</td><td>75.9%</td><td>74.9%</td><td>74.0%</td><td>73.6%</td><td>71.2%</td><td>71.8%</td><td>71.2%</td></tr>
+    <tr><td>GAAP operating income</td><td>-34.7</td><td>-53.2</td><td>-67.3</td><td>-37.5</td><td>-49.2</td><td>-62.0</td><td>-205.7</td><td>-67.9</td></tr>
+    <tr><td>GAAP operating margin</td><td>-7.5%</td><td>-11.1%</td><td>-13.1%</td><td>-6.7%</td><td>-8.0%</td><td>-9.7%</td><td>-29.6%</td><td>-8.7%</td></tr>
+    <tr><td>Non-GAAP operating income</td><td>67.2</td><td>56.0</td><td>72.3</td><td>85.9</td><td>89.6</td><td>73.1</td><td>96.1</td><td>137.1</td></tr>
+    <tr><td>Non-GAAP operating margin</td><td>14.6%</td><td>11.7%</td><td>14.1%</td><td>15.3%</td><td>14.6%</td><td>11.4%</td><td>13.8%</td><td>17.5%</td></tr>
+    <tr><td>GAAP net income</td><td>-12.8</td><td>-38.5</td><td>-50.4</td><td>-1.3</td><td>-12.1</td><td>-22.9</td><td>-170.0</td><td>-34.1</td></tr>
+    <tr><td>Free cash flow</td><td>47.8</td><td>52.9</td><td>33.3</td><td>75.0</td><td>99.4</td><td>84.1</td><td>56.4</td><td>82.1</td></tr>
+    <tr><td>FCF margin</td><td>10.4%</td><td>11.0%</td><td>6.5%</td><td>13.3%</td><td>16.2%</td><td>13.1%</td><td>8.1%</td><td>10.5%</td></tr>
+  </table>
+  <div class="footer-note" style="margin-top:4px;">Q1'25 and Q1'26 figures are derived from reported six-month totals less Q2 (non-GAAP operating income Q1'25 = $128.3M - $72.3M; Q1'26 = $169.2M - $96.1M). Q4'25 = FY2025 less nine months. YoY for Q4'24-Q3'25 is the company-reported rounded growth; Q1-Q3 2024 comparatives were not re-pulled. Q4'24 FCF is $47.8M per the Q4 FY2025 release.</div>
+
+  <div class="two-col" style="margin-top:8px;">
+    <div class="callout blue" style="flex:1;">
+      <b>Guidance (given Nov 5, 2026):</b> Q4 2026 revenue $845-846M (+38%), non-GAAP operating income $156-157M, non-GAAP EPS $0.43 on about 379M shares. FY2026 revenue $2,963-2,964M (+37%), non-GAAP operating income $462-463M (15.6%), non-GAAP EPS $1.35. The FY guide was $2,785-2,795M in February and $2,864-2,870M in August, so it has been raised twice. Network capex is guided to 14-15% of revenue. The Q4 guide implies growth easing slightly to +38%.
+    </div>
+    <div class="callout blue" style="flex:1;">
+      <b>Workers, AI inference and Zero Trust:</b> Cloudflare does not report revenue for Workers, Workers AI or Zero Trust separately in the documents reviewed here, so no product-level growth rate is shown. What is disclosed: developers 10M (from 7M a quarter earlier); a record 158,000 net new paying customers; gross margin pressure from Workers; and management says security demand (including Zero Trust and AI-found vulnerabilities) is a growing share of large-customer expansion. Management describes an &ldquo;Act 4&rdquo; plan to monetise AI-agent traffic (crawl-for-pay, micropayments); no revenue is disclosed yet.
+    </div>
+  </div>
+  <div class="callout gray" style="margin-top:8px;">
+    <b>Headcount &amp; restructuring:</b> On May 7, 2026 Cloudflare announced a move to an &ldquo;agentic AI-first&rdquo; operating model and cut about 1,100 jobs (about 20% of the 5,156 employees at the end of 2025); headcount was about 4,700 at Sep 30, 2026. Restructuring and other charges were $150.7M in Q2 and $11.0M in Q3 ($161.7M for nine months), excluded from non-GAAP. Management said it expects to hire more in 2027. Operating expenses fell to 55% of revenue in Q3 (down 510bp YoY).
+  </div>
+</div>
+
+<!-- ============ PAGE 4 — VALUATION / BALANCE SHEET / OWNERSHIP ============ -->
+<div class="page">
+  <div class="sec-head"><div class="sec-num">3</div><div class="sec-title">Valuation, Balance Sheet, Dilution &amp; Ownership</div></div>
+  <div class="sec-sub">GAAP P/E is not usable (net losses in every fiscal year FY2021-25 and TTM), so valuation is on price/sales. The balance sheet is net cash after counting the convertible notes at principal; stock-based compensation, convertible-note dilution and founder control through Class B shares are the items to read.</div>
+
+  <div class="chart-card">
+    <div class="chart-title">Price/Sales &mdash; Year-End vs. Current</div>
+    <div class="chart-sub">Current P/S of 43.4x (market cap $118.7B on TTM revenue of $2,732.8M; EV/sales about 43.2x after $5.13B of cash and securities and about $4.5B of convertible principal) compares with a FY2021-25 year-end average of 31.0x (ratio 1.40, a premium of about 40%; excluding the FY2021 peak of 64x the average is 22.8x). Year-end P/S = year-end close &times; that quarter's weighted-average basic shares (a proxy for shares outstanding, except FY2025 which uses the 351.9M actual count) over fiscal-year revenue; these are this site's own estimates. On forward numbers: about 40.1x FY2026 guided revenue ($2,963.5M midpoint), about 245x FY2026 guided non-GAAP EPS ($1.35) and about 179x the FactSet mean FY2027 EPS estimate ($1.85). GAAP P/E is not meaningful (TTM EPS about -$0.67) and TTM FCF of $322M is a 0.27% yield (about 369x P/FCF).</div>
+    <div class="legend-row"><span><span class="dot" style="background:#a78bfa;"></span>Price/Sales (fiscal year-end, then current)</span><span><span class="dot" style="background:#64748b;"></span>FY21-FY25 average</span></div>
+<svg viewBox="0 0 860 260" xmlns="http://www.w3.org/2000/svg">
+<line x1="50" y1="220.0" x2="840" y2="220.0" stroke="#1e293b" stroke-width="1"/><text x="42" y="224.0" text-anchor="end" font-size="11" fill="#64748b">0x</text>
+<line x1="50" y1="170.0" x2="840" y2="170.0" stroke="#1e293b" stroke-width="1"/><text x="42" y="174.0" text-anchor="end" font-size="11" fill="#64748b">20x</text>
+<line x1="50" y1="120.0" x2="840" y2="120.0" stroke="#1e293b" stroke-width="1"/><text x="42" y="124.0" text-anchor="end" font-size="11" fill="#64748b">40x</text>
+<line x1="50" y1="70.0" x2="840" y2="70.0" stroke="#1e293b" stroke-width="1"/><text x="42" y="74.0" text-anchor="end" font-size="11" fill="#64748b">60x</text>
+<line x1="50" y1="20.0" x2="840" y2="20.0" stroke="#1e293b" stroke-width="1"/><text x="42" y="24.0" text-anchor="end" font-size="11" fill="#64748b">80x</text>
+<line x1="50" y1="95.0" x2="840" y2="95.0" stroke="#f87171" stroke-width="1" stroke-dasharray="3,4"/><text x="838" y="91.0" text-anchor="end" font-size="10" fill="#f87171">50x warning line (Tenbagger check)</text>
+<line x1="50" y1="142.4" x2="840" y2="142.4" stroke="#64748b" stroke-width="1.5" stroke-dasharray="6,5"/><text x="835" y="155.4" text-anchor="end" font-size="10" fill="#94a3b8">FY21-FY25 avg: 31.0x</text>
+<path d="M 70,59.6 L 218,181.9 L 366,166.0 L 514,164.5 L 662,140.0 L 810,111.4" fill="none" stroke="#a78bfa" stroke-width="2.5"/>
+<circle cx="70" cy="59.6" r="3" fill="#a78bfa"/><text x="70" y="49.6" text-anchor="middle" font-size="10" fill="#e2e8f0" font-weight="700">64.2x</text><text x="70" y="238" text-anchor="middle" font-size="10.5" fill="#94a3b8">FY2021</text>
+<circle cx="218" cy="181.9" r="3" fill="#a78bfa"/><text x="218" y="171.9" text-anchor="middle" font-size="10" fill="#e2e8f0" font-weight="700">15.2x</text><text x="218" y="238" text-anchor="middle" font-size="10.5" fill="#94a3b8">FY2022</text>
+<circle cx="366" cy="166.0" r="3" fill="#a78bfa"/><text x="366" y="156.0" text-anchor="middle" font-size="10" fill="#e2e8f0" font-weight="700">21.6x</text><text x="366" y="238" text-anchor="middle" font-size="10.5" fill="#94a3b8">FY2023</text>
+<circle cx="514" cy="164.5" r="3" fill="#a78bfa"/><text x="514" y="154.5" text-anchor="middle" font-size="10" fill="#e2e8f0" font-weight="700">22.2x</text><text x="514" y="238" text-anchor="middle" font-size="10.5" fill="#94a3b8">FY2024</text>
+<circle cx="662" cy="140.0" r="3" fill="#a78bfa"/><text x="662" y="130.0" text-anchor="middle" font-size="10" fill="#e2e8f0" font-weight="700">32.0x</text><text x="662" y="238" text-anchor="middle" font-size="10.5" fill="#94a3b8">FY2025</text>
+<circle cx="810" cy="111.4" r="3.5" fill="#a78bfa"/><text x="810" y="101.4" text-anchor="middle" font-size="10" fill="#e2e8f0" font-weight="700">43.4x</text><text x="810" y="238" text-anchor="middle" font-size="10.5" fill="#94a3b8">Now</text>
+</svg>
+  </div>
+
+  <div class="two-col" style="margin-top:0;">
+    <div class="chart-card" style="flex:1;margin-bottom:0;">
+      <div class="chart-title">Capex (US$M, incl. capitalised software) &amp; Capex Intensity</div>
+      <div class="chart-sub">Not asset-light: capex was 16.4%, 16.8%, 10.4%, 12.8% and 15.8% of revenue in FY2021-25 and 13.2% TTM, and guidance for 2026 is 14-15%. Cloudflare owns and leases the servers and network capacity that run its global network; Q3 2026 purchases of property and equipment were $121.8M (16% of revenue).</div>
+<svg viewBox="0 0 700 183"><line x1="10" y1="160" x2="690" y2="160" stroke="#263049" stroke-width="1"/>
+<rect x="30" y="130.1" width="60" height="29.9" fill="#60a5fa"/><text x="60" y="125.1" text-anchor="middle" font-size="8.5" fill="#cbd5e1">$108M (16.4%)</text><text x="60" y="173" text-anchor="middle" font-size="9" fill="#94a3b8">FY2021</text>
+<rect x="140" y="114.6" width="60" height="45.4" fill="#60a5fa"/><text x="170" y="109.6" text-anchor="middle" font-size="8.5" fill="#cbd5e1">$163M (16.8%)</text><text x="170" y="173" text-anchor="middle" font-size="9" fill="#94a3b8">FY2022</text>
+<rect x="250" y="122.5" width="60" height="37.5" fill="#60a5fa"/><text x="280" y="117.5" text-anchor="middle" font-size="8.5" fill="#cbd5e1">$135M (10.4%)</text><text x="280" y="173" text-anchor="middle" font-size="9" fill="#94a3b8">FY2023</text>
+<rect x="360" y="100.7" width="60" height="59.3" fill="#60a5fa"/><text x="390" y="95.7" text-anchor="middle" font-size="8.5" fill="#cbd5e1">$214M (12.8%)</text><text x="390" y="173" text-anchor="middle" font-size="9" fill="#94a3b8">FY2024</text>
+<rect x="470" y="64.8" width="60" height="95.2" fill="#60a5fa"/><text x="500" y="59.8" text-anchor="middle" font-size="8.5" fill="#cbd5e1">$343M (15.8%)</text><text x="500" y="173" text-anchor="middle" font-size="9" fill="#94a3b8">FY2025</text>
+<rect x="580" y="60.1" width="60" height="99.9" fill="#60a5fa"/><text x="610" y="55.1" text-anchor="middle" font-size="8.5" fill="#cbd5e1">$360M (13.2%)</text><text x="610" y="173" text-anchor="middle" font-size="9" fill="#94a3b8">TTM</text>
+</svg>
+    </div>
+    <div class="info-box" style="flex:1;">
+      <div class="title" style="color:#60a5fa;">Balance Sheet (Sep 30, 2026)</div>
+      <p>Cash and equivalents $1,969.5M plus available-for-sale securities $3,159.2M: <b>$5,128.7M</b>. Convertible senior notes (non-current) $4,441.9M carrying value; the 2026 notes (about $1.29B) were repaid in Q3 2026 and a new $2.5B issue was sold (nine-month cash flows: $2,500M gross proceeds, $1,293.8M repaid, $259.5M of capped calls bought). Principal outstanding is about $4.5B (2030 notes $2.0B + 2031 notes $2.5B; derived, not read from the debt footnote). Net cash is about $0.7B on carrying value or $0.6B on principal. Operating lease liabilities $265.6M; deferred revenue $916.2M (current $876.8M); equity $1,464.8M with an accumulated deficit of $1,431.9M. Interest income was $125.5M in the first nine months of 2026, which narrows the GAAP pre-tax loss to $216.6M.</p>
+    </div>
+  </div>
+
+  <div class="two-col" style="margin-top:8px;">
+    <div class="info-box" style="flex:1.1;">
+      <div class="title" style="color:#60a5fa;">Ownership &amp; Voting (Oct 2026 share counts)</div>
+      <div class="ownership-row">
+        <svg width="100" height="100" viewBox="0 0 120 120">
+          <circle cx="60" cy="60" r="50" fill="none" stroke="#1a2236" stroke-width="18"/>
+          <circle cx="60" cy="60" r="50" fill="none" stroke="#fbbf24" stroke-width="18" stroke-dasharray="159.0 155.19" stroke-dashoffset="0" transform="rotate(-90 60 60)"/>
+          <text x="60" y="64" text-anchor="middle" font-size="12" font-weight="700" fill="#f8fafc">~51%</text>
+        </svg>
+        <div class="ownership-legend">
+          <div><span class="dot" style="background:#fbbf24;"></span>Class B (10 votes): 33.3M shares = 333.0M votes, about 50.6% of 658.1M total votes (site arithmetic from the 10-Q cover). Held mostly by co-founders Prince and Zatlyn and related trusts; the exact founder split of Class B was not retrieved</div>
+          <div><span class="dot" style="background:#1a2236;border:1px solid #475569;"></span>Class A (1 vote): 325.1M shares = about 49.4% of votes</div>
+          <div style="font-size:11.5px;color:#94a3b8;">Founder economic stake (estimate): Prince reported about 26.3M shares beneficially owned at Dec 31, 2025 (Schedule 13G/A, about 7.5% of shares) plus Zatlyn's trusts and options, so combined roughly 10% of shares (estimate; the 2026 proxy ownership table could not be read in full).</div>
+        </div>
+      </div>
+    </div>
+    <div class="info-box">
+      <div class="title" style="color:#60a5fa;">Dual-Class Control &amp; the Class C Proposal</div>
+      <p>Class A shares carry one vote and Class B ten votes (convertible one-for-one). At Oct 22, 2026 there were 325,093,979 Class A and 33,298,276 Class B shares. At the June 2026 annual meeting stockholders approved a capitalisation change: every Class A and Class B share would also receive one non-voting Class C share (listed on the NYSE), and the co-founders' Class B shares would be exchanged for Series FF preferred plus Class A so that their combined voting power does not increase; the remaining Class B converts to Class A. The Class C split vote was 419.3M for and 166.2M against. The 10-Q says implementation depends on the outcome of related stockholder litigation, so the new structure is approved but not confirmed as completed. A majority of the board must be independent of the founders and acquisitions paid in Class C above $100M need independent-director approval.</p>
+    </div>
+  </div>
+
+  <div class="callout red" style="margin-top:8px;">
+    <b>Stock-based compensation &amp; dilution:</b> SBC expense was $274.0M (FY2023), $338.5M (FY2024), $451.5M (FY2025, 20.8% of revenue) and $441.7M in the first nine months of 2026 (20.9% of nine-month revenue); with related payroll tax it was $174.1M in Q3 2026 (22.2%). That exceeds FCF every year: FCF minus SBC was about -$191M (FY2025) and about -$219M for the first nine months of 2026 (FCF $222.5M less SBC $441.7M). Weighted basic shares rose from 312.3M (FY2021) to 348.4M (FY2025); the count outstanding is 358.4M at Oct 22, 2026 (+11.9% versus Q4 2021 weighted basic shares of 320.3M; the Dec 2021 year-end count was not retrieved). The convertible notes add potential dilution (non-GAAP diluted shares were 376.5M in Q3 2026 and about 379M are guided for Q4), partly offset by capped calls. There is no buyback. Net share settlement taxes paid were $48.6M in nine months.
+  </div>
+  <div class="callout gray" style="margin-top:8px;">
+    <b>Insider selling:</b> Form 4 listings (FactSet via Fox Business, Nov 30, 2026) show open-market sales by CFO Thomas Seifert on Nov 18, 2026 in tranches of about 100,000 shares at $278-292 (alongside an option exercise of 475,000 shares), and by director Carl Ledbetter on Nov 25, 2026 at about $285-290. Whether these were under pre-set 10b5-1 plans or discretionary, and the total size, were not verified. President Michelle Zatlyn exercised derivative securities on Nov 18 (no open-market sale shown).
+  </div>
+</div>
+
+<!-- ============ PAGE 5 — COMPETITION / CLAIMS ============ -->
+<div class="page">
+  <div class="sec-head"><div class="sec-num">4</div><div class="sec-title">Competition, Reliability &amp; Claims Test</div></div>
+  <div class="sec-sub">Cloudflare competes in three different arenas: CDN/application security (Akamai, Fastly, hyperscalers), Zero Trust/network security (Zscaler, Palo Alto Networks, and others) and the developer platform / AI inference (the hyperscalers and newer AI clouds). Revenue and growth below are company-reported and not like-for-like (different segments, fiscal years and scope).</div>
+
+  <table class="datatable">
+    <tr><th>Company</th><th>Listing</th><th>What was verified</th><th>Dashboard</th></tr>
+    <tr><td>Cloudflare</td><td>NYSE: NET</td><td>Q3 2026 revenue $782.5M (+39%); non-GAAP operating margin 17.5%; GAAP operating margin -8.7%</td><td>this page</td></tr>
+    <tr><td>Akamai</td><td>Nasdaq: AKAM</td><td>Q3 2026 revenue $1.122B, +6% (+7% ex-FX); Cloud Infrastructure Services $109M, +34%. Larger than Cloudflare in revenue today but growing far slower overall</td><td>none yet</td></tr>
+    <tr><td>Fastly</td><td>NYSE: FSLY</td><td>Q3 2026 revenue $190.2M, +20%; Network Services +16%, Security +32%; FY2026 revenue guided to $744-748M</td><td>none yet</td></tr>
+    <tr><td>Zscaler</td><td>Nasdaq: ZS</td><td>Q4 FY2026 (to Jul 2026) revenue $898M, +24.9%; ARR $3.77B; GAAP operating margin -4.0% in FY2026 (site dashboard)</td><td><a href="zs.html" style="color:#5eead4;">Zscaler</a></td></tr>
+    <tr><td>Palo Alto Networks</td><td>Nasdaq: PANW</td><td>Q1 FY2027 (to Oct 2026) revenue $3.44B, +39% (includes the CyberArk acquisition); Next-Gen Security ARR $9.73B (site dashboard)</td><td><a href="panw.html" style="color:#5eead4;">Palo Alto Networks</a></td></tr>
+    <tr><td>CrowdStrike</td><td>Nasdaq: CRWD</td><td>Q2 FY2027 (to Jul 2026) revenue growth +26.0%; adjacent in identity and cloud security rather than a head-on competitor (site dashboard)</td><td><a href="crwd.html" style="color:#5eead4;">CrowdStrike</a></td></tr>
+    <tr><td>Datadog</td><td>Nasdaq: DDOG</td><td>Q3 2026 revenue $1.197B, +35.2%; competes at the edge in observability and developer tooling rather than in networking (site dashboard)</td><td><a href="ddog.html" style="color:#5eead4;">Datadog</a></td></tr>
+    <tr><td>Hyperscalers (AWS, Microsoft, Google)</td><td>not separately analysed</td><td>CloudFront/Azure Front Door/Cloud CDN and each platform's own security and serverless/AI offerings; management cites hyperscaler pricing pressure on the call</td><td>n/a</td></tr>
+  </table>
+  <div class="footer-note" style="margin-top:4px;">Only listed companies with an existing site dashboard are linked. Akamai and Fastly figures are from their Q3 2026 releases as summarised by Morningstar/GlobeNewswire, Zacks and the Fastly 8-K; the four linked dashboards are this site's own pages, whose latest-quarter dates differ from Cloudflare's.</div>
+
+  <div class="callout blue" style="margin-top:8px;">
+    <b>Claim 1: &ldquo;fastest revenue growth in nearly four years&rdquo; &mdash; HOLDS.</b> Q3 2026 growth of +39% compares with +36% in Q2 2026, +34% in Q1 2026, +31% in Q3 2025 and +27% in Q4 2024; the last quarter with higher growth was Q4 2022 (+42%, per the Q4 FY2022 release). Management says no single customer or sector explains it (financials, government and others), though AI-native customers are a growing group.
+  </div>
+  <div class="callout green" style="margin-top:8px;">
+    <b>Claim 2: &ldquo;crossed $3 billion in annualised revenue&rdquo; &mdash; HOLDS (arithmetic).</b> Q3 revenue of $782.5M &times; 4 = $3.13B; fiscal-year revenue is still lower (FY2026 guided to $2.96B, TTM $2.73B).
+  </div>
+  <div class="callout" style="margin-top:8px;">
+    <b>Claim 3: &ldquo;GAAP profitability in Q4 2026&rdquo; &mdash; UNVERIFIED (guidance).</b> The company says it expects GAAP profitability in Q4 2026, earlier than previously targeted; the press release does not reconcile non-GAAP guidance to GAAP (it says a reconciliation is unavailable). It is not stated here whether this means GAAP operating income or GAAP net income. Q4 non-GAAP operating income is guided to $156-157M, while Q3 SBC and related payroll tax alone were $174M and Q3 GAAP operating income was -$67.9M, so GAAP <i>operating</i> profit would need a large swing; interest income of about $45M a quarter makes a GAAP <i>net</i> profit easier. Treat as an open item for the Q4 report.
+  </div>
+  <div class="callout red" style="margin-top:8px;">
+    <b>Reliability record (outages).</b> The Nov 18, 2025 outage (a latent bug in a bot-management configuration file; core traffic degraded for hours) and the Dec 5, 2025 incident (about 28% of HTTP traffic affected, per a third-party summary; a global-configuration flag change) led to an engineering programme called &ldquo;Code Orange: Fail Small&rdquo;, declared complete on May 1, 2026. In 2026 the largest incident found was on Feb 20, 2026: an automated cleanup task withdrew BYOIP (bring-your-own-IP) routes for a subset of customers for about six hours (duration per one third-party summary; Cloudflare's own post-mortem exists but was not read in full). No 2026 outage of the Nov 2025 scale was found, but the search covered only post-mortem and press coverage, not status-page history. Because customers route production traffic through Cloudflare, outages are a standing brand and contract-credit risk.
+  </div>
+  <div class="callout gray" style="margin-top:8px;">
+    <b>Where the competitive pressure shows up:</b> management cited hyperscalers and first-generation Zero Trust vendors as sources of pricing pressure, and gross margin has fallen from 76.4% in Q4 2024 to 71.2% in Q3 2026 (5.2pp). The Workers platform wins on cost-to-acquire (lower sales cost) but carries lower gross margin than security products.
+  </div>
+</div>
+
+<!-- ============ PAGE 6 — SCORECARD ============ -->
+<div class="page">
+  <div class="sec-head"><div class="sec-num">5</div><div class="sec-title">14-Criterion Investment Scorecard</div></div>
+  <div class="sec-sub">Scored against this site's fixed checklist, applied mechanically. #2, #4 and #9 are N/A (EBIT and FCF start from losses; FCF/EBIT is meaningless on a negative EBIT), so their weights (11 + 8 + 8 = 27) are dropped from the Martinero denominator (105 &minus; 27 = 78). Market concentration (#6) is scored 1&ndash;5 and folded into the 14-item tally (1&ndash;2 = Met, 3&ndash;5 = Not met). Growth CAGRs are FY2021-25 (4 years). Criterion #14 compares FY2025 gross margin with FY2022's.</div>
+
+  <table class="datatable criteria-table">
+    <tr><th>#</th><th>Criterion</th><th>Threshold</th><th>Cloudflare (NET)</th><th>Status</th></tr>
+        <tr><td>1</td><td>Revenue CAGR (4yr, FY21-25)</td><td>&ge;15%</td><td>+34.8% &mdash; $656.4M &rarr; $2,167.9M (FY2025 +29.8%; Q3 2026 +39%); organic apart from small tuck-ins (score 5/5)</td><td><span class="status-pill status-met">Met</span></td></tr>
+    <tr><td>2</td><td>EBIT CAGR (4yr, FY21-25)</td><td>&ge;15%</td><td>n.m. &mdash; GAAP operating loss of $127.7M (FY2021) to $207.2M (FY2025); growth rate undefined from a negative base. N/A, weight dropped</td><td><span class="status-pill status-na">N/A</span></td></tr>
+    <tr><td>3</td><td>EBIT margin, latest FY</td><td>&ge;20%</td><td>-9.6% GAAP (FY2025); TTM -14.1%, Q3 2026 -8.7%. Non-GAAP 14.0% (FY25) and 17.5% (Q3'26) excludes ~$450M of annual SBC and restructuring charges and is not scored (score 0/5)</td><td><span class="status-pill status-not">Not met</span></td></tr>
+    <tr><td>4</td><td>FCF CAGR (4yr, FY21-25)</td><td>&ge;15%</td><td>n.m. &mdash; FCF -$43.1M (FY2021) to +$260.6M (FY2025); undefined from a negative base. N/A, weight dropped</td><td><span class="status-pill status-na">N/A</span></td></tr>
+    <tr><td>5</td><td>Market share &mdash; #1 or #2 in category</td><td>#1 or #2</td><td>Third-party site surveys (W3Techs, not re-verified here) have long shown Cloudflare as the most-used CDN/reverse proxy by website count, but Akamai's revenue is larger ($1.12B vs $0.78B in Q3 2026) and Zscaler and Palo Alto are larger in Zero Trust/SASE. Strong #2 by revenue in edge/CDN-security, judgment (score 4/5)</td><td><span class="status-pill status-met">Met</span></td></tr>
+    <tr><td>6</td><td>Market concentration &mdash; 1&ndash;2 = Met, 3&ndash;5 = Not met</td><td>1 (mono) &ndash; 5 (open)</td><td>Score 4 &mdash; fragmented: Akamai, Fastly, three hyperscalers, Zscaler, Palo Alto, Netskope, Cisco and many others across its three arenas; no verified top-N share (score 1/5)</td><td><span class="status-pill status-not">Not met (score 4)</span></td></tr>
+    <tr><td>7</td><td>ROIC vs WACC</td><td>ROIC clears WACC</td><td>ROIC about -3.4% (FactSet, FY2025, third-party) against any positive WACC (a WACC figure was not retrieved; a value near 10% is typical for this profile). Negative spread, GAAP operating loss on a growing capital base (score 0/5)</td><td><span class="status-pill status-not">Not met</span></td></tr>
+    <tr><td>8</td><td>Net debt/EBITDA</td><td>&lt;2x</td><td>Net cash: $5,128.7M of cash and securities vs convertible notes of $4,441.9M carrying / ~$4.5B principal (derived), plus $265.6M of leases. EBITDA is negative on a GAAP basis so a ratio is not meaningful, but net cash scores the top band (score 5/5)</td><td><span class="status-pill status-met">Met</span></td></tr>
+    <tr><td>9</td><td>FCF conversion (FCF/EBIT)</td><td>&ge;80%</td><td>n.m. &mdash; FY2025 GAAP EBIT is negative (-$207.2M), so FCF/EBIT is undefined. For context, FY2025 FCF of $260.6M was 86% of non-GAAP operating income ($303.9M) but only about 58% of SBC. N/A, weight dropped</td><td><span class="status-pill status-na">N/A</span></td></tr>
+    <tr><td>10</td><td>Entry multiple vs. own history</td><td>at/below average</td><td>P/S 43.4x vs FY21-25 year-end average 31.0x (ratio 1.40); GAAP P/E not usable (losses in all years), so P/S is the stated proxy. Ratio above 1.30 (score 0/5)</td><td><span class="status-pill status-not">Not met</span></td></tr>
+    <tr><td>11</td><td>Share count trend &mdash; flat/declining</td><td>flat/declining</td><td>358.4M outstanding (Oct 22, 2026) vs Q4 2021 weighted basic 320.3M = +11.9% (FY21-25 weighted basic +11.6%); no buybacks, SBC about 21% of revenue, convertible notes add potential dilution (score 1/5)</td><td><span class="status-pill status-not">Not met</span></td></tr>
+    <tr><td>12</td><td>Insider/founder ownership &mdash; meaningful</td><td>meaningful</td><td>Founders Prince and Zatlyn hold an estimated ~10% of shares (Prince ~7.5% per 13G/A; combined figure is an estimate) and control the board through ten-vote Class B shares (Class B = about 51% of total votes, held mostly but not only by founders). 5-15% band (score 3/5)</td><td><span class="status-pill status-met">Met</span></td></tr>
+    <tr><td>13</td><td>Capex intensity</td><td>low / asset-light</td><td>15.8% of revenue in FY2025 incl. capitalised software (14.6% for property and equipment alone); TTM 13.2%; guided 14-15% for 2026. 15-20% band (score 1/5)</td><td><span class="status-pill status-not">Not met</span></td></tr>
+    <tr><td>14</td><td>Margin Stability &mdash; gross margin (&Delta; &ge; -1.0pp, 3-yr)</td><td>&Delta; &ge; -1.0pp (3-yr)</td><td>Basis: gross margin (revenue less cost of revenue). 76.15% (FY2022) &rarr; 74.51% (FY2025), -1.63pp; Q3 2026 71.2% and TTM 71.9% show the slide continuing (score 1/5)</td><td><span class="status-pill status-not">Not met</span></td></tr>
+  </table>
+
+  <div class="callout gray" style="margin-top:6px;">
+    <b>Score arithmetic (Martinero Index = &Sigma; points/5 &times; weight &divide; (105 &minus; N/A weights) &times; 100):</b> #1 5&times;13/5=13.0 &middot; #2 N/A &middot; #3 0 &middot; #4 N/A &middot; #5 4&times;7/5=5.6 &middot; #6 1&times;6/5=1.2 &middot; #7 0 &middot; #8 5&times;6/5=6.0 &middot; #9 N/A &middot; #10 0 &middot; #11 1&times;4/5=0.8 &middot; #12 3&times;5/5=3.0 &middot; #13 1&times;4/5=0.8 &middot; #14 1&times;5/5=1.0. Total 31.4 / 78 = <b>40/100</b>. Criteria met: 4/14 on the binary thresholds (3 N/A). <b>Judgment calls:</b> #5 and #6 are qualitative (no verified market-share percentage); #7 uses a third-party ROIC and no sourced WACC; #10 uses P/S because GAAP P/E is unusable; #12 uses an estimated combined founder stake; #13 includes capitalised internal-use software (excluding it gives 14.6%, a 2/5); #8 counts the convertible notes at principal.
+  </div>
+
+  <div class="two-col">
+    <div class="info-box working">
+      <div class="title">What's Working</div>
+      <p>Growth at scale is reaccelerating: +34%, +36% and +39% in the first three quarters of 2026 on a $3B run rate, with FY2026 guidance raised twice to +37%. Large customers (about 5,000, +25%) are 75% of revenue, net retention rose to 122% and RPO grew 34%. Non-GAAP operating margin hit a record 17.5%, FCF has been positive since FY2023 ($260.6M in FY2025) and the company holds $5.1B of cash and securities, more than its convertible debt. A record 158,000 net new paying customers and 10M developers feed a growing developer-platform and AI-agent narrative, and the founders still run the company and control the vote.</p>
+    </div>
+    <div class="info-box watch">
+      <div class="title">What to Watch</div>
+      <p>No GAAP operating profit in any year, and 2026 added $161.7M of restructuring on top of SBC of about 21% of revenue (larger than FCF). Gross margin has fallen from 77.3% (FY2024) to 71.2% (Q3 2026) and FCF margin slipped to 10% in Q3. The stock trades at 43.4x trailing sales (1.4x its own FY21-25 average) and about 245x FY2026 non-GAAP EPS, after a 35% rise in four weeks. Share count is up about 12% since 2021 and $4.5B of convertibles are outstanding. Founders vote the Class B shares and the pending Class C / Series FF restructuring is tied up in litigation. Outage risk is structural (Nov 2025, Dec 2025, Feb 2026), competition from hyperscalers and Zero Trust incumbents is rising, and Q4 results (early Feb 2027) will test the guided GAAP profitability.</p>
+    </div>
+  </div>
+
+  <div class="footer-note">
+    <b>Sources:</b> Cloudflare earnings releases (Form 8-K Ex. 99.1) for Q3 2026 (Nov 5, 2026), Q2 2026 (Aug 6, 2026), Q4/FY2025 (Feb 10, 2026), Q4/FY2023 (Feb 8, 2024) and Q4/FY2022 (Feb 9, 2023); Form 10-Q for Q3 2026 (share counts, capitalisation changes) and the 2026 proxy statement (Class C proposal), SEC EDGAR; GuruFocus/Yahoo Finance summary of the Q3 2026 earnings call (geography, large customers, DNR, RPO, headcount); FactSet via Fox Business (Nov 30, 2026 price, 52-week range, analyst ratings and targets, Form 4 listings, ROIC, annual statements); S&amp;P Global via StockAnalysis (daily closes Sep-Nov 2026); Digrin (month-end closes); Akamai and Fastly Q3 2026 releases (via Morningstar/GlobeNewswire, Zacks, SEC); Cloudflare blog post-mortems and press coverage of the Feb 20, 2026 outage and the May 2026 restructuring. Third-party and derived figures are labelled where used.
+  </div>
+</div>
+
+<!-- PAGE 7 — TENBAGGER -->
+<div class="page">
+  <div class="sec-head"><div class="sec-num">6</div><div class="sec-title">Tenbagger check</div></div>
+  <div class="sec-sub">A six-point checklist for stocks that might multiply tenfold, tested against Cloudflare's numbers. Result: <b style="color:#34d399;">2 pass</b> (revenue acceleration; the P/S warning is not triggered), <b style="color:#fbbf24;">2 partial</b> (profitability flip, dilution), <b style="color:#f87171;">2 fail</b> (starting size, ROIC). These tests are separate from, and do not change, the 14-criterion scorecard.</div>
+
+  <div class="callout red">
+    <b>1. Small starting cap (under ~$5&ndash;10B) &mdash; FAIL.</b> Market cap is about $118.7B ($331.28 &times; 358.4M shares, Nov 30, 2026 close; a quote page shows $100.8B on a stale share basis), about 12 to 24 times the checklist ceiling. For context it was about $42.1B at the end of 2021, $14.8B at 2022, $28.0B at 2023, $37.0B at 2024 and $69.4B at 2025 (site estimates from year-end close and share count). A tenfold from here implies a cap near $1.19 trillion (arithmetic below, not a forecast).
+  </div>
+
+  <div class="callout green">
+    <b>2. Revenue acceleration toward 40%+ &mdash; PASS.</b> Year-on-year growth: FY2022 +48.6%, FY2023 +33.0%, FY2024 +28.8%, FY2025 +29.8%; by quarter Q4'24 +27%, Q1'25 +27%, Q2'25 +28%, Q3'25 +31%, Q4'25 +34%, Q1'26 +34%, Q2'26 +36%, Q3'26 +39%. Growth has risen for seven straight quarters and is within one point of 40% at a $3B run rate; guidance is +38% for Q4 and +37% for FY2026. Caveats: it is the first year of acceleration after two years near 29%, guidance is a single-quarter step down, and a 40% rate at a much larger base is harder to sustain.
+  </div>
+
+  <div class="callout">
+    <b>3. Profitability flip (operating margin moving from negative toward positive, and when) &mdash; PARTIAL.</b> Non-GAAP operating margin has already flipped: -1.1% (FY21), -3.7%, +9.4%, +13.8%, +14.0% (FY25), 17.5% in Q3 2026. GAAP operating margin has not: -19.5%, -20.6%, -14.3%, -9.3%, -9.6% (FY25), -8.7% in Q3 2026 and -14.1% TTM. Management guides to GAAP profitability in Q4 2026 (basis not specified). Stock-based compensation (22% of revenue in Q3) is the main bridge between the two.
+  </div>
+
+  <div class="callout red">
+    <b>4. ROIC trending toward ~20% &mdash; FAIL.</b> ROIC is about -3.4% (FactSet, FY2025, third-party) and GAAP operating profit is negative, so there is no positive return on invested capital to trend. Reaching 20% would need GAAP operating profit of several hundred million dollars on a capital base that now includes $5B of convertible-funded cash. Management does not publish a ROIC target; it targets non-GAAP operating margin and a &ldquo;rule of 50&rdquo; (growth plus margin).
+  </div>
+
+  <div class="callout green">
+    <b>5. Warning: P/S above 50x &mdash; NOT TRIGGERED (pass), but close.</b> P/S is 43.4x on TTM revenue of $2,732.8M (about 40.1x FY2026 guided revenue; EV/sales 43.2x). Year-end P/S was 64x (FY2021, above the 50x line), 15x, 22x, 22x and 32x for FY2022-25. At 50x the market cap would be about $137B, or about 15% above today's. Other valuation measures are far above 50x: about 245x FY2026 guided non-GAAP EPS and about 369x TTM FCF.
+  </div>
+
+  <div class="callout">
+    <b>6. Warning: dilution (share-count change over 3&ndash;5 years) &mdash; PARTIAL.</b> Weighted basic shares: 312.3M (FY21) &rarr; 326.3M &rarr; 333.7M &rarr; 341.4M &rarr; 348.4M (FY25); 358.4M outstanding now, +11.9% versus Q4 2021 (about +2.3% a year). SBC of $452M (FY25) and $442M (nine months 2026) is about 21% of revenue and there is no buyback; $4.5B of convertible notes (partly hedged by capped calls) add potential share issuance. That is inside the &lsquo;rising 5&ndash;15%&rsquo; band, below the dilution seen at Rocket Lab (+42%) and TransMedics (+25%), but steady and SBC-driven.
+  </div>
+
+  <div class="headline-box" style="margin-top:8px;">
+    <div class="title">What would have to be true for 2x, 5x and 10x in 5 years (arithmetic only, not a forecast)</div>
+    <p>Starting point: market cap $118.7B (Nov 30, 2026), TTM revenue $2,732.8M, P/S 43.4x. The table shows what a 2x ($237.5B), 5x ($593.6B) and 10x ($1,187.3B) market cap would require by about Nov 2031, holding the share count flat; it does not predict any outcome. The two multiples are: today's 43.4x, and 10x as an illustrative round number for a mature, high-quality software multiple.</p>
+    <table class="mini">
+      <tr><th>Target</th><th>Required market cap</th><th>Revenue needed at 43.4x P/S</th><th>Implied 5-yr revenue CAGR</th><th>Revenue needed at 10x P/S</th><th>Implied 5-yr revenue CAGR</th></tr>
+      <tr><td>2x (+100%)</td><td>$237.5B</td><td>$5.47B (2.0x TTM)</td><td>+14.9% a year</td><td>$23.75B (8.7x TTM)</td><td>+54.1% a year</td></tr>
+      <tr><td>5x (+400%)</td><td>$593.6B</td><td>$13.66B (5.0x TTM)</td><td>+38.0% a year</td><td>$59.36B (21.7x TTM)</td><td>+85.1% a year</td></tr>
+      <tr><td>10x (+900%)</td><td>$1,187.3B</td><td>$27.33B (10.0x TTM)</td><td>+58.5% a year</td><td>$118.73B (43.4x TTM)</td><td>+112.6% a year</td></tr>
+    </table>
+    <p style="margin-top:8px;">How to read it: if the multiple stays at 43.4x, 2x needs revenue of about $5.5B (about +15% a year, below today's 39%); 5x needs about $13.7B (+38% a year) and 10x about $27.3B (+58% a year), against management's own FY2026 guide of +37% and a Q4 guide of +38%. For comparison, if revenue compounded at 30% for five years it would reach about $10.1B; at today's multiple that is a market cap of about $441B (3.7x), and at 10x about $101B (0.9x). At 35% a year ($12.3B) the figures would be about $532B (4.5x) at 43.4x and about $123B (1.0x) at 10x. If the share count keeps growing about 2.3% a year, the same per-share result needs a roughly 1.12x larger market cap, so every figure above would rise by about an eighth. This is a what-has-to-be-true calculation with round assumptions, not a price target or probability.</p>
+  </div>
+
+  <div class="callout blue">
+    <b>Caveat:</b> Checklists like this are built from the winners we remember (survivorship bias): many stocks that matched them did not multiply, and most that did looked risky and expensive at the time. This is research, not a recommendation.
+  </div>
+</div>
+
+<!-- PAGE: SHARE PRICE HISTORY -->
+<div class="page">
+  <div class="sec-head"><div class="sec-num">7</div><div class="sec-title">Share Price &mdash; Last 5 Years</div></div>
+  <div class="sec-sub">Cloudflare, Inc. &mdash; NYSE, USD share price trend. Points are calendar year-end closes (last close of each December, unadjusted; no stock split) plus the Nov 30, 2026 close. NET has traded since Sep 2019, so the full five-year window is covered; the first point is the Dec 31, 2021 close.</div>
+
+  <div class="chart-card">
+    <div class="chart-title">Cloudflare, Inc. &mdash; Year-End Close (NYSE, USD)</div>
+    <div class="chart-sub">A very volatile path: $131.50 (Dec 2021) to $45.21 (Dec 2022, -66%), then +84% to $83.26 (Dec 2023), +29% to $107.68 (Dec 2024), +83% to $197.15 (Dec 2025) and +68% to $331.28 by Nov 30, 2026 (52-week range $158.85 &ndash; $370.35). Year-end closes are month-end closes from Digrin and are approximate; the Nov 30, 2026 close is FactSet via Fox Business. The dashed line is the annualised price CAGR over about 4.9 years, excluding dividends (none paid).</div>
+<svg viewBox="0 0 700 210" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2dd4bf" stop-opacity="0.28"/><stop offset="100%" stop-color="#2dd4bf" stop-opacity="0"/></linearGradient></defs>
+<line x1="46" y1="20" x2="680" y2="20" stroke="#1a2236" stroke-width="1"/>
+<line x1="46" y1="60" x2="680" y2="60" stroke="#1a2236" stroke-width="1"/>
+<line x1="46" y1="100" x2="680" y2="100" stroke="#1a2236" stroke-width="1"/>
+<line x1="46" y1="140" x2="680" y2="140" stroke="#1a2236" stroke-width="1"/>
+<line x1="46" y1="180" x2="680" y2="180" stroke="#1a2236" stroke-width="1"/>
+<text x="200" y="24" text-anchor="middle" font-size="10.5" fill="#fbbf24" font-weight="700">5-Yr CAGR (FY21&rarr;Now): +20.7%</text>
+<path d="M 46.0,124.4 L 172.8,160.9 L 299.6,144.8 L 426.4,134.5 L 553.2,96.7 L 680.0,40.0 L 680.0,180.0 L 46.0,180.0 Z" fill="url(#lg)" stroke="none"/>
+<line x1="46.0" y1="124.4" x2="680.0" y2="40.0" stroke="#fbbf24" stroke-width="1.6" stroke-dasharray="5 4"/>
+<path d="M 46.0,124.4 L 172.8,160.9 L 299.6,144.8 L 426.4,134.5 L 553.2,96.7 L 680.0,40.0" fill="none" stroke="#2dd4bf" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="46.0" cy="124.4" r="3" fill="#0e1626" stroke="#2dd4bf" stroke-width="1.6"/><text x="46.0" y="114.4" font-size="10.5" fill="#e2e8f0" text-anchor="middle" font-weight="700">$131.50</text><text x="46.0" y="198.0" font-size="9.5" fill="#7c8aa5" text-anchor="middle">FY21</text>
+<circle cx="172.8" cy="160.9" r="3" fill="#0e1626" stroke="#2dd4bf" stroke-width="1.6"/><text x="172.8" y="150.9" font-size="10.5" fill="#e2e8f0" text-anchor="middle" font-weight="700">$45.21</text><text x="172.8" y="198.0" font-size="9.5" fill="#7c8aa5" text-anchor="middle">FY22</text>
+<circle cx="299.6" cy="144.8" r="3" fill="#0e1626" stroke="#2dd4bf" stroke-width="1.6"/><text x="299.6" y="134.8" font-size="10.5" fill="#e2e8f0" text-anchor="middle" font-weight="700">$83.26</text><text x="299.6" y="198.0" font-size="9.5" fill="#7c8aa5" text-anchor="middle">FY23</text>
+<circle cx="426.4" cy="134.5" r="3" fill="#0e1626" stroke="#2dd4bf" stroke-width="1.6"/><text x="426.4" y="124.5" font-size="10.5" fill="#e2e8f0" text-anchor="middle" font-weight="700">$107.68</text><text x="426.4" y="198.0" font-size="9.5" fill="#7c8aa5" text-anchor="middle">FY24</text>
+<circle cx="553.2" cy="96.7" r="3" fill="#0e1626" stroke="#2dd4bf" stroke-width="1.6"/><text x="553.2" y="86.7" font-size="10.5" fill="#e2e8f0" text-anchor="middle" font-weight="700">$197.15</text><text x="553.2" y="198.0" font-size="9.5" fill="#7c8aa5" text-anchor="middle">FY25</text>
+<circle cx="680.0" cy="40.0" r="4" fill="#2dd4bf" stroke="#2dd4bf" stroke-width="1.6"/><text x="678" y="30.0" font-size="10.5" fill="#e2e8f0" text-anchor="end" font-weight="700">$331.28</text><text x="680.0" y="198.0" font-size="9.5" fill="#e2e8f0" text-anchor="middle">Now</text>
+</svg>
+  </div>
+
+  <div class="footer-note">
+    The first point is the Dec 31, 2021 close, about six weeks after the stock's Nov 2021 peak (month-end close $188.24 in Nov 2021), so the CAGR (+20.7% a year) is measured from a high base and is not a verdict on the business. Intra-year highs and lows are not shown. Currency: USD throughout.<br>
+    Not investment advice &mdash; for personal research only.
+  </div>
+</div>
+
+<script src="../assets/live.js" defer></script>
+</body>
+</html>
