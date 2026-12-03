@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>The Coca-Cola Company — Investment Case Dashboard</title>
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="alternate icon" href="../favicon.ico">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Not Your Financial Advisor">
+<meta property="og:url" content="https://notyourfinancialadvisor.com/companies/coca-cola.html">
+<meta property="og:title" content="The Coca-Cola Company — Investment Case Dashboard">
+<meta property="og:description" content="Personal, fixed-checklist investment research dashboards covering 60+ companies. Not financial advice.">
+<meta property="og:image" content="https://notyourfinancialadvisor.com/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The Coca-Cola Company — Investment Case Dashboard">
+<meta name="twitter:description" content="Personal, fixed-checklist investment research dashboards covering 60+ companies. Not financial advice.">
+<meta name="twitter:image" content="https://notyourfinancialadvisor.com/assets/og-image.png">
+<style>
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; }
+body { margin:0; background:#0a0e1a; color:#e2e8f0; font-family: 'Segoe UI', Arial, sans-serif; }
+.page { width: 210mm; height: 297mm; padding: 11mm 13mm; background: #0a0e1a; position: relative; overflow: hidden; page-break-after: always; }
+.page:last-child { page-break-after: auto; }
+.page{ margin:0 auto; }
+@media screen{ .page{ width:min(1100px, 94vw); } }
+@media print{ .page{ width:210mm !important; margin:0 !important; } }
+.eyebrow { color:#2dd4bf; font-size:11px; font-weight:700; letter-spacing:1.3px; text-transform:uppercase; margin-bottom:6px; }
+h1 { color:#f8fafc; font-size:26px; margin:0 0 10px 0; font-weight:700; }
+.badges { display:flex; gap:6px; margin-bottom:12px; flex-wrap:wrap; }
+.badge { background:#141b2e; border:1px solid #263049; border-radius:6px; padding:4px 10px; font-size:12px; color:#cbd5e1; }
+.badge.warn { background:#2a2110; border:1px solid #6b4a10; color:#fbbf24; font-weight:600; }
+.price { font-size:30px; font-weight:700; color:#f8fafc; margin:2px 0 0 0; }
+.price-sub { color:#7c8aa5; font-size:12px; margin-bottom:14px; }
+.metrics-row { display:flex; gap:10px; margin-bottom:12px; }
+.mcard { flex:1; background:#111827; border:1px solid #232c42; border-radius:10px; padding:12px 13px; }
+.mcard .label { font-size:11px; letter-spacing:0.8px; color:#7c8aa5; text-transform:uppercase; font-weight:700; margin-bottom:6px; }
+.mcard .val { font-size:20px; font-weight:700; color:#f8fafc; line-height:1.15; }
+.mcard .val.green { color:#34d399; } .mcard .val.red { color:#f87171; }
+.mcard .sub { font-size:11.5px; color:#7c8aa5; margin-top:4px; }
+.mcard .note { font-size:10.5px; color:#64748b; margin-top:6px; line-height:1.35; }
+.summary-card { background:#111827; border:1px solid #232c42; border-radius:10px; padding:14px 16px; margin-bottom:12px; display:flex; align-items:center; gap:18px; }
+.summary-legend { flex:1; font-size:12.5px; color:#cbd5e1; line-height:1.75; }
+.dot { display:inline-block; width:9px; height:9px; border-radius:50%; margin-right:7px; }
+.narrative { font-size:13px; color:#cbd5e1; line-height:1.65; margin-bottom:10px; }
+.callout { border-left:3px solid #f59e0b; background:#1a1710; border-radius:6px; padding:10px 13px; font-size:12.5px; color:#d6d3c4; line-height:1.55; }
+.callout b { color:#fbbf24; }
+.callout.blue { border-left-color:#3b82f6; background:#0f1a2e; color:#cfe0f5; } .callout.blue b { color:#60a5fa; }
+.callout.gray { border-left-color:#475569; background:#12151f; color:#cbd5e1; }
+.bignum-corner { position:absolute; right:13mm; bottom:9mm; font-size:15px; font-weight:700; color:#1c2438; letter-spacing:1px; }
+.sec-head { display:flex; align-items:center; gap:9px; margin-bottom:5px; }
+.sec-num { width:22px; height:22px; border-radius:50%; background:#2dd4bf; color:#052e2a; font-weight:700; font-size:13px; display:flex; align-items:center; justify-content:center; }
+.sec-title { font-size:18px; font-weight:700; color:#f8fafc; }
+.sec-sub { font-size:12px; color:#7c8aa5; margin:0 0 9px 31px; line-height:1.4; }
+.chart-card { background:#111827; border:1px solid #232c42; border-radius:10px; padding:10px 14px; margin-bottom:7px; }
+.chart-title { font-size:13.5px; font-weight:700; color:#f1f5f9; margin-bottom:2px; }
+.chart-sub { font-size:11.5px; color:#7c8aa5; margin-bottom:4px; line-height:1.35; }
+.legend-row { display:flex; gap:14px; margin-bottom:3px; font-size:11.5px; color:#94a3b8; flex-wrap:wrap; }
+.legend-row .dot { width:8px; height:8px; }
+.chart-card svg { width:100%; display:block; }
+.cagr-row { display:flex; gap:10px; margin-bottom:10px; }
+.cagr-card { flex:1; background:#111827; border:1px solid #232c42; border-radius:10px; padding:11px 13px; }
+.cagr-card .label { font-size:11px; letter-spacing:0.8px; color:#7c8aa5; text-transform:uppercase; font-weight:700; margin-bottom:5px; }
+.cagr-card .val { font-size:19px; font-weight:700; }
+.cagr-card .sub { font-size:11.5px; color:#7c8aa5; margin-top:3px; }
+table.datatable { width:100%; border-collapse:collapse; font-size:12px; }
+table.datatable th { text-align:left; color:#5eead4; font-size:11px; letter-spacing:0.6px; text-transform:uppercase; padding:6px 8px; border-bottom:1px solid #263049; font-weight:700; }
+table.datatable td { padding:6px 8px; border-bottom:1px solid #1a2236; color:#dbe4f0; }
+table.datatable tr:last-child td { border-bottom:none; }
+.criteria-table th, .criteria-table td { font-size:12px; }
+.status-pill { font-weight:700; font-size:10.5px; padding:2px 8px; border-radius:5px; display:inline-block; }
+.status-met { background:#0d2b20; color:#34d399; } .status-not { background:#301414; color:#f87171; } .status-score { background:#2a2110; color:#fbbf24; }
+.two-col { display:flex; gap:10px; margin-top:10px; }
+.info-box { flex:1; background:#111827; border:1px solid #232c42; border-radius:10px; padding:11px 13px; }
+.info-box .title { font-size:12.5px; font-weight:700; margin-bottom:6px; letter-spacing:0.4px; text-transform:uppercase; }
+.info-box.working .title { color:#34d399; } .info-box.watch .title { color:#f87171; }
+.info-box p { font-size:12px; color:#cbd5e1; line-height:1.55; margin:0; }
+.footer-note { font-size:10.5px; color:#5b6b85; line-height:1.5; margin-top:10px; text-align:center; } .footer-note b { color:#8a97ad; }
+.headline-box { background:#0f1a2e; border:1px solid #24406b; border-radius:10px; padding:10px 14px; margin-bottom:8px; }
+.headline-box .title { color:#60a5fa; font-size:13.5px; font-weight:700; margin-bottom:5px; } .headline-box p { font-size:12px; color:#cfe0f5; line-height:1.6; margin:0; }
+.ownership-row { display:flex; align-items:center; gap:22px; }
+.ownership-legend div { font-size:12.5px; color:#cbd5e1; margin-bottom:8px; }
+@media screen{ .page{ width:min(1100px, 94vw); } }
+.personal-note { background:#151024; border:1px solid #3b2a5c; border-radius:10px; padding:12px 15px; margin-bottom:10px; }
+.personal-note .title { color:#c4b5fd; font-size:13px; font-weight:700; margin-bottom:6px; }
+.personal-note p { font-size:12px; color:#dcd6ee; line-height:1.6; margin:0 0 7px 0; }
+.personal-note p:last-child { margin-bottom:0; }
+@media screen{ .page{ height:auto !important; overflow:visible !important; } }
+
+.callout.green { border-left-color:#22c55e; background:#0f1a10; color:#d4f5d8; } .callout.green b { color:#4ade80; }
+.callout.red { border-left-color:#ef4444; background:#1f0f0f; color:#f5d4d4; } .callout.red b { color:#f87171; }
+.badge.star { background:#241a05; border:1px solid #92650f; color:#fcd34d; font-weight:700; }
+.status-na { background:#1a2030; color:#94a3b8; }
+.status-part { background:#2a2110; color:#fbbf24; }
+.mini { width:100%; border-collapse:collapse; font-size:12px; margin-top:6px; }
+.mini th { text-align:left; color:#5eead4; font-size:11px; padding:5px 8px; border-bottom:1px solid #263049; text-transform:uppercase; letter-spacing:0.5px; }
+.mini td { padding:5px 8px; border-bottom:1px solid #1a2236; color:#dbe4f0; }
+</style>
+</head>
+<body>
+
+<!-- ============ PAGE 1 — COVER / SUMMARY ============ -->
+<div class="page">
+  <div class="eyebrow">Investment Case Dashboard</div>
+  <h1>The Coca-Cola Company</h1>
+  <div class="badges">
+    <div class="badge">NYSE: KO</div>
+    <div class="badge">FY = Calendar Year (quarters end on fixed dates, Q3 = Oct 2, 2026)</div>
+    <div class="badge">HQ: Atlanta, Georgia</div>
+    <div class="badge">Reports &amp; trades in USD</div>
+    <div class="badge">CEO: Henrique Braun (since Mar 31, 2026); James Quincey executive chairman</div>
+    <div class="badge warn">Trailing P/E 27.9x vs ~25.4x own FY21-25 average (+10%) &mdash; Barron's called the valuation the highest in 25 years (Nov 2026)</div>
+    <div class="badge star">Tenbagger-pitch test: ROIC, P/S, dilution and the profitability test pass; starting size and revenue acceleration fail (see Section 5). Research only, not a recommendation.</div>
+  </div>
+
+  <div class="price">$94.58</div>
+  <div class="price-sub">Dec 2, 2026 close (NYSE, USD; S&amp;P Global Market Intelligence via StockAnalysis) &middot; Market cap &asymp; $406.9B (4.302B shares &times; $94.58) &middot; 52-wk range $67.27 &ndash; $100.56 (as of Nov 27, 2026 data) &middot; Beta 0.27 (5Y, S&amp;P) &middot; Analyst consensus: Buy (26 analysts), average price target $99.84 (set vs. the $97.40 Nov 27 close; about +5.6% from today's close) &middot; Dividend $0.53 per quarter ($2.12 annualised, 2.24% yield), 64 consecutive annual increases; ex-dividend date was Dec 1, 2026 &middot; Next report (Q4 2026): expected Feb 2027, date not yet confirmed</div>
+  <div style="font-size:10.5px;color:#7c8aa5;margin-bottom:8px;"><b style="color:#94a3b8;">Market position:</b> the world's largest non-alcoholic beverage company by value, selling concentrates and syrups to bottling partners (about 200 countries and territories; more than 700,000 people across the system including bottlers). It competes most directly with <a href="pepsico.html" style="color:#5eead4;">PepsiCo</a>, plus Keurig Dr Pepper, Monster, Nestl&eacute; and Danone in water and coffee, and many local brands; large bottlers such as Coca-Cola Europacific Partners and Coca-Cola HBC are partners rather than competitors.</div>
+  <div class="callout gray" style="margin-bottom:12px;"><b style="color:#94a3b8;">Definition note:</b> every figure is in US dollars. &ldquo;Operating income / EBIT&rdquo; on this page is <b>GAAP operating income</b> as reported; the company's <b>comparable (non-GAAP)</b> operating margin is shown beside it (it excludes items such as impairments and the fairlife remeasurement). &ldquo;Free cash flow&rdquo; is operating cash flow minus capex, which is the company's own non-GAAP definition. Organic revenue growth is the company's non-GAAP measure (excludes currency and acquisitions/divestitures).</div>
+
+  <div class="metrics-row">
+    <div class="mcard">
+      <div class="label">Revenue (FY2025)</div>
+      <div class="val">$47.9B</div>
+      <div class="sub green" style="color:#34d399;">+1.9% reported, +5% organic</div>
+      <div class="note">Q3 2026: $13.4B, +7% reported and organic, unit case volume +5%, price/mix +1%. Reported growth is held back by currency and refranchising; Q4 2026 and FY2027 face a further acquisition/divestiture headwind (~4% and ~8%) as bottling operations are sold.</div>
+    </div>
+    <div class="mcard">
+      <div class="label">Operating Margin (GAAP)</div>
+      <div class="val" style="color:#34d399;">28.7%</div>
+      <div class="sub">FY2025; comparable 31.2%; Q3 2026: 33.4% / 32.9%</div>
+      <div class="note">FY2024 was 21.2% after a $3.1B fairlife charge; FY2025 includes a $960M BODYARMOR trademark impairment in Q4. Gross margin 61.6% (FY2025), 63.2% in Q3 2026.</div>
+    </div>
+    <div class="mcard">
+      <div class="label">ROIC vs Est. WACC</div>
+      <div class="val" style="color:#34d399;">20.7% vs ~5.5%</div>
+      <div class="sub">Third-party (S&amp;P Global) estimates</div>
+      <div class="note">Spread of roughly 15pp; the WACC estimate looks low, but the spread stays above 12pp even at an 8% WACC.</div>
+    </div>
+    <div class="mcard">
+      <div class="label">Net Debt / EBITDA</div>
+      <div class="val" style="color:#34d399;">~1.5x</div>
+      <div class="sub">Oct 2, 2026; net debt $25.0B</div>
+      <div class="note">Debt $41.6B less cash and securities $16.6B; TTM EBITDA ~$16.4B. Falling since FY2025 ($32.1B on S&amp;P's lease-inclusive basis) as the Q1 2025 fairlife payment is absorbed.</div>
+    </div>
+    <div class="mcard" style="border-color:#4c1d95;">
+      <div class="label" style="color:#a78bfa;">Martinero Index</div>
+      <div class="val" style="color:#c4b5fd;">58/100</div>
+      <div class="sub">Weighted score (see About)</div>
+      <div class="note">A top-tier moat and returns (market share, ROIC, margin, stable gross margin), held back by single-digit growth, a distorted FCF base and a rich entry multiple.</div>
+    </div>
+  </div>
+
+  <div class="summary-card">
+    <svg width="120" height="120" viewBox="0 0 120 120">
+      <circle cx="60" cy="60" r="50" fill="none" stroke="#1a2236" stroke-width="18"/>
+      <circle cx="60" cy="60" r="50" fill="none" stroke="#34d399" stroke-width="18" stroke-dasharray="179.5 314.16" stroke-dashoffset="0" transform="rotate(-90 60 60)"/>
+      <circle cx="60" cy="60" r="50" fill="none" stroke="#f87171" stroke-width="18" stroke-dasharray="134.6 314.16" stroke-dashoffset="-179.5" transform="rotate(-90 60 60)"/>
+      <text x="60" y="56" text-anchor="middle" font-size="20" font-weight="700" fill="#f8fafc">8/14</text>
+      <text x="60" y="72" text-anchor="middle" font-size="8" fill="#7c8aa5">fully met</text>
+    </svg>
+    <div class="summary-legend">
+      <div><span class="dot" style="background:#34d399;"></span><b>8 criteria fully met</b> &mdash; EBIT margin, market share (#1), market concentration (Coke/Pepsi duopoly in sodas), ROIC vs WACC, net debt/EBITDA, share count (flat), capex intensity and gross-margin stability (+2.11pp)</div>
+      <div><span class="dot" style="background:#f87171;"></span><b>6 not met</b> &mdash; revenue CAGR (+5.5%), EBIT CAGR (+7.5%), FCF CAGR (-17.2%, fairlife payment), FCF conversion (38.5% reported), entry multiple vs own history (+10% premium) and insider ownership (0.57%)</div>
+    </div>
+  </div>
+
+  <div class="narrative">
+    The Coca-Cola Company sells beverage concentrates and syrups to a worldwide network of bottling partners, who make, package and distribute the finished drinks; it also owns some bottlers and finished-product operations (about 41% of FY2025 revenue) and brands including Coca-Cola, Sprite, Fanta, Powerade, Minute Maid, smartwater, fairlife and Costa. The model is capital-light and unusually profitable: GAAP operating margin was 28.7% in FY2025 and 33.4% in Q3 2026, gross margin is above 60%, ROIC is around 20% and capex is about 4% of revenue. The weakness is growth. Reported revenue compounded at only 5.5% a year over FY2021-25 and 1.9% in FY2025, volume was flat in FY2025 (0%), and the 2025 free cash flow was cut to $5.3B by a one-off $6.07B fairlife contingent-consideration payment. 2026 has been better: unit case volume grew 3%, 5% and 5% in Q1-Q3, organic revenue +10%, +6% and +7%, and the company raised 2026 guidance in July and again in October (organic revenue at least 5%, comparable EPS growth at least 11%, free cash flow at least $13.0B). New CEO Henrique Braun took over on March 31, 2026 (James Quincey is executive chairman), the sale of the 75% controlling stake in Coca-Cola Beverages Africa to Coca-Cola HBC closed on Nov 25, 2026, and CFO John Murphy will be succeeded by David Elkins in April 2027. The stock is up about 34% over 52 weeks and trades at 27.9x trailing earnings, a 10% premium to its own FY21-25 average. The debate is therefore not about quality; it is about how much of that quality is already in the price.
+  </div>
+
+  <div class="callout">
+    <b>Three things distort the headline numbers:</b> (1) <b>fairlife</b> &mdash; a $3.1B remeasurement charge depressed FY2024 operating income and a $6.07B payment cut FY2025 free cash flow, so FY2024-25 EBIT and FCF growth rates are noisy (FY2025 FCF excluding the payment: $11.4B); (2) <b>currency and portfolio changes</b> &mdash; reported revenue lags organic (+2% vs +5% in FY2025) because of currency and refranchising, and the African bottling sale will remove roughly 8% from FY2027 comparable revenue (company guidance, with only ~2% on EPS); (3) <b>calendar effects</b> &mdash; Q1 2026 had six extra days and Q4 2026 has six fewer, which inflates Q1 and deflates Q4 reported growth (unit case volume is day-adjusted).
+  </div>
+
+  <div class="bignum-corner">KO</div>
+</div>
+
+<!-- ============ PAGE 2 — FIVE-YEAR ANNUAL FINANCIALS ============ -->
+<div class="page">
+  <div class="sec-head"><div class="sec-num">1</div><div class="sec-title">Five-Year Financial Trajectory</div></div>
+  <div class="sec-sub">FY2021-FY2025, USD millions as reported by Coca-Cola (Operating income = GAAP; Free cash flow = operating cash flow minus capex). FY2024 and FY2025 are distorted by fairlife items (see below). The last row is trailing twelve months to Oct 2, 2026.</div>
+
+  <div class="chart-card">
+    <div class="chart-title">Revenue, Operating Income &amp; Free Cash Flow &mdash; Annual ($m)</div>
+    <div class="chart-sub">True relative scale (axis in $ billions). Revenue climbed steadily ($38.7B to $47.9B) while GAAP operating income stayed in a $10-14B range, and free cash flow fell to $4.7B (FY2024) and $5.3B (FY2025) before recovering to a $14.3B trailing figure.</div>
+    <div class="legend-row"><span><span class="dot" style="background:#2dd4bf;"></span>Net operating revenues</span><span><span class="dot" style="background:#60a5fa;"></span>Operating income (GAAP)</span><span><span class="dot" style="background:#fbbf24;"></span>Free cash flow</span></div>
+    <svg viewBox="0 0 860 280" xmlns="http://www.w3.org/2000/svg">
+<line x1="60" y1="240.0" x2="840" y2="240.0" stroke="#1e293b" stroke-width="1"/><text x="50" y="244.0" text-anchor="end" font-size="11" fill="#64748b">0</text>
+<line x1="60" y1="196.0" x2="840" y2="196.0" stroke="#1e293b" stroke-width="1"/><text x="50" y="200.0" text-anchor="end" font-size="11" fill="#64748b">10bn</text>
+<line x1="60" y1="152.0" x2="840" y2="152.0" stroke="#1e293b" stroke-width="1"/><text x="50" y="156.0" text-anchor="end" font-size="11" fill="#64748b">20bn</text>
+<line x1="60" y1="108.0" x2="840" y2="108.0" stroke="#1e293b" stroke-width="1"/><text x="50" y="112.0" text-anchor="end" font-size="11" fill="#64748b">30bn</text>
+<line x1="60" y1="64.0" x2="840" y2="64.0" stroke="#1e293b" stroke-width="1"/><text x="50" y="68.0" text-anchor="end" font-size="11" fill="#64748b">40bn</text>
+<line x1="60" y1="20.0" x2="840" y2="20.0" stroke="#1e293b" stroke-width="1"/><text x="50" y="24.0" text-anchor="end" font-size="11" fill="#64748b">50bn</text>
+<line x1="60" y1="240" x2="840" y2="240" stroke="#475569" stroke-width="1.3"/>
+<rect x="85" y="69.9" width="30" height="170.1" rx="2" fill="#2dd4bf"/><text x="100" y="64.9" text-anchor="middle" font-size="10" fill="#cbd5e1" font-weight="400">38,655</text>
+<rect x="123" y="194.6" width="30" height="45.4" rx="2" fill="#60a5fa"/><text x="138" y="189.6" text-anchor="middle" font-size="10" fill="#ffffff" font-weight="700">10,308</text>
+<rect x="161" y="190.5" width="30" height="49.5" rx="2" fill="#fbbf24"/><text x="176" y="185.5" text-anchor="middle" font-size="10" fill="#fde68a" font-weight="400">11,258</text>
+<text x="138" y="262" text-anchor="middle" font-size="11" fill="#94a3b8">2021</text>
+<rect x="241" y="50.8" width="30" height="189.2" rx="2" fill="#2dd4bf"/><text x="256" y="45.8" text-anchor="middle" font-size="10" fill="#cbd5e1" font-weight="400">43,004</text>
+<rect x="279" y="192.0" width="30" height="48.0" rx="2" fill="#60a5fa"/><text x="294" y="187.0" text-anchor="middle" font-size="10" fill="#ffffff" font-weight="700">10,909</text>
+<rect x="317" y="198.1" width="30" height="41.9" rx="2" fill="#fbbf24"/><text x="332" y="193.1" text-anchor="middle" font-size="10" fill="#fde68a" font-weight="400">9,534</text>
+<text x="294" y="262" text-anchor="middle" font-size="11" fill="#94a3b8">2022</text>
+<rect x="397" y="38.7" width="30" height="201.3" rx="2" fill="#2dd4bf"/><text x="412" y="33.7" text-anchor="middle" font-size="10" fill="#cbd5e1" font-weight="400">45,754</text>
+<rect x="435" y="190.2" width="30" height="49.8" rx="2" fill="#60a5fa"/><text x="450" y="185.2" text-anchor="middle" font-size="10" fill="#ffffff" font-weight="700">11,311</text>
+<rect x="473" y="197.1" width="30" height="42.9" rx="2" fill="#fbbf24"/><text x="488" y="192.1" text-anchor="middle" font-size="10" fill="#fde68a" font-weight="400">9,747</text>
+<text x="450" y="262" text-anchor="middle" font-size="11" fill="#94a3b8">2023</text>
+<rect x="553" y="32.9" width="30" height="207.1" rx="2" fill="#2dd4bf"/><text x="568" y="27.9" text-anchor="middle" font-size="10" fill="#cbd5e1" font-weight="400">47,061</text>
+<rect x="591" y="196.0" width="30" height="44.0" rx="2" fill="#60a5fa"/><text x="606" y="191.0" text-anchor="middle" font-size="10" fill="#ffffff" font-weight="700">9,992</text>
+<rect x="629" y="219.1" width="30" height="20.9" rx="2" fill="#fbbf24"/><text x="644" y="214.1" text-anchor="middle" font-size="10" fill="#fde68a" font-weight="400">4,741</text>
+<text x="606" y="262" text-anchor="middle" font-size="11" fill="#94a3b8">2024</text>
+<rect x="709" y="29.1" width="30" height="210.9" rx="2" fill="#2dd4bf"/><text x="724" y="24.1" text-anchor="middle" font-size="10" fill="#cbd5e1" font-weight="400">47,941</text>
+<rect x="747" y="179.4" width="30" height="60.6" rx="2" fill="#60a5fa"/><text x="762" y="174.4" text-anchor="middle" font-size="10" fill="#ffffff" font-weight="700">13,762</text>
+<rect x="785" y="216.7" width="30" height="23.3" rx="2" fill="#fbbf24"/><text x="800" y="211.7" text-anchor="middle" font-size="10" fill="#fde68a" font-weight="400">5,296</text>
+<text x="762" y="262" text-anchor="middle" font-size="11" fill="#f8fafc">2025</text>
+</svg>
+  </div>
+
+  <div class="cagr-row">
+    <div class="cagr-card"><div class="label">Revenue CAGR (4yr, FY21-25)</div><div class="val" style="color:#f87171;">+5.5%</div><div class="sub">$38.7B &rarr; $47.9B reported; organic growth ran higher (FY2021 +16%, FY2023 +12%, FY2024 +12%, FY2025 +5%)</div></div>
+    <div class="cagr-card"><div class="label">EBIT CAGR (4yr, FY21-25)</div><div class="val" style="color:#f87171;">+7.5%</div><div class="sub">GAAP operating income $10.3B &rarr; $13.8B; FY2024 ($10.0B) carried a $3.1B fairlife charge</div></div>
+    <div class="cagr-card"><div class="label">FCF CAGR (4yr, FY21-25)</div><div class="val" style="color:#f87171;">-17.2%</div><div class="sub">$11.3B &rarr; $5.3B; excluding the $6.07B fairlife payment FY2025 was $11.4B (+0.2% CAGR)</div></div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">Operating (EBIT) Margin Trend &mdash; GAAP operating income / net revenues</div>
+    <div class="chart-sub">GAAP margin fell from 26.7% to 21.2% (FY2024, fairlife charge) and rebounded to 28.7%. The company's comparable (non-GAAP) margin was 29.1% (FY2023), 30.0% (FY2024) and 31.2% (FY2025), a steadier line. Earlier-year comparable margins were not re-verified for this build.</div>
+    <svg viewBox="0 0 700 107">
+<line x1="30" y1="90" x2="690" y2="90" stroke="#263049" stroke-width="1"/>
+<line x1="30" y1="66" x2="690" y2="66" stroke="#1a2236" stroke-width="1" stroke-dasharray="3 3"/><text x="2" y="69" font-size="7.5" fill="#64748b">10%</text>
+<line x1="30" y1="42" x2="690" y2="42" stroke="#1a2236" stroke-width="1" stroke-dasharray="3 3"/><text x="2" y="45" font-size="7.5" fill="#64748b">20%</text>
+<line x1="30" y1="18" x2="690" y2="18" stroke="#1a2236" stroke-width="1" stroke-dasharray="3 3"/><text x="2" y="21" font-size="7.5" fill="#64748b">30%</text>
+<polyline points="60,26.0 205,29.1 350,30.7 495,39.0 640,21.1" fill="none" stroke="#34d399" stroke-width="2.2"/>
+<circle cx="60" cy="26.0" r="3.2" fill="#34d399"/><text x="60" y="100" text-anchor="middle" font-size="8" fill="#94a3b8">2021</text><text x="60" y="19.0" text-anchor="middle" font-size="8" fill="#cbd5e1">26.7%</text>
+<circle cx="205" cy="29.1" r="3.2" fill="#34d399"/><text x="205" y="100" text-anchor="middle" font-size="8" fill="#94a3b8">2022</text><text x="205" y="22.1" text-anchor="middle" font-size="8" fill="#cbd5e1">25.4%</text>
+<circle cx="350" cy="30.7" r="3.2" fill="#34d399"/><text x="350" y="100" text-anchor="middle" font-size="8" fill="#94a3b8">2023</text><text x="350" y="23.7" text-anchor="middle" font-size="8" fill="#cbd5e1">24.7%</text>
+<circle cx="495" cy="39.0" r="3.2" fill="#34d399"/><text x="495" y="100" text-anchor="middle" font-size="8" fill="#94a3b8">2024</text><text x="495" y="32.0" text-anchor="middle" font-size="8" fill="#cbd5e1">21.2%</text>
+<circle cx="640" cy="21.1" r="3.2" fill="#34d399"/><text x="640" y="100" text-anchor="middle" font-size="8" fill="#94a3b8">2025</text><text x="640" y="14.1" text-anchor="middle" font-size="8" fill="#cbd5e1">28.7%</text>
+</svg>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">Gross Margin Trend &mdash; gross profit / net revenues (basis for criterion 14)</div>
+    <div class="chart-sub">Gross margin rose from 59.5% (FY2023) to 61.6% (FY2025), +2.11pp over the three years, and reached 63.2% in Q3 2026. FY2022 was the low (58.1%) when input costs and finished-product mix weighed.</div>
+    <svg viewBox="0 0 700 107">
+<line x1="30" y1="90" x2="690" y2="90" stroke="#263049" stroke-width="1"/>
+<line x1="30" y1="55" x2="690" y2="55" stroke="#1a2236" stroke-width="1" stroke-dasharray="3 3"/><text x="2" y="58" font-size="7.5" fill="#64748b">60%</text>
+<line x1="30" y1="20" x2="690" y2="20" stroke="#1a2236" stroke-width="1" stroke-dasharray="3 3"/><text x="2" y="23" font-size="7.5" fill="#64748b">65%</text>
+<polyline points="60,53.1 205,68.0 350,58.3 495,47.6 640,43.6" fill="none" stroke="#34d399" stroke-width="2.2"/>
+<circle cx="60" cy="53.1" r="3.2" fill="#34d399"/><text x="60" y="100" text-anchor="middle" font-size="8" fill="#94a3b8">2021</text><text x="60" y="46.1" text-anchor="middle" font-size="8" fill="#cbd5e1">60.3%</text>
+<circle cx="205" cy="68.0" r="3.2" fill="#34d399"/><text x="205" y="100" text-anchor="middle" font-size="8" fill="#94a3b8">2022</text><text x="205" y="61.0" text-anchor="middle" font-size="8" fill="#cbd5e1">58.1%</text>
+<circle cx="350" cy="58.3" r="3.2" fill="#34d399"/><text x="350" y="100" text-anchor="middle" font-size="8" fill="#94a3b8">2023</text><text x="350" y="51.3" text-anchor="middle" font-size="8" fill="#cbd5e1">59.5%</text>
+<circle cx="495" cy="47.6" r="3.2" fill="#34d399"/><text x="495" y="100" text-anchor="middle" font-size="8" fill="#94a3b8">2024</text><text x="495" y="40.6" text-anchor="middle" font-size="8" fill="#cbd5e1">61.1%</text>
+<circle cx="640" cy="43.6" r="3.2" fill="#34d399"/><text x="640" y="100" text-anchor="middle" font-size="8" fill="#94a3b8">2025</text><text x="640" y="36.6" text-anchor="middle" font-size="8" fill="#cbd5e1">61.6%</text>
+</svg>
+  </div>
+
+  <table class="datatable">
+    <tr><th>FY ($m)</th><th>Revenue</th><th>Op. Income (GAAP)</th><th>Op. Margin</th><th>Net Income</th><th>EPS</th><th>Free Cash Flow</th><th>FCF/EBIT</th><th>Capex</th><th>Div/share</th></tr>
+    <tr><td>FY2021</td><td>38,655</td><td>10,308</td><td>26.7%</td><td>9,771</td><td>$2.25</td><td>11,258</td><td>109%</td><td>1,367</td><td>$1.68</td></tr>
+    <tr><td>FY2022</td><td>43,004</td><td>10,909</td><td>25.4%</td><td>9,542</td><td>$2.19</td><td>9,534</td><td>87%</td><td>1,484</td><td>$1.76</td></tr>
+    <tr><td>FY2023</td><td>45,754</td><td>11,311</td><td>24.7%</td><td>10,714</td><td>$2.47</td><td>9,747</td><td>86%</td><td>1,852</td><td>$1.84</td></tr>
+    <tr><td>FY2024</td><td>47,061</td><td>9,992</td><td>21.2%</td><td>10,631</td><td>$2.46</td><td>4,741</td><td>47%</td><td>2,064</td><td>$1.94</td></tr>
+    <tr><td>FY2025</td><td>47,941</td><td>13,762</td><td>28.7%</td><td>13,107</td><td>$3.04</td><td>5,296</td><td>38%</td><td>2,112</td><td>$2.04</td></tr>
+    <tr><td>TTM (Oct 2, '26)</td><td>51,054</td><td>15,337</td><td>30.0%</td><td>14,629</td><td>$3.39</td><td>14,282</td><td>93%</td><td>1,945</td><td>$2.12*</td></tr>
+  </table>
+  <div class="footer-note" style="margin-top:6px;">GAAP operating income FY2021-23 as reported in the 10-K (FY2023 margin 24.7% and FY2024 21.2% confirmed in the Q4 2024 release); FY2024-25 from the Q4 2025 release. TTM = FY2025 + nine months 2026 &minus; nine months 2025. *Annualised current quarterly dividend ($0.53 &times; 4); paid dividends per share were $1.68, $1.76, $1.84, $1.94 and $2.04 for FY2021-25. Net income is attributable to shareowners. Net debt (S&amp;P, lease-inclusive): $31.6B, $30.6B, $30.9B, $32.1B, $32.1B for FY2021-25.</div>
+  <div class="footer-note">Source: Coca-Cola earnings releases (Q4 2024, Q4 2025, Q3 2026), 10-K filings; StockAnalysis.com (S&amp;P Global Market Intelligence) for FY2021-23 statement lines and cash-flow cross-checks. All figures in USD.</div>
+</div>
+
+<!-- ============ PAGE 3 — LATEST QUARTER ============ -->
+<div class="page">
+  <div class="sec-head"><div class="sec-num">2</div><div class="sec-title">Latest Quarter (Q3 2026) &amp; Guidance</div></div>
+  <div class="sec-sub">Quarter ended Oct 2, 2026, reported on Oct 27, 2026 (guidance raised again). Eight quarters shown so the chart spans the FY2025 slowdown and the 2026 re-acceleration. Q4 2026 results are due in Feb 2027.</div>
+
+  <div class="headline-box">
+    <div class="title">What the quarter actually showed</div>
+    <p>Net revenues grew 7% to $13.4B (organic +7%: concentrate sales +7%, price/mix +1%, currency +1%, acquisitions/divestitures -1%); unit case volume rose 5%, led by India, China, Mexico and Brazil, with Coca-Cola Zero Sugar +16%. Operating income grew 12% to $4.47B, GAAP operating margin was 33.4% (32.0% a year earlier) and comparable margin 32.9% (31.9%); EPS grew 8% to $0.93 and comparable EPS 11% to $0.91. Concentrate sales ran 2 points ahead of volume on shipment timing, so part of the 7% is timing. By region, Latin America (organic +16%, price/mix +7%) and Bottling Investments (+12%) led, while North America was weaker (volume flat, organic +3%) and EMEA lost value share (France, UK). Year to date, free cash flow was $11.4B versus $2.4B a year earlier, because the first nine months of 2025 included the $6.07B fairlife payment.</p>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">Net Revenues &mdash; Last 8 Quarters ($bn)</div>
+    <div class="chart-sub">Reported net operating revenues. Q1 2026 was lifted by six extra days; Q4 2025 and Q2 2025 are the seasonal swing points. Q3 2026 and Q2 2026 are both $13.38B.</div>
+    <div class="legend-row"><span><span class="dot" style="background:#2dd4bf;"></span>Quarterly net revenues, $bn</span></div>
+    <svg viewBox="0 0 700 160">
+<line x1="10" y1="130" x2="690" y2="130" stroke="#263049" stroke-width="1"/>
+<rect x="30" y="43.7" width="56" height="86.3" fill="#2dd4bf"/><text x="58" y="38.7" text-anchor="middle" font-size="9" fill="#cbd5e1">11.5</text><text x="58" y="145" text-anchor="middle" font-size="9.5" fill="#94a3b8">Q4'24</text>
+<rect x="110" y="46.8" width="56" height="83.2" fill="#2dd4bf"/><text x="138" y="41.8" text-anchor="middle" font-size="9" fill="#cbd5e1">11.1</text><text x="138" y="145" text-anchor="middle" font-size="9.5" fill="#94a3b8">Q1'25</text>
+<rect x="190" y="36.3" width="56" height="93.7" fill="#2dd4bf"/><text x="218" y="31.3" text-anchor="middle" font-size="9" fill="#cbd5e1">12.5</text><text x="218" y="145" text-anchor="middle" font-size="9.5" fill="#94a3b8">Q2'25</text>
+<rect x="270" y="36.9" width="56" height="93.1" fill="#2dd4bf"/><text x="298" y="31.9" text-anchor="middle" font-size="9" fill="#cbd5e1">12.5</text><text x="298" y="145" text-anchor="middle" font-size="9.5" fill="#94a3b8">Q3'25</text>
+<rect x="350" y="41.6" width="56" height="88.4" fill="#2dd4bf"/><text x="378" y="36.6" text-anchor="middle" font-size="9" fill="#cbd5e1">11.8</text><text x="378" y="145" text-anchor="middle" font-size="9.5" fill="#94a3b8">Q4'25</text>
+<rect x="430" y="36.8" width="56" height="93.2" fill="#2dd4bf"/><text x="458" y="31.8" text-anchor="middle" font-size="9" fill="#cbd5e1">12.5</text><text x="458" y="145" text-anchor="middle" font-size="9.5" fill="#94a3b8">Q1'26</text>
+<rect x="510" y="30.0" width="56" height="100.0" fill="#2dd4bf"/><text x="538" y="25.0" text-anchor="middle" font-size="9" fill="#cbd5e1">13.4</text><text x="538" y="145" text-anchor="middle" font-size="9.5" fill="#94a3b8">Q2'26</text>
+<rect x="590" y="30.0" width="56" height="100.0" fill="#2dd4bf"/><text x="618" y="25.0" text-anchor="middle" font-size="9" fill="#cbd5e1">13.4</text><text x="618" y="145" text-anchor="middle" font-size="9.5" fill="#94a3b8">Q3'26</text>
+</svg>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">Comparable Operating Margin (non-GAAP) &mdash; Last 8 Quarters</div>
+    <div class="chart-sub">Company-reported comparable operating margin by quarter. Q4 is seasonally lowest (about 24%) because marketing and year-end costs are heaviest; GAAP margins in the table also include items such as the Q4 2025 $960M BODYARMOR impairment (15.6%).</div>
+    <div class="legend-row"><span><span class="dot" style="background:#60a5fa;"></span>Comparable operating margin, %</span></div>
+    <svg viewBox="0 0 700 160">
+<line x1="10" y1="130" x2="690" y2="130" stroke="#263049" stroke-width="1"/>
+<rect x="30" y="63.3" width="56" height="66.7" fill="#60a5fa"/><text x="58" y="58.3" text-anchor="middle" font-size="9" fill="#cbd5e1">24.0%</text><text x="58" y="145" text-anchor="middle" font-size="9.5" fill="#94a3b8">Q4'24</text>
+<rect x="110" y="36.1" width="56" height="93.9" fill="#60a5fa"/><text x="138" y="31.1" text-anchor="middle" font-size="9" fill="#cbd5e1">33.8%</text><text x="138" y="145" text-anchor="middle" font-size="9.5" fill="#94a3b8">Q1'25</text>
+<rect x="190" y="33.6" width="56" height="96.4" fill="#60a5fa"/><text x="218" y="28.6" text-anchor="middle" font-size="9" fill="#cbd5e1">34.7%</text><text x="218" y="145" text-anchor="middle" font-size="9.5" fill="#94a3b8">Q2'25</text>
+<rect x="270" y="41.4" width="56" height="88.6" fill="#60a5fa"/><text x="298" y="36.4" text-anchor="middle" font-size="9" fill="#cbd5e1">31.9%</text><text x="298" y="145" text-anchor="middle" font-size="9.5" fill="#94a3b8">Q3'25</text>
+<rect x="350" y="62.2" width="56" height="67.8" fill="#60a5fa"/><text x="378" y="57.2" text-anchor="middle" font-size="9" fill="#cbd5e1">24.4%</text><text x="378" y="145" text-anchor="middle" font-size="9.5" fill="#94a3b8">Q4'25</text>
+<rect x="430" y="34.2" width="56" height="95.8" fill="#60a5fa"/><text x="458" y="29.2" text-anchor="middle" font-size="9" fill="#cbd5e1">34.5%</text><text x="458" y="145" text-anchor="middle" font-size="9.5" fill="#94a3b8">Q1'26</text>
+<rect x="510" y="31.1" width="56" height="98.9" fill="#60a5fa"/><text x="538" y="26.1" text-anchor="middle" font-size="9" fill="#cbd5e1">35.6%</text><text x="538" y="145" text-anchor="middle" font-size="9.5" fill="#94a3b8">Q2'26</text>
+<rect x="590" y="38.6" width="56" height="91.4" fill="#60a5fa"/><text x="618" y="33.6" text-anchor="middle" font-size="9" fill="#cbd5e1">32.9%</text><text x="618" y="145" text-anchor="middle" font-size="9.5" fill="#94a3b8">Q3'26</text>
+</svg>
+  </div>
+
+  <table class="datatable">
+    <tr><th>Quarter</th><th>Net revenues ($m)</th><th>Reported YoY</th><th>Organic</th><th>Unit case volume</th><th>Price/mix</th><th>GAAP op. margin</th><th>Comparable op. margin</th><th>EPS (GAAP)</th></tr>
+    <tr><td>Q4'24</td><td>11,544</td><td>+6.4%</td><td>14%</td><td>+2%</td><td>+9%</td><td>23.5%</td><td>24.0%</td><td>$0.51</td></tr>
+    <tr><td>Q1'25</td><td>11,129</td><td>-1.5%</td><td>6%</td><td>+2%</td><td>+5%</td><td>32.9%</td><td>33.8%</td><td>$0.77</td></tr>
+    <tr><td>Q2'25</td><td>12,535</td><td>+1.4%</td><td>5%</td><td>-1%</td><td>+6%</td><td>34.1%</td><td>34.7%</td><td>$0.88</td></tr>
+    <tr><td>Q3'25</td><td>12,455</td><td>+5.1%</td><td>6%</td><td>+1%</td><td>+6%</td><td>32.0%</td><td>31.9%</td><td>$0.86</td></tr>
+    <tr><td>Q4'25</td><td>11,822</td><td>+2.4%</td><td>5%</td><td>+1%</td><td>+1%</td><td>15.6%</td><td>24.4%</td><td>$0.53</td></tr>
+    <tr><td>Q1'26</td><td>12,472</td><td>+12.1%</td><td>10%</td><td>+3%</td><td>+2%</td><td>35.0%</td><td>34.5%</td><td>$0.91</td></tr>
+    <tr><td>Q2'26</td><td>13,380</td><td>+6.7%</td><td>6%</td><td>+5%</td><td>+2%</td><td>34.9%</td><td>35.6%</td><td>$1.03</td></tr>
+    <tr><td>Q3'26</td><td>13,380</td><td>+7.4%</td><td>7%</td><td>+5%</td><td>+1%</td><td>33.4%</td><td>32.9%</td><td>$0.93</td></tr>
+  </table>
+  <div class="footer-note" style="margin-top:4px;">Organic revenue, unit case volume, price/mix and margins are as reported by Coca-Cola in the Q4 2024 to Q3 2026 releases; reported YoY growth is computed from the revenue lines (S&amp;P Global via StockAnalysis). Q1 2025 volume +2%, Q2 2025 -1%. Full-year volume: FY2023 +2%, FY2024 +1%, FY2025 0%.</div>
+
+  <table class="datatable" style="margin-top:8px;">
+    <tr><th>Metric ($m)</th><th>Q3 2025</th><th>Q3 2026</th><th>Change</th></tr>
+    <tr><td>Net operating revenues</td><td>12,455</td><td>13,380</td><td>+7%</td></tr>
+    <tr><td>Gross profit</td><td>7,658</td><td>8,450</td><td>+10%</td></tr>
+    <tr><td>SG&amp;A expenses</td><td>3,618</td><td>3,975</td><td>+10%</td></tr>
+    <tr><td>Operating income (GAAP)</td><td>3,982</td><td>4,465</td><td>+12%</td></tr>
+    <tr><td>Net income attributable to shareowners</td><td>3,696</td><td>4,009</td><td>+8%</td></tr>
+    <tr><td>Comparable EPS (non-GAAP)</td><td>$0.82</td><td>$0.91</td><td>+11%</td></tr>
+    <tr><td>Free cash flow, nine months (non-GAAP)</td><td>2,422</td><td>11,408</td><td>fairlife payment in 2025</td></tr>
+  </table>
+
+  <div class="two-col" style="margin-top:6px;">
+    <div class="callout blue" style="flex:1;">
+      <b>Guidance (FY2026, raised Oct 27):</b> organic revenue growth at least 5% (from about 5%); comparable EPS growth at least 11% (from 9-10%), including ~3% currency tailwind and ~1% headwind from divestitures; comparable currency-neutral EPS excluding acquisitions/divestitures at least 9%; free cash flow at least $13.0B (operating cash flow $15.2B less capex ~$2.2B, up from ~$12.4B); underlying tax rate 19.7%, which excludes the ongoing IRS litigation. Original February guidance was 4-5% organic, 7-8% comparable EPS and ~$12.2B FCF.
+    </div>
+    <div class="callout blue" style="flex:1;">
+      <b>2027 considerations (guidance due with Q4 results):</b> comparable net revenues face a slight currency headwind and about an 8% headwind from acquisitions and divestitures (the Africa bottler sale closed Nov 25, 2026; $6.3B of assets and $3.0B of liabilities were held for sale on Oct 2); comparable EPS faces about a 2% headwind from them. CFO transition: David Elkins succeeds John Murphy in April 2027.
+    </div>
+  </div>
+</div>
+
+<!-- ============ PAGE 4 — VALUATION / BALANCE SHEET / OWNERSHIP ============ -->
+<div class="page">
+  <div class="sec-head"><div class="sec-num">3</div><div class="sec-title">Valuation, Balance Sheet &amp; Ownership</div></div>
+  <div class="sec-sub">Valuation uses trailing GAAP P/E (price / diluted EPS) against Coca-Cola's own FY2021-25 year-end average, as the scorecard requires. GAAP EPS includes fairlife and impairment items; the comparable-EPS view is noted below.</div>
+
+  <div class="chart-card">
+    <div class="chart-title">Trailing GAAP P/E &mdash; FY-End vs. Current</div>
+    <div class="chart-sub">Current P/E (27.9x = $94.58 / TTM EPS $3.39) is 10% above the FY2021-25 year-end average of 25.4x (ratio 1.10). Year-end P/Es are S&amp;P Global figures via StockAnalysis (FY2024's EPS was depressed by the fairlife charge, FY2025's lifted by lower charges), so they are approximate.</div>
+    <div class="legend-row"><span><span class="dot" style="background:#60a5fa;"></span>Trailing P/E (fiscal year-end)</span><span><span class="dot" style="background:#2dd4bf;"></span>Trailing P/E (current)</span><span><span class="dot" style="background:#fbbf24;"></span>FY21-25 average</span></div>
+    <svg viewBox="0 0 700 140">
+<line x1="10" y1="110" x2="690" y2="110" stroke="#263049" stroke-width="1"/>
+<rect x="20" y="44.5" width="70" height="65.5" fill="#60a5fa"/><text x="55" y="39.5" text-anchor="middle" font-size="9" fill="#cbd5e1">26.2x</text><text x="55" y="123" text-anchor="middle" font-size="9" fill="#94a3b8">FY2021</text>
+<rect x="115" y="37.9" width="70" height="72.1" fill="#60a5fa"/><text x="150" y="32.9" text-anchor="middle" font-size="9" fill="#cbd5e1">28.8x</text><text x="150" y="123" text-anchor="middle" font-size="9" fill="#94a3b8">FY2022</text>
+<rect x="210" y="50.5" width="70" height="59.5" fill="#60a5fa"/><text x="245" y="45.5" text-anchor="middle" font-size="9" fill="#cbd5e1">23.8x</text><text x="245" y="123" text-anchor="middle" font-size="9" fill="#94a3b8">FY2023</text>
+<rect x="305" y="46.9" width="70" height="63.1" fill="#60a5fa"/><text x="340" y="41.9" text-anchor="middle" font-size="9" fill="#cbd5e1">25.2x</text><text x="340" y="123" text-anchor="middle" font-size="9" fill="#94a3b8">FY2024</text>
+<rect x="400" y="52.6" width="70" height="57.4" fill="#60a5fa"/><text x="435" y="47.6" text-anchor="middle" font-size="9" fill="#cbd5e1">22.9x</text><text x="435" y="123" text-anchor="middle" font-size="9" fill="#94a3b8">FY2025</text>
+<rect x="495" y="40.3" width="70" height="69.7" fill="#2dd4bf"/><text x="530" y="35.3" text-anchor="middle" font-size="9" fill="#cbd5e1">27.9x</text><text x="530" y="123" text-anchor="middle" font-size="9" fill="#94a3b8">Current</text>
+<line x1="10" y1="46.5" x2="690" y2="46.5" stroke="#fbbf24" stroke-width="1.2" stroke-dasharray="5 4"/><text x="688" y="42.5" text-anchor="end" font-size="9" fill="#fbbf24">FY21-25 avg 25.4x</text>
+</svg>
+  </div>
+
+  <div class="callout blue">
+    <b>Forward P/E &amp; PEG:</b> forward P/E (next-12-month consensus) is about 27.2x versus a FY2021-25 year-end average of about 23.0x (ratio ~1.18); S&amp;P Global's PEG ratio was about 4.0 at the Nov 27 close. On comparable EPS the multiple is lower (2025 comparable EPS was $3.00; 2026 guidance is at least +11%), but the earnings yield is only about 3.5% against a dividend yield of 2.2%. The consensus price target ($99.84, 26 analysts) sits only ~5.6% above the Dec 2 close, and one broker (TD Cowen) lifted its target to $112 as its 2027 best idea in mid-November. The scorecard uses the trailing figure (ratio 1.10 = 2/5).
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">CapEx ($m) &amp; CapEx Intensity (% of Revenue)</div>
+    <div class="chart-sub">Capital-light by design: capex was 3.5-4.4% of revenue every year FY2021-25 (FY2025: 4.41%, $2.1B). The 2026 plan is about $2.2B. Bottling stakes and finished-product plants are the main capital users; refranchising is lowering them further.</div>
+    <div class="legend-row"><span><span class="dot" style="background:#60a5fa;"></span>Capex ($m, bars)</span><span><span class="dot" style="background:#fbbf24;"></span>Capex / Revenue % (line)</span></div>
+    <svg viewBox="0 0 700 183">
+<line x1="10" y1="160" x2="690" y2="160" stroke="#263049" stroke-width="1"/>
+<rect x="30" y="75.1" width="60" height="84.9" fill="#60a5fa"/><text x="60" y="70.1" text-anchor="middle" font-size="8" fill="#cbd5e1">1,367</text><text x="60" y="173" text-anchor="middle" font-size="9" fill="#94a3b8">2021</text>
+<rect x="170" y="67.8" width="60" height="92.2" fill="#60a5fa"/><text x="200" y="62.8" text-anchor="middle" font-size="8" fill="#cbd5e1">1,484</text><text x="200" y="173" text-anchor="middle" font-size="9" fill="#94a3b8">2022</text>
+<rect x="310" y="45.0" width="60" height="115.0" fill="#60a5fa"/><text x="340" y="40.0" text-anchor="middle" font-size="8" fill="#cbd5e1">1,852</text><text x="340" y="173" text-anchor="middle" font-size="9" fill="#94a3b8">2023</text>
+<rect x="450" y="31.8" width="60" height="128.2" fill="#60a5fa"/><text x="480" y="26.8" text-anchor="middle" font-size="8" fill="#cbd5e1">2,064</text><text x="480" y="173" text-anchor="middle" font-size="9" fill="#94a3b8">2024</text>
+<rect x="590" y="28.8" width="60" height="131.2" fill="#60a5fa"/><text x="620" y="23.8" text-anchor="middle" font-size="8" fill="#cbd5e1">2,112</text><text x="620" y="173" text-anchor="middle" font-size="9" fill="#94a3b8">2025</text>
+<polyline points="60,82.2 200,84.1 340,70.9 480,63.5 620,63.1" fill="none" stroke="#fbbf24" stroke-width="2.2"/>
+<circle cx="60" cy="82.2" r="3" fill="#fbbf24"/><text x="60" y="72.2" text-anchor="middle" font-size="7.5" fill="#fde68a">3.54%</text>
+<circle cx="200" cy="84.1" r="3" fill="#fbbf24"/><text x="200" y="74.1" text-anchor="middle" font-size="7.5" fill="#fde68a">3.45%</text>
+<circle cx="340" cy="70.9" r="3" fill="#fbbf24"/><text x="340" y="60.9" text-anchor="middle" font-size="7.5" fill="#fde68a">4.05%</text>
+<circle cx="480" cy="63.5" r="3" fill="#fbbf24"/><text x="480" y="53.5" text-anchor="middle" font-size="7.5" fill="#fde68a">4.39%</text>
+<circle cx="620" cy="63.1" r="3" fill="#fbbf24"/><text x="620" y="53.1" text-anchor="middle" font-size="7.5" fill="#fde68a">4.41%</text>
+</svg>
+  </div>
+
+  <div class="two-col" style="margin-top:0;">
+    <div class="info-box" style="flex:1.1;">
+      <div class="title" style="color:#60a5fa;">Ownership Structure</div>
+      <div class="ownership-row">
+        <svg width="100" height="100" viewBox="0 0 120 120">
+          <circle cx="60" cy="60" r="50" fill="none" stroke="#1a2236" stroke-width="18"/>
+          <circle cx="60" cy="60" r="50" fill="none" stroke="#fbbf24" stroke-width="18" stroke-dasharray="29.2 314.16" stroke-dashoffset="0" transform="rotate(-90 60 60)"/>
+          <circle cx="60" cy="60" r="50" fill="none" stroke="#2dd4bf" stroke-width="18" stroke-dasharray="284.9 314.16" stroke-dashoffset="-29.2" transform="rotate(-90 60 60)"/>
+          <text x="60" y="64" text-anchor="middle" font-size="12" font-weight="700" fill="#f8fafc">~9.3%</text>
+        </svg>
+        <div class="ownership-legend">
+          <div><span class="dot" style="background:#fbbf24;"></span>Berkshire Hathaway ~9.3% (400M shares, 30 Sep 2026 13F) &mdash; an outside investor, <b>not</b> insider ownership</div>
+          <div><span class="dot" style="background:#2dd4bf;"></span>All other holders ~90.7% (institutions ~66.9% overall; insiders ~0.57%, S&amp;P Global)</div>
+        </div>
+      </div>
+    </div>
+    <div class="info-box">
+      <div class="title" style="color:#60a5fa;">Share Count, Buybacks &amp; Dividend</div>
+      <p>Shares outstanding are about 4.30B, down roughly 0.8% from ~4.34B at end-2021. In 2025 Coca-Cola bought back $0.7B of stock and issued $0.3B to employees (net $0.4B); nine months of 2026 show $0.9B bought; about $5.2B of authorisation remained at end-2025. Buybacks are small next to the dividend: $8.8B paid in 2025 and a $0.53 quarterly rate now ($9.1B a year, about 64% of TTM free cash flow, 62% of TTM EPS). The dividend has risen for 64 consecutive years (+3.9% in February 2026, from $0.51).</p>
+    </div>
+  </div>
+
+  <div class="callout blue" style="margin-top:8px;">
+    <b>Founders, insiders &amp; the Berkshire holding:</b> Coca-Cola has no founder or controlling holder, and insiders own roughly 0.57% (S&amp;P Global), so criterion 12 is scored 0/5. Berkshire Hathaway's stake is that of a large outside shareholder and is deliberately not counted as insider ownership. Berkshire Hathaway began buying Coca-Cola in 1988 and held about 400 million split-adjusted shares for a cost of roughly $1.3 billion by 1994, has never sold a share, and still held 400,000,000 shares worth about $34.4B at 30 Sep 2026 (about 9.3% of Coke, per its 13F filed in November 2026), a holding Warren Buffett called one to keep &ldquo;forever&rdquo; before his death on 1 December 2026 (see our <a href='../topics/buffett.html' style='color:#60a5fa;'>Buffett page</a>).
+  </div>
+  <div class="callout gray" style="margin-top:8px;">
+    <b>Balance sheet (Oct 2, 2026):</b> cash and short-term investments $13.7B plus marketable securities $2.9B; debt $41.6B ($0.1B short-term loans, $4.9B current maturities, $36.6B long-term); total equity $39.5B. Net debt ~$25.0B is about 1.5x TTM EBITDA of ~$16.4B, versus the company's own investment-grade comfort zone; interest expense was $1.1B for nine months of 2026 (down 10%). Assets held for sale ($6.3B) relate mostly to the Africa bottler sale, which closed after quarter-end. Not in the numbers: an ongoing IRS tax dispute, which the company's tax-rate guidance excludes.
+  </div>
+</div>
+
+<!-- ============ PAGE 5 — SCORECARD ============ -->
+<div class="page">
+  <div class="sec-head"><div class="sec-num">4</div><div class="sec-title">14-Criterion Investment Scorecard</div></div>
+  <div class="sec-sub">Scored against this site's fixed checklist; all criteria are computable, so there are no N/A cases. Market concentration (#6) is scored 1&ndash;5 and folded into the 14-item tally (1&ndash;2 = Met). Growth CAGRs are 4-year (FY2021-25). Criterion #14 compares FY2025 gross margin (gross profit / net operating revenues) with FY2023's.</div>
+
+  <table class="datatable criteria-table">
+    <tr><th>#</th><th>Criterion</th><th>Threshold</th><th>The Coca-Cola Company</th><th>Status</th></tr>
+    <tr><td>1</td><td>Revenue CAGR (4yr, FY21-25)</td><td>&ge;15%</td><td>+5.5% &mdash; $38.7B &rarr; $47.9B (reported). Organic growth was stronger (FY2021 +16%, FY2023 +12%, FY2024 +12%, FY2025 +5%) but reported revenue is held back by currency and refranchising of bottlers (score 2/5)</td><td><span class="status-pill status-not">Not met</span></td></tr>
+    <tr><td>2</td><td>EBIT CAGR (4yr, FY21-25)</td><td>&ge;15%</td><td>+7.5% &mdash; GAAP operating income $10.3B &rarr; $13.8B; FY2024 was depressed by a $3.1B fairlife contingent-consideration remeasurement charge, FY2025 flattered by lower charges (score 2/5)</td><td><span class="status-pill status-not">Not met</span></td></tr>
+    <tr><td>3</td><td>EBIT margin, latest FY</td><td>&ge;20%</td><td>28.71% GAAP (FY2025); comparable (non-GAAP) 31.24%; Q3 2026 33.4% GAAP / 32.9% comparable. Concentrate model carries very high margins (score 5/5)</td><td><span class="status-pill status-met">Met</span></td></tr>
+    <tr><td>4</td><td>FCF CAGR (4yr, FY21-25)</td><td>&ge;15%</td><td>-17.2% &mdash; FCF $11.3B &rarr; $5.3B, because FY2025 includes the $6.07B fairlife contingent-consideration payment. Excluding it FCF was $11.4B, a +0.2% CAGR; scored on the reported figure (score 0/5)</td><td><span class="status-pill status-not">Not met</span></td></tr>
+    <tr><td>5</td><td>Market share &mdash; #1 or #2 in category</td><td>#1 or #2</td><td>Clear #1 in global non-alcoholic ready-to-drink beverages and in sparkling soft drinks; the company reported a value-share gain in total NARTD in Q3 2026 and for FY2025, but lost share in EMEA in Q3 (France, UK). No single verified global percentage (score 5/5)</td><td><span class="status-pill status-met">Met</span></td></tr>
+    <tr><td>6</td><td>Market concentration &mdash; 1&ndash;2 = Met, 3&ndash;5 = Not met</td><td>1 (mono) &ndash; 5 (open)</td><td>Score 2 &mdash; carbonated soft drinks are a Coca-Cola / PepsiCo duopoly in most large markets (scored the same way on this site's PepsiCo page), although the wider beverage market has many players (water, energy, juice, tea, coffee). Judgment call, no verified HHI (score 4/5)</td><td><span class="status-pill status-met">Met (score 2)</span></td></tr>
+    <tr><td>7</td><td>ROIC vs WACC</td><td>ROIC clears WACC</td><td>ROIC 20.7% vs estimated WACC 5.5% (S&amp;P Global via StockAnalysis, TTM Oct 2026), a ~15pp spread; still above 12pp at an 8% WACC. Third-party estimates (score 5/5)</td><td><span class="status-pill status-met">Met</span></td></tr>
+    <tr><td>8</td><td>Net debt/EBITDA</td><td>&lt;2x</td><td>~1.5x &mdash; debt $41.6B less cash, short-term investments and marketable securities $16.6B = net debt $25.0B (Oct 2, 2026) over TTM EBITDA ~$16.4B (GAAP operating income $15.3B + D&amp;A ~$1.0B). Leases excluded; S&amp;P's lease-inclusive figure is about 1.5x too (score 3/5)</td><td><span class="status-pill status-met">Met</span></td></tr>
+    <tr><td>9</td><td>FCF conversion (FCF/EBIT)</td><td>&ge;80%</td><td>38.5% (FY2025: FCF $5.3B / GAAP EBIT $13.8B) because of the fairlife payment; 82.6% excluding it; TTM Oct 2026 93.1%; FY2021-24 path 109% / 87% / 86% / 47%. Scored on the reported FY (score 1/5)</td><td><span class="status-pill status-not">Not met</span></td></tr>
+    <tr><td>10</td><td>Entry multiple vs. own history</td><td>at/below average</td><td>Trailing GAAP P/E 27.9x vs FY21-25 year-end average 25.4x (ratio 1.10); forward P/E ~27.2x vs ~23.0x (ratio ~1.18). Scored on trailing GAAP basis (score 2/5)</td><td><span class="status-pill status-not">Not met</span></td></tr>
+    <tr><td>11</td><td>Share count trend &mdash; flat/declining</td><td>flat/declining</td><td>~4.34B (end-2021) to ~4.30B now, about -0.8%: small net buybacks ($0.7B bought, $0.3B issued in 2025) roughly offset dilution. Roughly flat (score 3/5)</td><td><span class="status-pill status-met">Met</span></td></tr>
+    <tr><td>12</td><td>Insider/founder ownership &mdash; meaningful</td><td>meaningful</td><td>Insiders hold about 0.57% (S&amp;P Global); no founder or controlling family and no disclosed employee ownership plan of note. Berkshire Hathaway's ~9.3% is an outside investor, not an insider, and is not counted (score 0/5)</td><td><span class="status-pill status-not">Not met</span></td></tr>
+    <tr><td>13</td><td>Capex intensity</td><td>low / asset-light</td><td>4.4% of revenue in FY2025 ($2.1B); 3.5-4.4% over FY21-25. Concentrate model is capital-light; the 2026 plan is ~$2.2B (score 4/5)</td><td><span class="status-pill status-met">Met</span></td></tr>
+    <tr><td>14</td><td>Margin Stability &amp; Structural Profitability &mdash; gross margin (&Delta; &ge; -1.0pp, 3-yr)</td><td>&Delta; &ge; -1.0pp (3-yr)</td><td>Basis: gross margin (gross profit / net operating revenues; Coca-Cola reports a cost-of-goods-sold line). 59.52% (FY2023) &rarr; 61.63% (FY2025), +2.11pp &mdash; improving (score 5/5)</td><td><span class="status-pill status-met">Met</span></td></tr>
+  </table>
+
+  <div class="callout gray" style="margin-top:6px;">
+    <b>Score arithmetic (Martinero Index = &Sigma; points/5 &times; weight &divide; 105 &times; 100):</b> #1 2&times;13=5.2 &middot; #2 2&times;11=4.4 &middot; #3 5&times;10=10.0 &middot; #4 0&times;8=0.0 &middot; #5 5&times;7=7.0 &middot; #6 4&times;6=4.8 &middot; #7 5&times;10=10.0 &middot; #8 3&times;6=3.6 &middot; #9 1&times;8=1.6 &middot; #10 2&times;8=3.2 &middot; #11 3&times;4=2.4 &middot; #12 0&times;5=0.0 &middot; #13 4&times;4=3.2 &middot; #14 5&times;5=5.0 (each = points/5 &times; weight). Total 60.4 / 105 = <b>58/100</b>. Criteria met: 8/14 on the binary thresholds. <b>Judgment calls:</b> #6 is qualitative (no verified HHI); #7 uses third-party ROIC/WACC estimates; #4 and #9 are scored on reported FY2025 cash flow, which carries the one-off $6.07B fairlife payment (excluding it they would score 1/5 and 5/5, adding about 5 points to the index); #10 uses the trailing GAAP P/E; #12 gets no credit for Berkshire's outside stake.
+  </div>
+
+  <div class="two-col">
+    <div class="info-box working">
+      <div class="title">What's Working</div>
+      <p>A rare combination of scale and returns: clear #1 in the category, a ~29-33% operating margin, ROIC around 20%, capex at ~4% of revenue and net debt of only ~1.5x EBITDA. Gross margin has expanded 2.1pp in three years. Momentum is improving in 2026: volume +3%, +5%, +5% by quarter, price/mix still positive, value share gains in total NARTD, and guidance raised twice (organic revenue at least 5%, comparable EPS at least +11%, free cash flow at least $13.0B). The dividend has grown 64 years in a row and the payout is covered about 1.6x by free cash flow. Refranchising of bottlers keeps pushing the business toward the high-margin concentrate model, and a new CEO and CFO are in place for 2027.</p>
+    </div>
+    <div class="info-box watch">
+      <div class="title">What to Watch</div>
+      <p>Valuation is the central issue: 27.9x trailing and ~27x forward earnings versus ~25x and ~23x own five-year averages, a dividend yield of ~2.2%, and a consensus target only a few percent above the price. Reported growth is mid-single-digit at best and the FY2027 comparison absorbs an ~8% revenue headwind from bottler sales. Structural risks: health trends and GLP-1 weight-loss drugs (no verified measurement of the effect on KO volume is available; 2026 volumes have so far grown), sugar and packaging regulation, FX swings (a headwind in FY2025, a small tailwind in 2026), the open IRS tax dispute, an EU antitrust probe of a Coca-Cola bottler (reported by WSJ in late November 2026), and Costa, which Coca-Cola reportedly tried to sell for about &pound;2B in 2025 before dropping the process, and which Semafor says it is exploring again. fairlife's contingent payment and the $960M BODYARMOR impairment show that acquisitions can cost real money. Insider ownership is negligible.</p>
+    </div>
+  </div>
+
+  <div class="footer-note">
+    <b>Sources:</b> The Coca-Cola Company earnings releases for Q3 2026 (Oct 27, 2026), Q2 2026, Q1 2026, Q4/FY2025 (Feb 10, 2026), Q3 2025, Q2 2025, Q1 2025 and Q4/FY2024 (Feb 2025), including the Form 10-Q for Q3 2026; the investor-relations year-end price and dividend table; S&amp;P Global Market Intelligence via StockAnalysis.com (Dec 2, 2026 close, market cap, ratios, 52-week range, ROIC/WACC, FY2021-23 statement lines, year-end P/Es, analyst target and ownership); Business Wire (CCBA sale close, CFO announcement); Semafor and the FT via press summaries (Costa); WSJ and Barron's headlines (EU probe, valuation); Motley Fool/Nasdaq (Berkshire cost basis, 1988 &ldquo;forever&rdquo; language) and aggregators of Berkshire's Q3 2026 13F (400,000,000 shares, ~$34.4B; secondary sources, not the EDGAR filing itself). Third-party and derived figures are labelled where used. Prices as of the Dec 2, 2026 close; prepared Dec 3, 2026 &mdash; for personal portfolio research only. <b>Not investment advice, not for distribution.</b>
+  </div>
+</div>
+
+<!-- PAGE 6 — TENBAGGER -->
+<div class="page">
+  <div class="sec-head"><div class="sec-num">5</div><div class="sec-title">Tenbagger check</div></div>
+  <div class="sec-sub">A six-point checklist for stocks that might multiply tenfold, tested against Coca-Cola's numbers. Result: <b style="color:#34d399;">4 pass</b> (profitability, ROIC, P/S warning, dilution), <b style="color:#f87171;">2 fail</b> (starting size, revenue acceleration). These tests are separate from, and do not change, the 14-criterion scorecard. Coca-Cola is a mature mega-cap, so the checklist is mostly a measure of how far the stock sits from the tenbagger profile.</div>
+
+  <div class="callout red">
+    <b>1. Small starting cap (under ~$5&ndash;10B) &mdash; FAIL.</b> Market cap is about $406.9B ($94.58 &times; 4.302B shares, Dec 2, 2026 close), roughly 40 to 80 times the checklist ceiling. A tenfold from here implies a market cap near $4.1 trillion (arithmetic below, not a forecast).
+  </div>
+
+  <div class="callout red">
+    <b>2. Revenue acceleration toward 40%+ &mdash; FAIL.</b> Reported growth was +17.1% (FY2021), +11.3%, +6.4%, +2.9% and +1.9% (FY2025); by quarter +6.4%, -1.5%, +1.4%, +5.1%, +2.4%, +12.1% (six extra days), +6.7% and +7.4% (Q3 2026). Organic growth was +7% in Q3 2026 and the FY2026 guide is at least 5%, far from 40%. Growth is re-accelerating from the FY2025 trough, but from a $51B revenue base and with an ~8% FY2027 headwind from bottler sales.
+  </div>
+
+  <div class="callout green">
+    <b>3. Profitability flip (operating margin moving from negative toward positive) &mdash; PASS on the letter, not applicable in spirit.</b> The company is already highly profitable: GAAP operating margin 26.7%, 25.4%, 24.7%, 21.2% and 28.7% (FY2021-25) and 30.0% TTM; comparable margin 31.2% in FY2025. There is no flip to come, so this test does not discriminate here.
+  </div>
+
+  <div class="callout green">
+    <b>4. ROIC trending toward ~20% &mdash; PASS.</b> ROIC is about 20.7% (S&amp;P Global, TTM Oct 2026, third-party) against an estimated 5.5% WACC; it is already at the target level, not trending toward it. Management does not publish a ROIC target.
+  </div>
+
+  <div class="callout green">
+    <b>5. Warning: P/S above 50x &mdash; NOT TRIGGERED (pass).</b> P/S is 8.0x on TTM revenue of $51,054M (year-end P/S was 6.6x, 6.4x, 5.6x, 5.7x and 6.3x for FY2021-25 per S&amp;P Global; TTM P/E 27.9x, TTM P/FCF about 28.5x). The multiple is high for a staples company but nowhere near 50x.
+  </div>
+
+  <div class="callout green">
+    <b>6. Warning: dilution (share-count change over 3&ndash;5 years) &mdash; PASS.</b> Shares outstanding are about 4.30B versus ~4.34B at end-2021 (about -0.8%); weighted diluted shares were 4,313M in FY2025 and 4,320M in FY2024. Stock-based compensation is only ~$0.3B a year (about 0.6% of revenue) and buybacks roughly offset issuance.
+  </div>
+
+  <div class="headline-box" style="margin-top:8px;">
+    <div class="title">What would have to be true for 2x, 5x and 10x in 5 years (arithmetic only, not a forecast)</div>
+    <p>Starting point: market cap $406.9B (Dec 2, 2026), TTM revenue $51.05B, P/S 7.97x. The table shows what a 2x ($813.8B), 5x ($2.03T) and 10x ($4.07T) market cap would require by about Dec 2031, holding the share count flat; it does not predict any outcome. The two multiples are: today's 7.97x, and 5.57x, Coca-Cola's lowest year-end P/S of FY2021-25 (FY2023), as an illustrative &ldquo;multiple compresses to its own low&rdquo; case.</p>
+    <table class="mini">
+      <tr><th>Target</th><th>Required market cap</th><th>Revenue needed at 7.97x P/S</th><th>Implied 5-yr revenue CAGR</th><th>Revenue needed at 5.57x P/S</th><th>Implied 5-yr revenue CAGR</th></tr>
+      <tr><td>2x (+100%)</td><td>$813.8B</td><td>$102.1B (2.0x TTM)</td><td>+14.9% a year</td><td>$146.1B (2.9x TTM)</td><td>+23.4% a year</td></tr>
+      <tr><td>5x (+400%)</td><td>$2,034.4B</td><td>$255.3B (5.0x TTM)</td><td>+38.0% a year</td><td>$365.2B (7.2x TTM)</td><td>+48.2% a year</td></tr>
+      <tr><td>10x (+900%)</td><td>$4,068.8B</td><td>$510.5B (10.0x TTM)</td><td>+58.5% a year</td><td>$730.5B (14.3x TTM)</td><td>+70.3% a year</td></tr>
+    </table>
+    <p style="margin-top:8px;">How to read it: if the multiple stays at 7.97x, 2x needs revenue of about $102B (about +14.9% a year, roughly three times Coca-Cola's FY2021-25 reported CAGR of +5.5%); 5x needs about $255B (+38% a year) and 10x about $511B (+58% a year), against organic guidance of at least 5% for FY2026. For comparison, if revenue compounded at its FY2021-25 pace of 5.5% for five years it would reach about $66.7B; at today's multiple that is a market cap of about $1B (1.31x), and at 5.57x about $372B (0.91x). Dividends (about 2.2% a year) are not included in these price-only figures. If the share count were to keep falling by ~0.2% a year, the same per-share result would need a slightly smaller market cap, which is immaterial next to the gaps above. This is a what-has-to-be-true calculation with round assumptions, not a price target or probability; the starting size alone is the plain reason a tenfold from here is not a realistic expectation.</p>
+  </div>
+
+  <div class="callout blue">
+    <b>Caveat:</b> Checklists like this are built from the winners we remember (survivorship bias): many stocks that matched them did not multiply, and most that did looked risky and expensive at the time. A mega-cap compounder is held for different reasons (cash returns, resilience), which this test does not measure. This is research, not a recommendation.
+  </div>
+</div>
+
+<!-- PAGE: SHARE PRICE HISTORY -->
+<div class="page">
+  <div class="sec-head"><div class="sec-num">6</div><div class="sec-title">Share Price &mdash; Last 5 Years</div></div>
+  <div class="sec-sub">The Coca-Cola Company &mdash; NYSE, USD share price trend. Points are calendar year-end closes (unadjusted, from Coca-Cola's investor-relations year-end table; no stock split since 2012) plus the Dec 2, 2026 close. KO has traded since 1919, so the full five-year window is covered.</div>
+
+  <div class="chart-card">
+    <div class="chart-title">The Coca-Cola Company &mdash; Year-End Close (NYSE, USD)</div>
+    <div class="chart-sub">A steady, low-volatility path ($59.21 at Dec 2021, $63.61, $58.93, $62.26, $69.91 at Dec 2025) followed by a sharp re-rating to $94.58 on Dec 2, 2026 (+35% since the end of 2025; 52-week range $67.27 &ndash; $100.56; the Nov 2026 high was an intraday $100.56). The Dec 2, 2026 close is S&amp;P Global via StockAnalysis. The dashed line is the annualised price CAGR over about 4.9 years, excluding dividends ($2.04 paid per share in 2025; yield 2.2% at the current price).</div>
+<svg viewBox="0 0 700 210" xmlns="http://www.w3.org/2000/svg">
+<defs><linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#5eead4" stop-opacity="0.24"/><stop offset="100%" stop-color="#5eead4" stop-opacity="0"/></linearGradient></defs>
+<line x1="46" y1="28.0" x2="680" y2="28.0" stroke="#1a2236" stroke-width="1"/>
+<line x1="46" y1="78.7" x2="680" y2="78.7" stroke="#1a2236" stroke-width="1"/>
+<line x1="46" y1="129.3" x2="680" y2="129.3" stroke="#1a2236" stroke-width="1"/>
+<line x1="46" y1="180.0" x2="680" y2="180.0" stroke="#1a2236" stroke-width="1"/>
+<path d="M 46.0,152.0 L 172.8,138.6 L 299.6,152.9 L 426.4,142.7 L 553.2,119.5 L 680.0,44.5 L 680.0,180.0 L 46.0,180.0 Z" fill="url(#lg)" stroke="none"/>
+<line x1="46.0" y1="152.0" x2="680.0" y2="44.5" stroke="#fbbf24" stroke-width="1.6" stroke-dasharray="5 4"/>
+<text x="363" y="126" text-anchor="middle" font-size="10.5" fill="#fbbf24" font-weight="700">5-Yr CAGR (FY21→Now): +10.0%</text>
+<path d="M 46.0,152.0 L 172.8,138.6 L 299.6,152.9 L 426.4,142.7 L 553.2,119.5 L 680.0,44.5" fill="none" stroke="#5eead4" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="46.0" cy="152.0" r="3" fill="#0e1626" stroke="#5eead4" stroke-width="1.6"/>
+<text x="46.0" y="142.0" font-size="10.5" fill="#e2e8f0" text-anchor="middle" font-weight="700">$59.21</text>
+<text x="46.0" y="198.0" font-size="9.5" fill="#7c8aa5" text-anchor="middle">2021</text>
+<circle cx="172.8" cy="138.6" r="3" fill="#0e1626" stroke="#5eead4" stroke-width="1.6"/>
+<text x="172.8" y="128.6" font-size="10.5" fill="#e2e8f0" text-anchor="middle" font-weight="700">$63.61</text>
+<text x="172.8" y="198.0" font-size="9.5" fill="#7c8aa5" text-anchor="middle">2022</text>
+<circle cx="299.6" cy="152.9" r="3" fill="#0e1626" stroke="#5eead4" stroke-width="1.6"/>
+<text x="299.6" y="167.9" font-size="10.5" fill="#e2e8f0" text-anchor="middle" font-weight="700">$58.93</text>
+<text x="299.6" y="198.0" font-size="9.5" fill="#7c8aa5" text-anchor="middle">2023</text>
+<circle cx="426.4" cy="142.7" r="3" fill="#0e1626" stroke="#5eead4" stroke-width="1.6"/>
+<text x="426.4" y="132.7" font-size="10.5" fill="#e2e8f0" text-anchor="middle" font-weight="700">$62.26</text>
+<text x="426.4" y="198.0" font-size="9.5" fill="#7c8aa5" text-anchor="middle">2024</text>
+<circle cx="553.2" cy="119.5" r="3" fill="#0e1626" stroke="#5eead4" stroke-width="1.6"/>
+<text x="553.2" y="109.5" font-size="10.5" fill="#e2e8f0" text-anchor="middle" font-weight="700">$69.91</text>
+<text x="553.2" y="198.0" font-size="9.5" fill="#7c8aa5" text-anchor="middle">2025</text>
+<circle cx="680.0" cy="44.5" r="4" fill="#5eead4" stroke="#5eead4" stroke-width="1.6"/>
+<text x="678" y="32.5" font-size="10.5" fill="#e2e8f0" text-anchor="end" font-weight="700">$94.58</text>
+<text x="680.0" y="198.0" font-size="9.5" fill="#7c8aa5" text-anchor="middle">Now</text>
+</svg>
+  </div>
+
+  <div class="footer-note">
+    The price CAGR is a straight-line annualisation between the Dec 2021 close and the Dec 2, 2026 close and excludes dividends, so it understates total return. Almost the entire gain came in 2026 (from $69.91 at end-2025 to $94.58). Currency: USD throughout.<br>
+    Not investment advice &mdash; for personal research only.
+  </div>
+</div>
+
+<script src="../assets/live.js" defer></script>
+</body>
+</html>
