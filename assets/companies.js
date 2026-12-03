@@ -3368,12 +3368,12 @@ const COMPANIES = [
     subIndustry: "Analog & Mixed-Signal Semiconductors",
     tags: ["Semiconductors", "Analog", "Industrial", "Automotive", "Dividend growth"],
     dateFeatured: "2026-11-01",
-    price: "$333.11",
+    price: "$369.19",
     score: "9 / 14",
-    martinero: 61,
+    martinero: 59,
     momentum: { status: "accelerating", recent: 37.7, prior: 16.9 },
     quarterYoY: { period: "Q4 FY2026", growth: 42.2 },
-    blurb: "Analog Devices designs and manufactures analog, mixed-signal and power chips used in industrial, automotive, communications and data-centre equipment. Q4 FY2026 revenue was $4.37B (+42.2% YoY) with a 42.7% GAAP operating margin, and FY2026 revenue reached a record $15.18B (+37.7%). The shares fell 17% on results day and closed at $333.11 on 25 Nov, about 32.6x trailing GAAP earnings and below their own five-year average of roughly 42x.",
+    blurb: "Analog Devices designs and manufactures analog, mixed-signal and power chips used in industrial, automotive, communications and data-centre equipment. Q4 FY2026 revenue was $4.37B (+42.2% YoY) with a 42.7% GAAP operating margin, and FY2026 revenue reached a record $15.18B (+37.7%). The shares fell 17.4% on results day (24 Nov) and have since recovered to $369.19 (1 Dec close), about 36x trailing GAAP earnings and below their own five-year average of roughly 42x.",
     file: "companies/analog-devices.html"
   },
 
@@ -4041,6 +4041,24 @@ const COMPANIES = [
     quarterYoY: { period: "Q3 2026", growth: 36.0 },
     blurb: "Rheinmetall is Germany's largest defence group, making ammunition, armoured vehicles, air defence, digital systems and (since the NVL deal) naval vessels, while its automotive arm is divested. FY2025 sales grew 28.8% to €9.9B at an 18.5% operating margin, and the Sep 2026 backlog is a record €78.0B. The shares have fallen about 50% in 2026 after two sales-guidance cuts and a reset of the 2030 sales target to €33-37B.",
     file: "companies/rheinmetall.html"
+  },
+
+  {
+    slug: "coca-cola",
+    name: "The Coca-Cola Company",
+    ticker: "NYSE: KO",
+    sector: "Consumer Staples",
+    industry: "Food & Beverage",
+    subIndustry: "Soft Drinks & Concentrates",
+    tags: ["Dividend Aristocrat","Duopoly","Concentrate Model","Berkshire Holding"],
+    dateFeatured: "2026-12-03",
+    price: "$94.58",
+    score: "8 / 14",
+    martinero: 58,
+    momentum: { status: "steady", recent: 1.9, prior: 2.9 },
+    quarterYoY: { period: "Q3 2026", growth: 7.4 },
+    blurb: "The world's largest non-alcoholic beverage company sells high-margin concentrates through bottlers, with a 28.7% GAAP operating margin, ROIC near 20%, ~1.5x net debt/EBITDA and 64 straight annual dividend increases. Growth is single-digit (+5.5% revenue CAGR FY21-25; Q3 2026 +7%, volume +5%), FY2025 free cash flow was cut by a $6.07B fairlife payment, and the stock trades about 10% above its own five-year average P/E. Berkshire Hathaway has held it since 1988.",
+    file: "companies/coca-cola.html"
   },
 
   // Add the next company below this line, as a new {...} block ⬇
