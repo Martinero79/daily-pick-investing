@@ -2181,7 +2181,7 @@ const COMPANIES = [
     dateFeatured: "2026-09-28",
     price: "€8.08",
     score: "7 / 14",
-    martinero: 66,
+    martinero: 65,
     momentum: { status: "accelerating", recent: 13.0, prior: 9.0 },
     quarterYoY: { period: "Q3 2026", growth: 10.5 },
     blurb: "Europe's #1 monitored home-security alarm company, growing double-digit every quarter since its October 2025 IPO — but trading ~39% below its own offer price on lingering PE-era leverage and a fresh post-IPO sponsor overhang.",
@@ -4059,6 +4059,24 @@ const COMPANIES = [
     quarterYoY: { period: "Q3 2026", growth: 7.4 },
     blurb: "The world's largest non-alcoholic beverage company sells high-margin concentrates through bottlers, with a 28.7% GAAP operating margin, ROIC near 20%, ~1.5x net debt/EBITDA and 64 straight annual dividend increases. Growth is single-digit (+5.5% revenue CAGR FY21-25; Q3 2026 +7%, volume +5%), FY2025 free cash flow was cut by a $6.07B fairlife payment, and the stock trades about 10% above its own five-year average P/E. Berkshire Hathaway has held it since 1988.",
     file: "companies/coca-cola.html"
+  },
+
+  {
+    slug: "fis",
+    name: "Fidelity National Information Services (FIS)",
+    ticker: "NYSE: FIS",
+    sector: "Financials",
+    industry: "Financial Services",
+    subIndustry: "Banking & Payments Technology",
+    tags: ["FinTech","Turnaround","High Debt"],
+    dateFeatured: "2026-12-12",
+    price: "$22.91",
+    score: "8 / 14",
+    martinero: 58,
+    momentum: { status: "accelerating", recent: 5.4, prior: 3.1 },
+    quarterYoY: { period: "Q3 2026", growth: 27.1 },
+    blurb: "Bank core-processing, payments and capital-markets technology provider that sold 55% of Worldpay in 2024 and closed the $13.5B Total Issuing Solutions (ex-TSYS issuer) purchase and the sale of its remaining 45% Worldpay stake on Jan 9, 2026. Q3 2026 revenue rose 27% reported but only 3.7% pro forma, and FIS cut 2026 guidance on Nov 4; the shares fell 24% that day and now trade near 4x adjusted earnings with net debt of 3.7x EBITDA and a 7.7% dividend yield.",
+    file: "companies/fis.html"
   },
 
   // Add the next company below this line, as a new {...} block ⬇
