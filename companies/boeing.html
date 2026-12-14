@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>The Boeing Company — Investment Case Dashboard</title>
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="alternate icon" href="../favicon.ico">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Not Your Financial Advisor">
+<meta property="og:url" content="https://notyourfinancialadvisor.com/companies/boeing.html">
+<meta property="og:title" content="The Boeing Company — Investment Case Dashboard">
+<meta property="og:description" content="Personal, fixed-checklist investment research dashboards covering 60+ companies. Not financial advice.">
+<meta property="og:image" content="https://notyourfinancialadvisor.com/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The Boeing Company — Investment Case Dashboard">
+<meta name="twitter:description" content="Personal, fixed-checklist investment research dashboards covering 60+ companies. Not financial advice.">
+<meta name="twitter:image" content="https://notyourfinancialadvisor.com/assets/og-image.png">
+<style>
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; }
+body { margin:0; background:#0a0e1a; color:#e2e8f0; font-family: 'Segoe UI', Arial, sans-serif; }
+.page { width: 210mm; height: 297mm; padding: 11mm 13mm; background: #0a0e1a; position: relative; overflow: hidden; page-break-after: always; }
+.page:last-child { page-break-after: auto; }
+.page{ margin:0 auto; }
+@media screen{ .page{ width:min(1100px, 94vw); } }
+@media print{ .page{ width:210mm !important; margin:0 !important; } }
+.eyebrow { color:#2dd4bf; font-size:11px; font-weight:700; letter-spacing:1.3px; text-transform:uppercase; margin-bottom:6px; }
+h1 { color:#f8fafc; font-size:26px; margin:0 0 10px 0; font-weight:700; }
+.badges { display:flex; gap:6px; margin-bottom:12px; flex-wrap:wrap; }
+.badge { background:#141b2e; border:1px solid #263049; border-radius:6px; padding:4px 10px; font-size:12px; color:#cbd5e1; }
+.badge.warn { background:#2a2110; border:1px solid #6b4a10; color:#fbbf24; font-weight:600; }
+.price { font-size:30px; font-weight:700; color:#f8fafc; margin:2px 0 0 0; }
+.price-sub { color:#7c8aa5; font-size:12px; margin-bottom:14px; }
+.metrics-row { display:flex; gap:10px; margin-bottom:12px; }
+.mcard { flex:1; background:#111827; border:1px solid #232c42; border-radius:10px; padding:12px 13px; }
+.mcard .label { font-size:11px; letter-spacing:0.8px; color:#7c8aa5; text-transform:uppercase; font-weight:700; margin-bottom:6px; }
+.mcard .val { font-size:20px; font-weight:700; color:#f8fafc; line-height:1.15; }
+.mcard .val.green { color:#34d399; } .mcard .val.red { color:#f87171; }
+.mcard .sub { font-size:11.5px; color:#7c8aa5; margin-top:4px; }
+.mcard .note { font-size:10.5px; color:#64748b; margin-top:6px; line-height:1.35; }
+.summary-card { background:#111827; border:1px solid #232c42; border-radius:10px; padding:14px 16px; margin-bottom:12px; display:flex; align-items:center; gap:18px; }
+.summary-legend { flex:1; font-size:12.5px; color:#cbd5e1; line-height:1.75; }
+.dot { display:inline-block; width:9px; height:9px; border-radius:50%; margin-right:7px; }
+.narrative { font-size:13px; color:#cbd5e1; line-height:1.65; margin-bottom:10px; }
+.callout { border-left:3px solid #f59e0b; background:#1a1710; border-radius:6px; padding:10px 13px; font-size:12.5px; color:#d6d3c4; line-height:1.55; }
+.callout b { color:#fbbf24; }
+.callout.blue { border-left-color:#3b82f6; background:#0f1a2e; color:#cfe0f5; } .callout.blue b { color:#60a5fa; }
+.callout.gray { border-left-color:#475569; background:#12151f; color:#cbd5e1; }
+.bignum-corner { position:absolute; right:13mm; bottom:9mm; font-size:15px; font-weight:700; color:#1c2438; letter-spacing:1px; }
+.sec-head { display:flex; align-items:center; gap:9px; margin-bottom:5px; }
+.sec-num { width:22px; height:22px; border-radius:50%; background:#2dd4bf; color:#052e2a; font-weight:700; font-size:13px; display:flex; align-items:center; justify-content:center; }
+.sec-title { font-size:18px; font-weight:700; color:#f8fafc; }
+.sec-sub { font-size:12px; color:#7c8aa5; margin:0 0 9px 31px; line-height:1.4; }
+.chart-card { background:#111827; border:1px solid #232c42; border-radius:10px; padding:10px 14px; margin-bottom:7px; }
+.chart-title { font-size:13.5px; font-weight:700; color:#f1f5f9; margin-bottom:2px; }
+.chart-sub { font-size:11.5px; color:#7c8aa5; margin-bottom:4px; line-height:1.35; }
+.legend-row { display:flex; gap:14px; margin-bottom:3px; font-size:11.5px; color:#94a3b8; flex-wrap:wrap; }
+.legend-row .dot { width:8px; height:8px; }
+.chart-card svg { width:100%; display:block; }
+.cagr-row { display:flex; gap:10px; margin-bottom:10px; }
+.cagr-card { flex:1; background:#111827; border:1px solid #232c42; border-radius:10px; padding:11px 13px; }
+.cagr-card .label { font-size:11px; letter-spacing:0.8px; color:#7c8aa5; text-transform:uppercase; font-weight:700; margin-bottom:5px; }
+.cagr-card .val { font-size:19px; font-weight:700; }
+.cagr-card .sub { font-size:11.5px; color:#7c8aa5; margin-top:3px; }
+table.datatable { width:100%; border-collapse:collapse; font-size:12px; }
+table.datatable th { text-align:left; color:#5eead4; font-size:11px; letter-spacing:0.6px; text-transform:uppercase; padding:6px 8px; border-bottom:1px solid #263049; font-weight:700; }
+table.datatable td { padding:6px 8px; border-bottom:1px solid #1a2236; color:#dbe4f0; }
+table.datatable tr:last-child td { border-bottom:none; }
+.criteria-table th, .criteria-table td { font-size:12px; }
+.status-pill { font-weight:700; font-size:10.5px; padding:2px 8px; border-radius:5px; display:inline-block; }
+.status-met { background:#0d2b20; color:#34d399; } .status-not { background:#301414; color:#f87171; } .status-score { background:#2a2110; color:#fbbf24; }
+.two-col { display:flex; gap:10px; margin-top:10px; }
+.info-box { flex:1; background:#111827; border:1px solid #232c42; border-radius:10px; padding:11px 13px; }
+.info-box .title { font-size:12.5px; font-weight:700; margin-bottom:6px; letter-spacing:0.4px; text-transform:uppercase; }
+.info-box.working .title { color:#34d399; } .info-box.watch .title { color:#f87171; }
+.info-box p { font-size:12px; color:#cbd5e1; line-height:1.55; margin:0; }
+.footer-note { font-size:10.5px; color:#5b6b85; line-height:1.5; margin-top:10px; text-align:center; } .footer-note b { color:#8a97ad; }
+.headline-box { background:#0f1a2e; border:1px solid #24406b; border-radius:10px; padding:10px 14px; margin-bottom:8px; }
+.headline-box .title { color:#60a5fa; font-size:13.5px; font-weight:700; margin-bottom:5px; } .headline-box p { font-size:12px; color:#cfe0f5; line-height:1.6; margin:0; }
+.ownership-row { display:flex; align-items:center; gap:22px; }
+.ownership-legend div { font-size:12.5px; color:#cbd5e1; margin-bottom:8px; }
+@media screen{ .page{ width:min(1100px, 94vw); } }
+.personal-note { background:#151024; border:1px solid #3b2a5c; border-radius:10px; padding:12px 15px; margin-bottom:10px; }
+.personal-note .title { color:#c4b5fd; font-size:13px; font-weight:700; margin-bottom:6px; }
+.personal-note p { font-size:12px; color:#dcd6ee; line-height:1.6; margin:0 0 7px 0; }
+.personal-note p:last-child { margin-bottom:0; }
+@media screen{ .page{ height:auto !important; overflow:visible !important; } }
+</style>
+</head>
+<body>
+
+<!-- ============ PAGE 1 — COVER / SUMMARY ============ -->
+<div class="page">
+  <div class="eyebrow">Investment Case Dashboard &middot; Turnaround Watch</div>
+  <h1>The Boeing Company</h1>
+  <div class="badges">
+    <div class="badge">NYSE: BA</div>
+    <div class="badge">FY = Calendar Year</div>
+    <div class="badge">HQ: Arlington, Virginia</div>
+    <div class="badge">Reports &amp; trades in USD</div>
+    <div class="badge">CEO: Kelly Ortberg (since Aug 2024)</div>
+    <div class="badge warn">Turnaround, not a compounder &mdash; underlying operating loss in all five fiscal years and a new 52-week low in November 2026</div>
+  </div>
+
+  <div class="price">$159.87</div>
+  <div class="price-sub">Dec 11, 2026 close (NYSE, USD; latest verified close) &middot; Market cap &asymp; $126.7B (&asymp;792M shares) &middot; 52-wk range $155.56 &ndash; $254.35 (S&amp;P Global, intraday; as of Nov 27, no new extreme since) &middot; Beta 1.33 &middot; P/S 1.3x TTM &middot; Analyst consensus: Strong Buy (28 analysts), avg PT $233.07 (+46%) &middot; No dividend (suspended in 2020) &middot; Next report (Q4/FY2026): late January 2027 (date not confirmed)</div>
+  <div style="font-size:10.5px;color:#7c8aa5;margin-bottom:8px;"><b style="color:#94a3b8;">Main competitors:</b> <a href="airbus.html" style="color:#60a5fa;">Airbus</a> (the other half of the large-jet duopoly; <a href="airbus.html" style="color:#60a5fa;">see the Airbus dashboard</a>) &middot; Embraer (Brazil; regional jets, NYSE ADR: EMBJ, no dashboard on this site) &middot; COMAC (China; C919 narrowbody, state-owned and not listed in the US) &middot; in defense: Lockheed Martin, Northrop Grumman, RTX, General Dynamics (no dashboards on this site) &middot; key supplier: <a href="ge-aerospace.html" style="color:#60a5fa;">GE Aerospace</a> (777X and 787 engines) and CFM (737).</div>
+  <div class="callout gray" style="margin-bottom:12px;"><b style="color:#94a3b8;">Basis &amp; definition note:</b> Operating figures are Boeing's own GAAP &ldquo;earnings/(loss) from operations&rdquo; (press releases). FY2025 reported operating earnings of +$4.3B include <b>$9.7B of gains on dispositions</b>, almost all from the sale of the Digital Aviation Solutions (Jeppesen) business in Q4 2025; this page therefore shows FY2025 EBIT <b>excluding</b> those gains (-$5.4B, -6.0%) alongside the reported number, and scores on the underlying figure. &ldquo;Core&rdquo; EPS is Boeing's non-GAAP measure (excludes pension FAS/CAS items) and includes the gain. FCF = operating cash flow minus capex. Net debt in the table is the S&amp;P Global definition (includes leases); Boeing's own consolidated debt less cash and securities was $25.2B at Sep 30, 2026. Year-end prices and several ratios are third-party (S&amp;P Global via stockanalysis.com).</div>
+
+  <div class="metrics-row">
+    <div class="mcard">
+      <div class="label">Revenue (FY2025)</div>
+      <div class="val">$89.5B</div>
+      <div class="sub">+34.5% YoY after -14.5% in FY2024</div>
+      <div class="note">Rebound from the 2024 strike year plus one month of Spirit AeroSystems. TTM to Sep 2026: $94.9B (+17.5%); Q3 2026 growth slowed to +3.9%.</div>
+    </div>
+    <div class="mcard">
+      <div class="label">EBIT Margin (GAAP, ex-gains)</div>
+      <div class="val red">-6.0%</div>
+      <div class="sub">FY2025; reported +4.8% with $9.7B of one-off gains</div>
+      <div class="note">Q3 2026 GAAP margin 1.5% (includes a $252M gain on the HRL sale); Commercial Airplanes -6.5%, Defense 6.2%, Global Services 18.3%.</div>
+    </div>
+    <div class="mcard">
+      <div class="label">ROIC vs Est. WACC</div>
+      <div class="val red">-0.8% vs ~9.7%</div>
+      <div class="sub">Spread &asymp; -10.5pp (S&amp;P Global)</div>
+      <div class="note">Third-party estimates. Book equity is only $6.6B against $45.9B of debt, so equity-based ratios are not meaningful.</div>
+    </div>
+    <div class="mcard">
+      <div class="label">Net Debt / EBITDA</div>
+      <div class="val red">&asymp;12.5x</div>
+      <div class="sub">Debt $45.9B &minus; cash $20.7B = $25.2B (Sep 30, 2026)</div>
+      <div class="note">TTM EBITDA about $2.0B (S&amp;P). S&amp;P-basis net debt $27.8B. Credit ratings are at the investment-grade floor (see page 3).</div>
+    </div>
+    <div class="mcard" style="border-color:#4c1d95;">
+      <div class="label" style="color:#a78bfa;">Martinero Index</div>
+      <div class="val" style="color:#c4b5fd;">18/100</div>
+      <div class="sub">Weighted score (see About)</div>
+      <div class="note">Low score by design of the checklist: points only for market position (#2 in a duopoly) and low capex intensity, partial credit for revenue growth. Every profitability, cash, balance-sheet, dilution and valuation criterion scores zero.</div>
+    </div>
+  </div>
+
+  <div class="summary-card">
+    <svg width="120" height="120" viewBox="0 0 120 120">
+      <circle cx="60" cy="60" r="50" fill="none" stroke="#1a2236" stroke-width="18"/>
+      <circle cx="60" cy="60" r="50" fill="none" stroke="#34d399" stroke-width="18" stroke-dasharray="67.3 314.16" stroke-dashoffset="0" transform="rotate(-90 60 60)"/>
+      <circle cx="60" cy="60" r="50" fill="none" stroke="#f87171" stroke-width="18" stroke-dasharray="246.8 314.16" stroke-dashoffset="-67.3" transform="rotate(-90 60 60)"/>
+      <text x="60" y="56" text-anchor="middle" font-size="20" font-weight="700" fill="#f8fafc">3/14</text>
+      <text x="60" y="72" text-anchor="middle" font-size="8" fill="#7c8aa5">fully met</text>
+    </svg>
+    <div class="summary-legend">
+      <div><span class="dot" style="background:#34d399;"></span><b>3 criteria met</b> &mdash; market position (#2), market concentration (duopoly) and capex intensity (3.3% of revenue)</div>
+      <div><span class="dot" style="background:#f87171;"></span><b>11 not met</b> &mdash; revenue CAGR (+9.5%), EBIT CAGR, EBIT margin, FCF CAGR, ROIC vs WACC, net debt/EBITDA, FCF conversion, entry multiple, share count (+35%), insider ownership (0.05%) and gross-margin stability (-3.1pp). No criterion is N/A: losses are scored as zero rather than excluded.</div>
+    </div>
+  </div>
+
+  <div class="narrative">
+    Boeing is one half of the large-commercial-jet duopoly with Airbus, and the other half of the U.S. defense and space industrial base. Its position is not in doubt: a record backlog of $745B (Sep 30, 2026), including more than 6,300 commercial airplanes ($612B), $101B in Defense, Space &amp; Security and $33B in Global Services, is roughly eight years of 2026 revenue. What the numbers show is a company that has not earned an operating profit on an underlying basis in any of the last five fiscal years, burned about $14B of free cash flow in 2024, and has funded the gap with debt (still $45.9B) and equity: roughly $21B was raised in October 2024 and the share count is up 35% since 2021. 2026 is the first year the cash flow has stopped falling: nine-month FCF is -$0.4B (vs -$2.3B), Q2 and Q3 FCF were positive, and the 737 MAX has been cleared to build at 47 a month. But Q3 2026 still showed a Commercial Airplanes operating loss of $697M (-6.5%), core loss per share of $0.34 and the shares fell 10.7% on the day. The investment case is entirely about what has to happen next &mdash; see page 4.
+  </div>
+
+  <div class="callout">
+    <b>Three distortions to keep in mind:</b> (1) <b>The FY2025 profit is not operating profit</b> &mdash; reported FY2025 earnings from operations of +$4.3B and net income of $2.2B exist only because of the $9.6B gain on the Jeppesen sale in Q4; the TTM P/E of about 17x rests on the same gain. (2) <b>Comparison years are abnormal</b> &mdash; FY2024 was depressed by the 53-day IAM machinists' strike and charges (-$10.7B operating loss), so FY2025 growth rates flatter the trend. (3) <b>Spirit AeroSystems</b> was acquired in December 2025 and is consolidated from then, which lifts 2026 revenue and cost lines versus 2025 and complicates like-for-like comparison.
+  </div>
+
+  <div class="bignum-corner">BA</div>
+</div>
+
+<!-- ============ PAGE 2 — FIVE-YEAR ANNUAL FINANCIALS ============ -->
+<div class="page">
+  <div class="sec-head"><div class="sec-num">1</div><div class="sec-title">Five-Year Financial Trajectory</div></div>
+  <div class="sec-sub">FY2021&ndash;FY2025 plus trailing twelve months to Sep 30, 2026, USD, from Boeing's earnings releases. EBIT = GAAP earnings/(loss) from operations; FY2025 shown <b>excluding</b> $9.7B of disposal gains. FCF = operating cash flow minus capex. Fiscal year = calendar year.</div>
+
+  <div class="chart-card">
+    <div class="chart-title">Revenue, EBIT &amp; Free Cash Flow &mdash; Annual ($B)</div>
+    <div class="chart-sub">Revenue recovered from the 737 MAX grounding years and the 2024 strike (FY2024 -14.5%), but EBIT is negative in every year and FCF was negative in FY2021, FY2024 and FY2025. FY2025 EBIT is shown excluding the $9.7B one-off gains (reported +$4.3B). FY2022-23 FCF (+$2.3B, +$4.4B) did not persist.</div>
+    <div class="legend-row"><span><span class="dot" style="background:#2dd4bf;"></span>Revenue</span><span><span class="dot" style="background:#60a5fa;"></span>EBIT (GAAP earnings/(loss) from operations; FY25 ex-gains)</span><span><span class="dot" style="background:#fbbf24;"></span>Free Cash Flow</span></div>
+    <svg viewBox="0 0 860 300" xmlns="http://www.w3.org/2000/svg">
+<line x1="60" y1="260.0" x2="840" y2="260.0" stroke="#1e293b" stroke-width="1"/><text x="50" y="264.0" text-anchor="end" font-size="11" fill="#64748b">-$20B</text>
+<line x1="60" y1="220.0" x2="840" y2="220.0" stroke="#475569" stroke-width="1.3"/><text x="50" y="224.0" text-anchor="end" font-size="11" fill="#64748b">$0B</text>
+<line x1="60" y1="180.0" x2="840" y2="180.0" stroke="#1e293b" stroke-width="1"/><text x="50" y="184.0" text-anchor="end" font-size="11" fill="#64748b">$20B</text>
+<line x1="60" y1="140.0" x2="840" y2="140.0" stroke="#1e293b" stroke-width="1"/><text x="50" y="144.0" text-anchor="end" font-size="11" fill="#64748b">$40B</text>
+<line x1="60" y1="100.0" x2="840" y2="100.0" stroke="#1e293b" stroke-width="1"/><text x="50" y="104.0" text-anchor="end" font-size="11" fill="#64748b">$60B</text>
+<line x1="60" y1="60.0" x2="840" y2="60.0" stroke="#1e293b" stroke-width="1"/><text x="50" y="64.0" text-anchor="end" font-size="11" fill="#64748b">$80B</text>
+<line x1="60" y1="20.0" x2="840" y2="20.0" stroke="#1e293b" stroke-width="1"/><text x="50" y="24.0" text-anchor="end" font-size="11" fill="#64748b">$100B</text>
+<rect x="98" y="95.4" width="24" height="124.6" rx="1.5" fill="#2dd4bf"/>
+<text x="110" y="90.4" text-anchor="middle" font-size="9" fill="#e2e8f0" font-weight="700">$62.3B</text>
+<rect x="126" y="220.0" width="24" height="5.8" rx="1.5" fill="#60a5fa"/>
+<text x="138" y="237.8" text-anchor="middle" font-size="9" fill="#f87171" font-weight="700">-$2.9B</text>
+<rect x="154" y="220.0" width="24" height="8.8" rx="1.5" fill="#fbbf24"/>
+<text x="166" y="251.8" text-anchor="middle" font-size="9" fill="#f87171" font-weight="700">-$4.4B</text>
+<text x="138" y="292" text-anchor="middle" font-size="11" fill="#94a3b8">FY21</text>
+<rect x="254" y="86.8" width="24" height="133.2" rx="1.5" fill="#2dd4bf"/>
+<text x="266" y="81.8" text-anchor="middle" font-size="9" fill="#e2e8f0" font-weight="700">$66.6B</text>
+<rect x="282" y="220.0" width="24" height="7.0" rx="1.5" fill="#60a5fa"/>
+<text x="294" y="239.0" text-anchor="middle" font-size="9" fill="#f87171" font-weight="700">-$3.5B</text>
+<rect x="310" y="215.4" width="24" height="4.6" rx="1.5" fill="#fbbf24"/>
+<text x="322" y="210.4" text-anchor="middle" font-size="9" fill="#e2e8f0" font-weight="700">$2.3B</text>
+<text x="294" y="292" text-anchor="middle" font-size="11" fill="#94a3b8">FY22</text>
+<rect x="410" y="64.4" width="24" height="155.6" rx="1.5" fill="#2dd4bf"/>
+<text x="422" y="59.4" text-anchor="middle" font-size="9" fill="#e2e8f0" font-weight="700">$77.8B</text>
+<rect x="438" y="220.0" width="24" height="1.5" rx="1.5" fill="#60a5fa"/>
+<text x="450" y="233.5" text-anchor="middle" font-size="9" fill="#f87171" font-weight="700">-$0.8B</text>
+<rect x="466" y="211.1" width="24" height="8.9" rx="1.5" fill="#fbbf24"/>
+<text x="478" y="206.1" text-anchor="middle" font-size="9" fill="#e2e8f0" font-weight="700">$4.4B</text>
+<text x="450" y="292" text-anchor="middle" font-size="11" fill="#94a3b8">FY23</text>
+<rect x="566" y="87.0" width="24" height="133.0" rx="1.5" fill="#2dd4bf"/>
+<text x="578" y="82.0" text-anchor="middle" font-size="9" fill="#e2e8f0" font-weight="700">$66.5B</text>
+<rect x="594" y="220.0" width="24" height="21.4" rx="1.5" fill="#60a5fa"/>
+<text x="606" y="253.4" text-anchor="middle" font-size="9" fill="#f87171" font-weight="700">-$10.7B</text>
+<rect x="622" y="220.0" width="24" height="28.6" rx="1.5" fill="#fbbf24"/>
+<text x="634" y="271.6" text-anchor="middle" font-size="9" fill="#f87171" font-weight="700">-$14.3B</text>
+<text x="606" y="292" text-anchor="middle" font-size="11" fill="#94a3b8">FY24</text>
+<rect x="722" y="41.1" width="24" height="178.9" rx="1.5" fill="#2dd4bf"/>
+<text x="734" y="36.1" text-anchor="middle" font-size="9" fill="#e2e8f0" font-weight="700">$89.5B</text>
+<rect x="750" y="220.0" width="24" height="10.8" rx="1.5" fill="#60a5fa"/>
+<text x="762" y="242.8" text-anchor="middle" font-size="9" fill="#f87171" font-weight="700">-$5.4B</text>
+<rect x="778" y="220.0" width="24" height="3.8" rx="1.5" fill="#fbbf24"/>
+<text x="790" y="246.8" text-anchor="middle" font-size="9" fill="#f87171" font-weight="700">-$1.9B</text>
+<text x="762" y="292" text-anchor="middle" font-size="11" fill="#f8fafc">FY25</text>
+</svg>
+  </div>
+
+  <div class="cagr-row">
+    <div class="cagr-card">
+      <div class="label">Revenue CAGR (FY21-25)</div>
+      <div class="val" style="color:#fbbf24;">+9.5%</div>
+      <div class="sub">$62.3B &rarr; $89.5B; below the 15% bar, and distorted by the 2024 strike trough and Spirit</div>
+    </div>
+    <div class="cagr-card">
+      <div class="label">EBIT CAGR (FY21-25)</div>
+      <div class="val" style="color:#f87171;">Negative</div>
+      <div class="sub">-$2.9B &rarr; -$5.4B ex-gains; no growth rate can be computed between two losses, and the loss widened</div>
+    </div>
+    <div class="cagr-card">
+      <div class="label">FCF CAGR (FY21-25)</div>
+      <div class="val" style="color:#f87171;">n/m</div>
+      <div class="sub">-$4.4B &rarr; -$1.9B; the loss narrowed but cumulative FY2021-25 FCF is -$13.9B</div>
+    </div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">Gross &amp; Operating Margin Trend</div>
+    <div class="chart-sub">Gross margin (revenue minus cost of sales, S&amp;P standardised) peaked at 11.2% in FY2023, went negative in FY2024 (strike, 777X and other programme charges) and recovered only to 4.8% in FY2025, still 3.1pp below FY2022. Operating margin (ex-gains) has not been above -1% in this window. The scorecard's criterion 14 uses the gross margin.</div>
+    <div class="legend-row"><span><span class="dot" style="background:#60a5fa;"></span>Gross margin</span><span><span class="dot" style="background:#f87171;"></span>Operating margin (GAAP, FY25 ex-gains)</span></div>
+    <svg viewBox="0 0 860 260" xmlns="http://www.w3.org/2000/svg">
+<line x1="50" y1="220.0" x2="840" y2="220.0" stroke="#1e293b" stroke-width="1"/><text x="42" y="224.0" text-anchor="end" font-size="11" fill="#64748b">-20%</text>
+<line x1="50" y1="170.0" x2="840" y2="170.0" stroke="#1e293b" stroke-width="1"/><text x="42" y="174.0" text-anchor="end" font-size="11" fill="#64748b">-10%</text>
+<line x1="50" y1="120.0" x2="840" y2="120.0" stroke="#475569" stroke-width="1"/><text x="42" y="124.0" text-anchor="end" font-size="11" fill="#64748b">0%</text>
+<line x1="50" y1="70.0" x2="840" y2="70.0" stroke="#1e293b" stroke-width="1"/><text x="42" y="74.0" text-anchor="end" font-size="11" fill="#64748b">10%</text>
+<line x1="50" y1="20.0" x2="840" y2="20.0" stroke="#1e293b" stroke-width="1"/><text x="42" y="24.0" text-anchor="end" font-size="11" fill="#64748b">20%</text>
+<polyline points="50.0,76.6 247.5,80.3 445.0,63.8 642.5,133.1 840.0,95.8" fill="none" stroke="#60a5fa" stroke-width="2.5"/>
+<circle cx="50.0" cy="76.6" r="3" fill="#60a5fa"/>
+<text x="50.0" y="66.6" text-anchor="middle" font-size="10.5" fill="#e2e8f0" font-weight="700">8.7%</text>
+<circle cx="247.5" cy="80.3" r="3" fill="#60a5fa"/>
+<text x="247.5" y="70.3" text-anchor="middle" font-size="10.5" fill="#e2e8f0" font-weight="700">7.9%</text>
+<circle cx="445.0" cy="63.8" r="3" fill="#60a5fa"/>
+<text x="445.0" y="53.8" text-anchor="middle" font-size="10.5" fill="#e2e8f0" font-weight="700">11.2%</text>
+<circle cx="642.5" cy="133.1" r="3" fill="#60a5fa"/>
+<text x="642.5" y="123.1" text-anchor="middle" font-size="10.5" fill="#e2e8f0" font-weight="700">-2.6%</text>
+<circle cx="840.0" cy="95.8" r="3" fill="#60a5fa"/>
+<text x="840.0" y="85.8" text-anchor="middle" font-size="10.5" fill="#e2e8f0" font-weight="700">4.8%</text>
+<polyline points="50.0,143.3 247.5,146.4 445.0,125.0 642.5,200.5 840.0,150.2" fill="none" stroke="#f87171" stroke-width="2.5"/>
+<circle cx="50.0" cy="143.3" r="3" fill="#f87171"/>
+<text x="50.0" y="160.3" text-anchor="middle" font-size="10.5" fill="#e2e8f0" font-weight="700">-4.7%</text>
+<circle cx="247.5" cy="146.4" r="3" fill="#f87171"/>
+<text x="247.5" y="163.4" text-anchor="middle" font-size="10.5" fill="#e2e8f0" font-weight="700">-5.3%</text>
+<circle cx="445.0" cy="125.0" r="3" fill="#f87171"/>
+<text x="445.0" y="141.9" text-anchor="middle" font-size="10.5" fill="#e2e8f0" font-weight="700">-1.0%</text>
+<circle cx="642.5" cy="200.5" r="3" fill="#f87171"/>
+<text x="642.5" y="217.5" text-anchor="middle" font-size="10.5" fill="#e2e8f0" font-weight="700">-16.1%</text>
+<circle cx="840.0" cy="150.2" r="3" fill="#f87171"/>
+<text x="840.0" y="167.2" text-anchor="middle" font-size="10.5" fill="#e2e8f0" font-weight="700">-6.0%</text>
+<text x="50.0" y="250" text-anchor="middle" font-size="10.5" fill="#94a3b8">FY21</text>
+<text x="247.5" y="250" text-anchor="middle" font-size="10.5" fill="#94a3b8">FY22</text>
+<text x="445.0" y="250" text-anchor="middle" font-size="10.5" fill="#94a3b8">FY23</text>
+<text x="642.5" y="250" text-anchor="middle" font-size="10.5" fill="#94a3b8">FY24</text>
+<text x="840.0" y="250" text-anchor="middle" font-size="10.5" fill="#94a3b8">FY25</text>
+</svg>
+  </div>
+
+  <table class="datatable">
+    <tr><th>FY</th><th>Revenue ($m)</th><th>EBIT ($m)</th><th>EBIT margin</th><th>Net income ($m)</th><th>EPS dil. GAAP</th><th>Core EPS</th><th>Dil. shares (M)</th><th>FCF ($m)</th><th>Capex ($m)</th><th>Net debt ($m)</th><th>DPS</th></tr>
+    <tr><td>FY2021</td><td>62,286</td><td>-2,902</td><td>-4.7%</td><td>-4,290</td><td>-$7.15</td><td>-$9.44</td><td>588.0</td><td>-4,396</td><td>980</td><td>43,449</td><td>$0</td></tr>
+    <tr><td>FY2022</td><td>66,608</td><td>-3,519</td><td>-5.3%</td><td>-5,053</td><td>-$8.30</td><td>-$11.06</td><td>595.2</td><td>2,290</td><td>1,222</td><td>41,395</td><td>$0</td></tr>
+    <tr><td>FY2023</td><td>77,794</td><td>-773</td><td>-1.0%</td><td>-2,242</td><td>-$3.67</td><td>-$5.81</td><td>606.1</td><td>4,433</td><td>1,527</td><td>38,178</td><td>$0</td></tr>
+    <tr><td>FY2024</td><td>66,517</td><td>-10,707</td><td>-16.1%</td><td>-11,829</td><td>-$18.36</td><td>-$20.38</td><td>646.9</td><td>-14,310</td><td>2,230</td><td>29,697</td><td>$0</td></tr>
+    <tr><td>FY2025</td><td>89,463</td><td>-5,391 (reported +4,281)</td><td>-6.0% (rep. 4.8%)</td><td>2,238</td><td>$2.48</td><td>$1.19</td><td>762.3</td><td>-1,877</td><td>2,942</td><td>27,707</td><td>$0</td></tr>
+    <tr><td>TTM (Sep'26)</td><td>94,913</td><td>126 (reported 9,735)</td><td>0.1% (rep. 10.3%)</td><td>7,669</td><td>$9.19</td><td>$8.62</td><td>&asymp;791</td><td>16</td><td>3,996</td><td>27,791</td><td>$0</td></tr>
+  </table>
+  <div class="footer-note" style="margin-top:6px;text-align:left;">EPS and Core EPS are Boeing's diluted GAAP and non-GAAP per-share figures as reported; FY2025's $2.48 and the TTM $9.19 are driven by the Jeppesen gain ($11.83 of Q4 2025 EPS, per the company). Diluted shares in FY2025 include the effect of the 6.00% mandatory convertible preferred; FY2021-24 net income is the consolidated figure. TTM figures are sums of reported quarters (TTM GAAP EPS per S&amp;P: $9.28); TTM diluted shares are approximate (Q2 2026: 790.6M). EBIT in FY2021-FY2024 is as reported in each year's Q4 release. FY2021's $2.9B loss as originally reported. Net debt is S&amp;P's (debt incl. leases less cash and investments). Boeing has paid no dividend since early 2020.</div>
+  <div class="footer-note">Sources: Boeing Q4 2021, Q4 2023, Q4 2025, Q1-Q3 2026 earnings releases (boeing.mediaroom.com); stockanalysis.com / S&amp;P Global Market Intelligence (annual statements, margins, net debt, last updated Oct 27-Dec 2026).</div>
+</div>
+
+<!-- ============ PAGE 3 — QUARTERLY ============ -->
+<div class="page">
+  <div class="sec-head"><div class="sec-num">2</div><div class="sec-title">Latest Quarter (Q3 2026) &amp; Eight-Quarter Trend</div></div>
+  <div class="sec-sub">Q3 2026 (three months to Sep 30, 2026) was reported on Oct 27, 2026. GAAP figures from Boeing's releases; core EPS is Boeing's non-GAAP measure. Next report (Q4/FY2026): late January 2027 (date not confirmed). Spirit AeroSystems is consolidated from December 2025, so the last four quarters are not fully like-for-like with the earlier ones.</div>
+
+  <div class="headline-box">
+    <div class="title">What the quarter actually showed</div>
+    <p>Revenue was <b style="color:#f8fafc;">$24.2B</b> (+3.9% YoY; 161 commercial deliveries vs 160). GAAP earnings from operations were $354M (1.5% margin) versus a $4.8B loss a year earlier, which had carried a large 777X charge; the $354M includes a $252M gain on the HRL Laboratories sale in Defense, Space &amp; Security. Commercial Airplanes lost $697M (-6.5% margin) on delivery mix, higher costs tied to future production-rate changes and supply-chain costs; Defense, Space &amp; Security earned $492M (6.2%, or about 3.0% excluding the HRL gain) and Global Services $1,019M (18.3%). GAAP loss per share was $0.26 and core loss per share $0.34 (vs -$7.14 and -$7.47). Operating cash flow was $1.5B after about $0.7B of Department of Justice settlement payments; free cash flow was +$464M (nine months: -$359M vs -$2.25B). Backlog reached a record $745B; 300 net commercial orders were booked. The 737-7 received FAA amended type certification in the quarter and the 737-10 in October. <b style="color:#f8fafc;">The shares fell 10.7% on the day ($188.31 to $168.18).</b></p>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">Revenue &mdash; Last 8 Quarters ($B, GAAP)</div>
+    <div class="chart-sub">YoY: Q4'24 -30.8% (strike), Q1'25 +17.7%, Q2'25 +34.9%, Q3'25 +30.4%, Q4'25 +57.1%, Q1'26 +14.0%, Q2'26 +8.0%, Q3'26 +3.9%. Growth has been decelerating for four quarters as the comparison base normalised; Q4'25 includes about three weeks of Spirit.</div>
+    <div class="legend-row"><span><span class="dot" style="background:#2dd4bf;"></span>Quarterly revenue, $B</span></div>
+    <svg viewBox="0 0 860 260" xmlns="http://www.w3.org/2000/svg">
+<line x1="60" y1="220.0" x2="840" y2="220.0" stroke="#1e293b" stroke-width="1"/><text x="50" y="224.0" text-anchor="end" font-size="11" fill="#64748b">$0B</text>
+<line x1="60" y1="156.0" x2="840" y2="156.0" stroke="#1e293b" stroke-width="1"/><text x="50" y="160.0" text-anchor="end" font-size="11" fill="#64748b">$10B</text>
+<line x1="60" y1="92.0" x2="840" y2="92.0" stroke="#1e293b" stroke-width="1"/><text x="50" y="96.0" text-anchor="end" font-size="11" fill="#64748b">$20B</text>
+<line x1="60" y1="28.0" x2="840" y2="28.0" stroke="#1e293b" stroke-width="1"/><text x="50" y="32.0" text-anchor="end" font-size="11" fill="#64748b">$30B</text>
+<rect x="78.8" y="122.5" width="60" height="97.5" rx="2" fill="#2dd4bf"/><text x="108.8" y="116.5" text-anchor="middle" font-size="10.5" fill="#e2e8f0" font-weight="700">$15.2B</text><text x="108.8" y="240" text-anchor="middle" font-size="11" fill="#94a3b8">Q4'24</text>
+<rect x="176.2" y="95.2" width="60" height="124.8" rx="2" fill="#2dd4bf"/><text x="206.2" y="89.2" text-anchor="middle" font-size="10.5" fill="#e2e8f0" font-weight="700">$19.5B</text><text x="206.2" y="240" text-anchor="middle" font-size="11" fill="#94a3b8">Q1'25</text>
+<rect x="273.8" y="74.4" width="60" height="145.6" rx="2" fill="#2dd4bf"/><text x="303.8" y="68.4" text-anchor="middle" font-size="10.5" fill="#e2e8f0" font-weight="700">$22.7B</text><text x="303.8" y="240" text-anchor="middle" font-size="11" fill="#94a3b8">Q2'25</text>
+<rect x="371.2" y="71.1" width="60" height="148.9" rx="2" fill="#2dd4bf"/><text x="401.2" y="65.1" text-anchor="middle" font-size="10.5" fill="#e2e8f0" font-weight="700">$23.3B</text><text x="401.2" y="240" text-anchor="middle" font-size="11" fill="#94a3b8">Q3'25</text>
+<rect x="468.8" y="66.7" width="60" height="153.3" rx="2" fill="#2dd4bf"/><text x="498.8" y="60.7" text-anchor="middle" font-size="10.5" fill="#e2e8f0" font-weight="700">$23.9B</text><text x="498.8" y="240" text-anchor="middle" font-size="11" fill="#94a3b8">Q4'25</text>
+<rect x="566.2" y="77.8" width="60" height="142.2" rx="2" fill="#2dd4bf"/><text x="596.2" y="71.8" text-anchor="middle" font-size="10.5" fill="#e2e8f0" font-weight="700">$22.2B</text><text x="596.2" y="240" text-anchor="middle" font-size="11" fill="#94a3b8">Q1'26</text>
+<rect x="663.8" y="62.8" width="60" height="157.2" rx="2" fill="#2dd4bf"/><text x="693.8" y="56.8" text-anchor="middle" font-size="10.5" fill="#e2e8f0" font-weight="700">$24.6B</text><text x="693.8" y="240" text-anchor="middle" font-size="11" fill="#94a3b8">Q2'26</text>
+<rect x="761.2" y="65.2" width="60" height="154.8" rx="2" fill="#2dd4bf"/><text x="791.2" y="59.2" text-anchor="middle" font-size="10.5" fill="#e2e8f0" font-weight="700">$24.2B</text><text x="791.2" y="240" text-anchor="middle" font-size="11" fill="#f8fafc">Q3'26</text>
+</svg>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">Earnings/(Loss) from Operations &mdash; Last 8 Quarters ($B, GAAP)</div>
+    <div class="chart-sub">Q4'25 is shown excluding the $9.6B disposal gain (reported +$8.78B) so the underlying quarter (-$0.83B) is visible. Since Q1'26 the company has been marginally positive (+$0.45B, +$0.16B, +$0.35B), but Q3'26 includes the $252M HRL gain. The large losses in Q4'24 and Q3'25 were driven by strike and 777X/other programme charges.</div>
+    <div class="legend-row"><span><span class="dot" style="background:#60a5fa;"></span>Operating earnings</span><span><span class="dot" style="background:#f87171;"></span>Operating loss</span></div>
+    <svg viewBox="0 0 860 260" xmlns="http://www.w3.org/2000/svg">
+<line x1="60" y1="218.0" x2="840" y2="218.0" stroke="#1e293b" stroke-width="1"/><text x="50" y="222.0" text-anchor="end" font-size="11" fill="#64748b">-$6B</text>
+<line x1="60" y1="190.0" x2="840" y2="190.0" stroke="#1e293b" stroke-width="1"/><text x="50" y="194.0" text-anchor="end" font-size="11" fill="#64748b">-$5B</text>
+<line x1="60" y1="162.0" x2="840" y2="162.0" stroke="#1e293b" stroke-width="1"/><text x="50" y="166.0" text-anchor="end" font-size="11" fill="#64748b">-$4B</text>
+<line x1="60" y1="134.0" x2="840" y2="134.0" stroke="#1e293b" stroke-width="1"/><text x="50" y="138.0" text-anchor="end" font-size="11" fill="#64748b">-$3B</text>
+<line x1="60" y1="106.0" x2="840" y2="106.0" stroke="#1e293b" stroke-width="1"/><text x="50" y="110.0" text-anchor="end" font-size="11" fill="#64748b">-$2B</text>
+<line x1="60" y1="78.0" x2="840" y2="78.0" stroke="#1e293b" stroke-width="1"/><text x="50" y="82.0" text-anchor="end" font-size="11" fill="#64748b">-$1B</text>
+<line x1="60" y1="50.0" x2="840" y2="50.0" stroke="#475569" stroke-width="1.3"/><text x="50" y="54.0" text-anchor="end" font-size="11" fill="#64748b">$0B</text>
+<line x1="60" y1="22.0" x2="840" y2="22.0" stroke="#1e293b" stroke-width="1"/><text x="50" y="26.0" text-anchor="end" font-size="11" fill="#64748b">$1B</text>
+<rect x="78.8" y="50.0" width="60" height="105.6" rx="2" fill="#f87171"/><text x="108.8" y="169.6" text-anchor="middle" font-size="10.5" fill="#f87171" font-weight="700">-$3.77B</text>
+<text x="108.8" y="245" text-anchor="middle" font-size="11" fill="#94a3b8">Q4'24</text>
+<rect x="176.2" y="37.1" width="60" height="12.9" rx="2" fill="#60a5fa"/><text x="206.2" y="32.1" text-anchor="middle" font-size="10.5" fill="#e2e8f0" font-weight="700">$0.46B</text>
+<text x="206.2" y="245" text-anchor="middle" font-size="11" fill="#94a3b8">Q1'25</text>
+<rect x="273.8" y="50.0" width="60" height="4.9" rx="2" fill="#f87171"/><text x="303.8" y="68.9" text-anchor="middle" font-size="10.5" fill="#f87171" font-weight="700">-$0.18B</text>
+<text x="303.8" y="245" text-anchor="middle" font-size="11" fill="#94a3b8">Q2'25</text>
+<rect x="371.2" y="50.0" width="60" height="133.9" rx="2" fill="#f87171"/><text x="401.2" y="197.9" text-anchor="middle" font-size="10.5" fill="#f87171" font-weight="700">-$4.78B</text>
+<text x="401.2" y="245" text-anchor="middle" font-size="11" fill="#94a3b8">Q3'25</text>
+<rect x="468.8" y="50.0" width="60" height="23.3" rx="2" fill="#f87171"/><text x="498.8" y="87.3" text-anchor="middle" font-size="10.5" fill="#f87171" font-weight="700">-$0.83B</text>
+<text x="498.8" y="245" text-anchor="middle" font-size="11" fill="#94a3b8">Q4'25</text>
+<rect x="566.2" y="37.5" width="60" height="12.5" rx="2" fill="#60a5fa"/><text x="596.2" y="32.5" text-anchor="middle" font-size="10.5" fill="#e2e8f0" font-weight="700">$0.45B</text>
+<text x="596.2" y="245" text-anchor="middle" font-size="11" fill="#94a3b8">Q1'26</text>
+<rect x="663.8" y="45.6" width="60" height="4.4" rx="2" fill="#60a5fa"/><text x="693.8" y="40.6" text-anchor="middle" font-size="10.5" fill="#e2e8f0" font-weight="700">$0.16B</text>
+<text x="693.8" y="245" text-anchor="middle" font-size="11" fill="#94a3b8">Q2'26</text>
+<rect x="761.2" y="40.1" width="60" height="9.9" rx="2" fill="#60a5fa"/><text x="791.2" y="35.1" text-anchor="middle" font-size="10.5" fill="#e2e8f0" font-weight="700">$0.35B</text>
+<text x="791.2" y="245" text-anchor="middle" font-size="11" fill="#f8fafc">Q3'26</text>
+</svg>
+  </div>
+
+  <table class="datatable">
+    <tr><th>Quarter</th><th>Revenue ($m)</th><th>YoY</th><th>Op. earnings ($m)</th><th>Op. margin</th><th>EPS dil. GAAP</th><th>Core EPS</th><th>FCF ($m)</th></tr>
+    <tr><td>Q4'24</td><td>15,242</td><td>-30.8%</td><td>-3,770</td><td>-24.7%</td><td>-$5.46</td><td>-$5.90</td><td>-4,098</td></tr>
+    <tr><td>Q1'25</td><td>19,496</td><td>+17.7%</td><td>461</td><td>2.4%</td><td>-$0.16</td><td>-$0.49</td><td>-2,290</td></tr>
+    <tr><td>Q2'25</td><td>22,749</td><td>+34.9%</td><td>-176</td><td>-0.8%</td><td>-$0.92</td><td>-$1.24</td><td>-200</td></tr>
+    <tr><td>Q3'25</td><td>23,270</td><td>+30.4%</td><td>-4,781</td><td>-20.5%</td><td>-$7.14</td><td>-$7.47</td><td>238</td></tr>
+    <tr><td>Q4'25</td><td>23,948</td><td>+57.1%</td><td>8,777 (ex-gain -832)</td><td>36.7%</td><td>$10.23</td><td>$9.92</td><td>375</td></tr>
+    <tr><td>Q1'26</td><td>22,217</td><td>+14.0%</td><td>448</td><td>2.0%</td><td>-$0.11</td><td>-$0.20</td><td>-1,454</td></tr>
+    <tr><td>Q2'26</td><td>24,560</td><td>+8.0%</td><td>156</td><td>0.6%</td><td>-$0.67</td><td>-$0.76</td><td>631</td></tr>
+    <tr><td>Q3'26</td><td>24,188</td><td>+3.9%</td><td>354</td><td>1.5%</td><td>-$0.26</td><td>-$0.34</td><td>464</td></tr>
+  </table>
+  <div class="footer-note" style="margin-top:4px;">Q4'25 reported operating margin 36.7% includes the $9.6B gain; excluding it, about -3.5%. Q4'24 YoY is against the strike-free Q4'23 ($22.0B). Deliveries: 600 in 2025; 475 in the first nine months of 2026 (+8%), of which Q1 143, Q2 171, Q3 161. Q1'25-Q2'25 operating earnings per Boeing's Q1/Q2 2026 releases' comparatives.</div>
+
+  <div class="two-col" style="margin-top:6px;">
+    <div class="callout blue" style="flex:1;"><b>Programs:</b> the 737 is at 42 a month after the FAA lifted its 38-a-month cap in October 2025; the FAA cleared a rise to 47 in May 2026 and Boeing is transitioning to it (Q3 release: &ldquo;progress toward stabilized production of 47&rdquo;; Renton wing and Wichita fuselage supply have slowed the ramp). The next steps are 52 a month with a fourth line in Everett (targeted early 2027) &mdash; not yet approved. The 787 is stable at 8 a month (10 targeted; engine delivery issues). The 777X is in certification flight testing, first delivery now 2027 (originally 2020) after a charge in Q3 2025; reports on Dec 14 say GE is revising an engine seal design.</div>
+    <div class="callout blue" style="flex:1;"><b>Labor &amp; deals:</b> an IAM machinists' strike (about 33,000 workers, Sep 13 &ndash; Nov 4, 2024; 53 days) hit FY2024; a second IAM strike at the St. Louis defense sites (about 3,200 workers) ran from Aug 4 to Nov 13, 2025 (about 101 days, the longest since 1948). Spirit AeroSystems was acquired in December 2025; the Digital Aviation Solutions (Jeppesen) sale to Thoma Bravo closed in Q4 2025. In November 2026 Boeing planned about 2,500 job cuts (5% of the commercial division) because it is &ldquo;overstaffed&rdquo; for the pace of production. New orders in Q4 include Xiamen Airlines (50 737-8) and up to 20 777-9 for Sun PhuQuoc (Dec 14).</div>
+  </div>
+  <div class="callout" style="margin-top:8px;"><b>Guidance:</b> Boeing's 2026 free-cash-flow guidance and delivery targets were not retrieved for this page. S&amp;P consensus (Dec 9) expects FY2026 revenue of $96.7B, FCF of about $2.1B and core EPS of -$2.04 (nine-month core EPS is -$1.30), i.e. a Q4 core loss is still expected. Treat consensus figures as third-party estimates.</div>
+</div>
+
+<!-- ============ PAGE 4 — VALUATION / BALANCE SHEET / BACKLOG / OWNERSHIP ============ -->
+<div class="page">
+  <div class="sec-head"><div class="sec-num">3</div><div class="sec-title">Valuation, Balance Sheet, Backlog &amp; Ownership</div></div>
+  <div class="sec-sub">P/E is not usable as the scorecard's valuation yardstick: GAAP EPS was negative in FY2021-24, FY2025's $2.48 and the TTM $9.19 depend on a one-off gain, and forward earnings are negative for FY2026E. Price/Sales is the only consistent multiple and is shown for context, not as a pass.</div>
+
+  <div class="chart-card">
+    <div class="chart-title">Price / Sales &mdash; FY-End vs. Current (P/E Not Meaningful)</div>
+    <div class="chart-sub">At $159.87 (market cap about $126.7B) Boeing trades at 1.33x TTM sales vs a FY21-25 year-end average of 1.89x, about 30% lower &mdash; but on sales, not profit, and with $25B of net debt behind it. Year-end P/S values are S&amp;P Global's; current is price times 791.9M shares over TTM revenue of $94.9B.</div>
+    <div class="legend-row"><span><span class="dot" style="background:#a78bfa;"></span>Price/Sales (FY-end; current)</span><span><span class="dot" style="background:#64748b;"></span>FY21-25 average (dashed)</span></div>
+    <svg viewBox="0 0 860 260" xmlns="http://www.w3.org/2000/svg">
+<line x1="50" y1="220.0" x2="840" y2="220.0" stroke="#1e293b" stroke-width="1"/><text x="42" y="224.0" text-anchor="end" font-size="11" fill="#64748b">0.0x</text>
+<line x1="50" y1="180.0" x2="840" y2="180.0" stroke="#1e293b" stroke-width="1"/><text x="42" y="184.0" text-anchor="end" font-size="11" fill="#64748b">0.5x</text>
+<line x1="50" y1="140.0" x2="840" y2="140.0" stroke="#1e293b" stroke-width="1"/><text x="42" y="144.0" text-anchor="end" font-size="11" fill="#64748b">1.0x</text>
+<line x1="50" y1="100.0" x2="840" y2="100.0" stroke="#1e293b" stroke-width="1"/><text x="42" y="104.0" text-anchor="end" font-size="11" fill="#64748b">1.5x</text>
+<line x1="50" y1="60.0" x2="840" y2="60.0" stroke="#1e293b" stroke-width="1"/><text x="42" y="64.0" text-anchor="end" font-size="11" fill="#64748b">2.0x</text>
+<line x1="50" y1="20.0" x2="840" y2="20.0" stroke="#1e293b" stroke-width="1"/><text x="42" y="24.0" text-anchor="end" font-size="11" fill="#64748b">2.5x</text>
+<line x1="50" y1="68.5" x2="840" y2="68.5" stroke="#64748b" stroke-width="1.5" stroke-dasharray="6,5"/><text x="835" y="63.5" text-anchor="end" font-size="10" fill="#94a3b8">FY21-25 avg: 1.89x</text>
+<polyline points="50,68.0 208,84.0 366,57.6 524,60.8 682,72.0 840,113.6" fill="none" stroke="#a78bfa" stroke-width="2.5"/>
+<circle cx="50" cy="68.0" r="3.2" fill="#a78bfa"/><text x="50" y="85.0" text-anchor="middle" font-size="10.5" fill="#e2e8f0" font-weight="700">1.90x</text><text x="50" y="244" text-anchor="middle" font-size="10.5" fill="#94a3b8">FY21</text>
+<circle cx="208" cy="84.0" r="3.2" fill="#a78bfa"/><text x="208" y="101.0" text-anchor="middle" font-size="10.5" fill="#e2e8f0" font-weight="700">1.70x</text><text x="208" y="244" text-anchor="middle" font-size="10.5" fill="#94a3b8">FY22</text>
+<circle cx="366" cy="57.6" r="3.2" fill="#a78bfa"/><text x="366" y="74.6" text-anchor="middle" font-size="10.5" fill="#e2e8f0" font-weight="700">2.03x</text><text x="366" y="244" text-anchor="middle" font-size="10.5" fill="#94a3b8">FY23</text>
+<circle cx="524" cy="60.8" r="3.2" fill="#a78bfa"/><text x="524" y="77.8" text-anchor="middle" font-size="10.5" fill="#e2e8f0" font-weight="700">1.99x</text><text x="524" y="244" text-anchor="middle" font-size="10.5" fill="#94a3b8">FY24</text>
+<circle cx="682" cy="72.0" r="3.2" fill="#a78bfa"/><text x="682" y="89.0" text-anchor="middle" font-size="10.5" fill="#e2e8f0" font-weight="700">1.85x</text><text x="682" y="244" text-anchor="middle" font-size="10.5" fill="#94a3b8">FY25</text>
+<circle cx="840" cy="113.6" r="3.2" fill="#a78bfa"/><text x="840" y="130.6" text-anchor="middle" font-size="10.5" fill="#e2e8f0" font-weight="700">1.33x</text><text x="840" y="244" text-anchor="middle" font-size="10.5" fill="#94a3b8">Now</text>
+</svg>
+  </div>
+
+  <div class="callout blue"><b>P/E and forward P/E, stated plainly:</b> trailing GAAP P/E is about 17x ($159.87 / $9.19) only because TTM earnings include the $9.6B Jeppesen gain; excluding it, TTM EPS is negative and there is no meaningful P/E. Forward P/E is negative for FY2026E (consensus core EPS -$2.04, range -$3.16 to -$1.17) and about 77x on FY2027E core EPS of $2.07 (S&amp;P; all non-GAAP, third-party). No PEG ratio is meaningful. The valuation therefore rests on 2028+ earnings that have not yet appeared: at $159.87 and about 800M shares, a 20x P/E would need roughly $8 of EPS, or about $6.4B of net income (arithmetic, not a forecast) versus a nine-month 2026 core loss of $1.0B.</div>
+
+  <div class="two-col" style="margin-top:8px;">
+    <div class="info-box" style="flex:1;">
+      <div class="title" style="color:#60a5fa;">Backlog (company, total $B)</div>
+      <table class="datatable" style="font-size:11.5px;">
+        <tr><th>Date</th><th>Total</th><th>Commercial</th><th>Aircraft</th></tr>
+        <tr><td>Dec 2021</td><td>377</td><td>297</td><td>n/a</td></tr>
+        <tr><td>Dec 2022</td><td>404</td><td>330</td><td>n/a</td></tr>
+        <tr><td>Dec 2023</td><td>520</td><td>441</td><td>n/a</td></tr>
+        <tr><td>Dec 2024</td><td>521</td><td>435</td><td>n/a</td></tr>
+        <tr><td>Dec 2025</td><td>682</td><td>567</td><td>6,100+</td></tr>
+        <tr><td>Sep 2026</td><td>745</td><td>612</td><td>6,300+</td></tr>
+      </table>
+      <p style="margin-top:6px;">Defense, Space &amp; Security backlog $101B (23% non-U.S.; excludes the F/A-XX fighter award, pending review), Global Services $33B. Backlog is revenue visibility, not profit: much of it is priced on older, lower-margin contracts. Airbus's backlog is 9,310 aircraft.</p>
+    </div>
+    <div class="info-box">
+      <div class="title" style="color:#60a5fa;">Segment Revenue ($m, S&amp;P/Fiscal.ai)</div>
+      <table class="datatable" style="font-size:11.5px;">
+        <tr><th>FY</th><th>Commercial</th><th>Defense</th><th>Services</th></tr>
+        <tr><td>FY2021</td><td>19,493</td><td>26,540</td><td>16,328</td></tr>
+        <tr><td>FY2022</td><td>26,026</td><td>23,162</td><td>17,611</td></tr>
+        <tr><td>FY2023</td><td>33,901</td><td>24,933</td><td>19,127</td></tr>
+        <tr><td>FY2024</td><td>22,861</td><td>23,918</td><td>19,954</td></tr>
+        <tr><td>FY2025</td><td>41,494</td><td>27,234</td><td>20,923</td></tr>
+        <tr><td>TTM</td><td>43,053</td><td>30,434</td><td>21,497</td></tr>
+      </table>
+      <p style="margin-top:6px;">Segment totals exclude eliminations. Global Services is the only consistently profitable segment (18.3% operating margin in Q3 2026); Defense has been hit by fixed-price development charges (VC-25B: $280M in Q2 2026; KC-46 and T-7 in earlier years).</p>
+    </div>
+  </div>
+
+  <div class="callout gray" style="margin-top:8px;"><b>Balance sheet &amp; ratings:</b> at Sep 30, 2026, cash and marketable securities were $20.7B against consolidated debt of $45.9B (down from $56.4B at end-2025 after the Jeppesen proceeds), net debt $25.2B; $10.0B of credit facilities were undrawn. Interest expense was $1.8B in the first nine months. Shareholders' equity is $6.6B, including a $5.75B 6.00% mandatory convertible preferred (dividend accrual about $345M a year; converts into common stock in October 2027, which will add shares). Ratings, as last verified: Fitch BBB- with stable outlook (June 2025); S&amp;P BBB- with negative outlook (April 2025); Moody's Baa3 &mdash; I found no 2026 rating actions and could not verify current outlooks. Inventory stands at $90.9B, which should unwind as deliveries rise.</div>
+
+  <div class="two-col" style="margin-top:8px;">
+    <div class="info-box" style="flex:1;">
+      <div class="title" style="color:#60a5fa;">Ownership Structure</div>
+      <div class="ownership-row">
+        <svg width="100" height="100" viewBox="0 0 120 120">
+          <circle cx="60" cy="60" r="50" fill="none" stroke="#1a2236" stroke-width="18"/>
+          <circle cx="60" cy="60" r="50" fill="none" stroke="#2dd4bf" stroke-width="18" stroke-dasharray="226.3 314.16" stroke-dashoffset="0" transform="rotate(-90 60 60)"/>
+          <circle cx="60" cy="60" r="50" fill="none" stroke="#475569" stroke-width="18" stroke-dasharray="87.7 314.16" stroke-dashoffset="-226.3" transform="rotate(-90 60 60)"/>
+        </svg>
+        <div class="ownership-legend">
+          <div><span class="dot" style="background:#2dd4bf;"></span>Institutions ~72.0% (S&amp;P Global)</div>
+          <div><span class="dot" style="background:#fbbf24;"></span>Insiders ~0.05%</div>
+          <div><span class="dot" style="background:#475569;"></span>Retail / other ~27.9%</div>
+        </div>
+      </div>
+    </div>
+    <div class="info-box">
+      <div class="title" style="color:#60a5fa;">Share Count &amp; Dilution</div>
+      <p>Diluted weighted shares rose from 588.0M (FY2021) to 646.9M (FY2024) and 762.3M (FY2025); 791.9M shares were outstanding at Sep 30, 2026 (1,012.3M issued less 220.4M treasury), up 4.7% year over year. The ~$21B equity raise of October 2024, shares issued for Spirit and 401(k) contributions (treasury shares worth $855M issued in nine months) and the preferred conversion in 2027 all add to the count. There is no buyback.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ============ PAGE 5 — TURNAROUND CASE ============ -->
+<div class="page">
+  <div class="sec-head"><div class="sec-num">4</div><div class="sec-title">The Turnaround Case &mdash; What Has to Be True</div></div>
+  <div class="sec-sub">This section is a checklist of conditions, not a forecast and not a recommendation. Each item states where Boeing stands today against the evidence in this dashboard.</div>
+
+  <table class="datatable criteria-table">
+    <tr><th>#</th><th>Condition</th><th>Where it stands (Dec 2026)</th><th>Status</th></tr>
+    <tr><td>1</td><td>737 MAX production climbs to 47, then 52 a month and beyond, without a new quality event</td><td>Cap lifted to 42 (Oct 2025); FAA clearance for 47 (May 2026); transition under way but wings and fuselage supply are the bottleneck; 52 needs a fourth line in Everett and a further FAA step; the 737-7 and -10 are now certified (first deliveries 2027)</td><td><span style="font-weight:700;font-size:10.5px;padding:2px 8px;border-radius:5px;display:inline-block;background:#2a2110;color:#fbbf24;">In progress</span></td></tr>
+    <tr><td>2</td><td>787 reaches 10 a month and 777X is certified and delivered in 2027 without further charges</td><td>787 stable at 8; engine deliveries limit the rise. 777-9 in the last certification phase; a 2025 charge already moved first delivery to 2027; GE reported revising an engine seal design (Dec 14)</td><td><span style="font-weight:700;font-size:10.5px;padding:2px 8px;border-radius:5px;display:inline-block;background:#2a2110;color:#fbbf24;">Unproven</span></td></tr>
+    <tr><td>3</td><td>Commercial Airplanes margin moves from -6.5% (Q3 2026) to a sustained positive high single digit</td><td>Improved from -48% (Q3 2025) and -21% (nine months 2025) to -5.0% for nine months of 2026, but still a loss; Q3 got worse than Q2 (-2.7%)</td><td><span style="font-weight:700;font-size:10.5px;padding:2px 8px;border-radius:5px;display:inline-block;background:#301414;color:#f87171;">Not yet</span></td></tr>
+    <tr><td>4</td><td>Free cash flow becomes structurally positive and large enough to cut debt: it has to move from about $0 (TTM) to several billion a year</td><td>Cumulative FCF FY2021-25 is -$13.9B; nine-month 2026 FCF -$0.4B; consensus $2.1B for FY2026 implies a positive Q4; 2026 capex is rising (Charleston, St. Louis)</td><td><span style="font-weight:700;font-size:10.5px;padding:2px 8px;border-radius:5px;display:inline-block;background:#301414;color:#f87171;">Not yet</span></td></tr>
+    <tr><td>5</td><td>Leverage returns to a level consistent with its ratings: net debt $25B against EBITDA of $2B is about 12x</td><td>Consolidated debt fell about $8B in 2026 (from $54.1B), using asset-sale proceeds rather than earnings. Fitch had forecast EBITDA leverage under 4x in 2026 (June 2025) &mdash; the TTM EBITDA does not support that yet</td><td><span style="font-weight:700;font-size:10.5px;padding:2px 8px;border-radius:5px;display:inline-block;background:#301414;color:#f87171;">Not yet</span></td></tr>
+    <tr><td>6</td><td>No further labour or regulatory shocks, and the safety record holds</td><td>Two strikes in two years; FAA oversight remains intensive (a U.S. Transportation Department audit of FAA oversight of Boeing and other manufacturers was announced Nov 20, 2026); legal and settlement exposure from the 737 MAX and 2024 door-plug events is not quantified on this page</td><td><span style="font-weight:700;font-size:10.5px;padding:2px 8px;border-radius:5px;display:inline-block;background:#2a2110;color:#fbbf24;">Open risk</span></td></tr>
+    <tr><td>7</td><td>Defense stops producing fixed-price development losses (VC-25B, KC-46, T-7) and the F/A-XX award is profitable</td><td>Q3 2026 margin of 6.2% was helped by a $252M gain; Q2 had a $280M VC-25B loss; F/A-XX was selected in Q3 but is not yet in backlog</td><td><span style="font-weight:700;font-size:10.5px;padding:2px 8px;border-radius:5px;display:inline-block;background:#2a2110;color:#fbbf24;">Mixed</span></td></tr>
+    <tr><td>8</td><td>Share count stops rising: the preferred converts in October 2027 and no further equity is needed</td><td>Shares are up 35% since 2021; more shares come in 2027; the company has not needed new equity in 2026 as the asset sales raised cash</td><td><span style="font-weight:700;font-size:10.5px;padding:2px 8px;border-radius:5px;display:inline-block;background:#301414;color:#f87171;">Not yet</span></td></tr>
+  </table>
+
+  <div class="callout gray" style="margin-top:8px;"><b>The arithmetic of the valuation:</b> at $159.87 the market capitalisation is about $126.7B, enterprise value about $152B (market cap plus $25.2B net debt) on revenue of $94.9B. Consensus core EPS is -$2.04 for FY2026 and $2.07 for FY2027 (third-party). A turnaround case therefore asks investors to underwrite earnings that are two to three years away and several multiples of anything in the five-year record: operating profit on the scale of $9-10B would be needed to earn $8 per share after about $2.4B of annual interest. Boeing earned a nine-month core operating profit of $0.5B in 2026 (0.7% margin).</div>
+
+  <div class="two-col">
+    <div class="info-box working">
+      <div class="title">What's Working</div>
+      <p>The duopoly is intact and the backlog is at a record ($745B, 6,300+ airplanes, all three segments at records). Deliveries are up 8% in nine months with the 737 allowed to rise to 47 a month; the 737-7 and 737-10 are certified. Operating results have moved from large losses to roughly break-even, and nine-month FCF has improved by $1.9B. The Jeppesen sale and Spirit acquisition simplify the portfolio; Global Services earns 18% margins; large orders (Xiamen 50, Malaysia Aviation, Emirates 777-9, Sun PhuQuoc) continue. CEO Kelly Ortberg has a track record of stabilising quality, and consensus (28 analysts, avg. target $233) is firmly positive.</p>
+    </div>
+    <div class="info-box watch">
+      <div class="title">What to Watch</div>
+      <p>No underlying operating profit in five years, negative FCF in three, a 12x leverage ratio, a 35% rise in the share count and a negative ROIC. The stock fell 10.7% on the Q3 report and hit a 52-week low in November; it is 37% below its 52-week high of $254. Commercial Airplanes still loses money and its margin worsened from Q2 to Q3. The ramp depends on suppliers and on the FAA; the 777X date depends on engine and software details; the preferred converts in 2027; ratings sit at the investment-grade floor. A forward P/E of 77x on FY2027E means the price already assumes a recovery that has not yet happened. Analysts' targets have repeatedly been above the price.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ============ PAGE 6 — SCORECARD ============ -->
+<div class="page">
+  <div class="sec-head"><div class="sec-num">5</div><div class="sec-title">14-Criterion Investment Scorecard</div></div>
+  <div class="sec-sub">Scored mechanically against this site's fixed checklist (FY2021&rarr;FY2025, four-year CAGRs). Loss-making metrics are scored 0 rather than treated as N/A. FY2025 operating figures exclude the $9.7B of one-off disposal gains. Market concentration (#6) is scored 1&ndash;5 and folded into the 14-item tally (1&ndash;2 = Met, 3&ndash;5 = Not met). Criterion #14 compares FY2025 gross margin with FY2022's.</div>
+
+  <table class="datatable criteria-table">
+    <tr><th>#</th><th>Criterion</th><th>Threshold</th><th>Boeing</th><th>Status</th></tr>
+    <tr><td>1</td><td>Revenue CAGR (FY21-25)</td><td>&ge;15%</td><td>+9.5% &mdash; $62.3B &rarr; $89.5B. Flattered by two distortions: the 2024 strike year (FY2024 revenue fell 14.5%) and Spirit AeroSystems consolidated from December 2025. FY2025 growth of +34.5% was a rebound, not a trend (score 2/5)</td><td><span class="status-pill status-not">Not met</span></td></tr>
+    <tr><td>2</td><td>EBIT CAGR (FY21-25)</td><td>&ge;15%</td><td>Negative &mdash; GAAP loss from operations of $2.9B in FY2021 vs a $5.4B loss in FY2025 excluding the $9.7B of one-off disposal gains (reported FY2025: +$4.3B). A CAGR cannot be computed between losses; the dollar loss widened, so scored 0 (score 0/5)</td><td><span class="status-pill status-not">Not met</span></td></tr>
+    <tr><td>3</td><td>EBIT margin, latest FY</td><td>&ge;20%</td><td>-6.0% in FY2025 excluding the $9.7B disposal gains (reported +4.8%); TTM to Sep 2026 about 0.1% excluding the gain, 10.3% reported. Never positive on an underlying basis in the five years (score 0/5)</td><td><span class="status-pill status-not">Not met</span></td></tr>
+    <tr><td>4</td><td>FCF CAGR (FY21-25)</td><td>&ge;15%</td><td>Not computable: FCF was -$4.4B in FY2021 and -$1.9B in FY2025 (negative in 3 of 5 years; -$14.3B in FY2024). The loss narrowed, but there is no positive FCF base to grow from; TTM FCF is +$16m (score 0/5)</td><td><span class="status-pill status-not">Not met</span></td></tr>
+    <tr><td>5</td><td>Market share &mdash; #1 or #2 in category</td><td>#1 or #2</td><td>#2 in large commercial jets behind Airbus: 600 vs 793 deliveries in 2025, backlog of 6,300+ vs 9,310 aircraft. Judgment on deliveries/backlog; no verified global %-share (score 4/5)</td><td><span class="status-pill status-met">Met</span></td></tr>
+    <tr><td>6</td><td>Market concentration &mdash; 1&ndash;2 = Met, 3&ndash;5 = Not met</td><td>1 (mono) &ndash; 5 (open)</td><td>Score 2 &mdash; a genuine duopoly with Airbus in large commercial jets (COMAC and Embraer are minor or regional), plus a concentrated U.S. defense market. Concentration helps pricing power, but has not protected margins (score 4/5)</td><td><span class="status-pill status-met">Met (score 2)</span></td></tr>
+    <tr><td>7</td><td>ROIC vs WACC</td><td>ROIC clears WACC</td><td>ROIC -0.78% vs WACC 9.70% (S&amp;P Global via stockanalysis.com, Nov 2026): a spread of about -10.5pp, value-destroying on this measure. Third-party estimates (score 0/5)</td><td><span class="status-pill status-not">Not met</span></td></tr>
+    <tr><td>8</td><td>Net debt/EBITDA</td><td>&lt;2x</td><td>About 12.5x: net debt $25.2B (company: debt $45.9B less cash and securities $20.7B at Sep 30, 2026) over TTM EBITDA of about $2.0B (S&amp;P). Even the best case is far above the 4x zero-point (score 0/5)</td><td><span class="status-pill status-not">Not met</span></td></tr>
+    <tr><td>9</td><td>FCF conversion (FCF/EBIT)</td><td>&ge;80%</td><td>Not meaningful and scored 0: both FCF and underlying EBIT are negative (FY2025: -$1.9B FCF vs -$5.4B EBIT ex-gain); TTM FCF $16m against about $0.1B ex-gain EBIT (score 0/5)</td><td><span class="status-pill status-not">Not met</span></td></tr>
+    <tr><td>10</td><td>Entry multiple vs. own history</td><td>at/below average</td><td>GAAP P/E has no usable own-history average: EPS was negative in FY2021-24, and the TTM P/E of about 17x (price $159.87 / $9.19) is built on a one-off $9.6B gain (without it TTM EPS is negative). Forward P/E is negative for FY2026E and about 77x on FY2027E. For context only, P/S is 1.33x vs a FY21-25 average of 1.89x (about 30% below), which does not rescue a company without earnings. Scored 0 (score 0/5)</td><td><span class="status-pill status-not">Not met</span></td></tr>
+    <tr><td>11</td><td>Share count trend &mdash; flat/declining</td><td>flat/declining</td><td>Diluted shares 588.0M (FY2021) &rarr; 762.3M (FY2025) and 791.9M outstanding at Sep 30, 2026: +35% (2024 equity raise of about $21B, Spirit shares, and a $5.75B mandatory convertible preferred still to convert) (score 0/5)</td><td><span class="status-pill status-not">Not met</span></td></tr>
+    <tr><td>12</td><td>Insider/founder ownership &mdash; meaningful</td><td>meaningful</td><td>Insiders about 0.05% (S&amp;P); no founder or controlling holder. Employees receive shares through 401(k) company contributions, but no ownership percentage was verified, so no employee-plan credit is given (score 0/5)</td><td><span class="status-pill status-not">Not met</span></td></tr>
+    <tr><td>13</td><td>Capex intensity</td><td>low / asset-light</td><td>3.3% of FY2025 revenue ($2.9B); 4.2% TTM; 1.6%-3.3% in FY2021-25 and rising (Charleston and St. Louis investments, Spirit sites). Low only because the business has been cash-constrained (score 4/5)</td><td><span class="status-pill status-met">Met</span></td></tr>
+    <tr><td>14</td><td>Margin Stability &mdash; gross margin (&Delta; &ge; -1.0pp, 3-yr)</td><td>&Delta; &ge; -1.0pp (3-yr)</td><td>Gross margin (revenue minus cost of sales, S&amp;P): 7.93% (FY2022) &rarr; 4.83% (FY2025), -3.10pp; the FY2024 trough was -2.61%. Basis: gross margin, three years to latest FY (score 0/5)</td><td><span class="status-pill status-not">Not met</span></td></tr>
+  </table>
+
+  <div class="callout gray" style="margin-top:6px;"><b>Score arithmetic (Martinero Index = &Sigma; points/5 &times; weight &divide; 105 &times; 100):</b> #1 2&times;13=5.2 &middot; #2 0&times;11=0.0 &middot; #3 0&times;10=0.0 &middot; #4 0&times;8=0.0 &middot; #5 4&times;7=5.6 &middot; #6 4&times;6=4.8 &middot; #7 0&times;10=0.0 &middot; #8 0&times;6=0.0 &middot; #9 0&times;8=0.0 &middot; #10 0&times;8=0.0 &middot; #11 0&times;4=0.0 &middot; #12 0&times;5=0.0 &middot; #13 4&times;4=3.2 &middot; #14 0&times;5=0.0 (each = points/5 &times; weight). Total 18.8 / 105 = <b>18/100</b>. Criteria met: 3/14 on the binary thresholds. <b>Judgment calls:</b> #5 and #6 are qualitative (no verified market-share percentage); #2, #4 and #9 score 0 because no positive base exists; #3 and #2 use FY2025 excluding the $9.7B of gains (on the reported +4.8% margin, #3 would score 1/5 and the index would be 20 instead of 18); #7 and #8 rest on third-party estimates; #10 scored 0 because P/E is not meaningful (a P/S-based comparison would give 4/5 and the index would be 23); #12 receives no employee-plan credit because no ownership percentage was verified.</div>
+
+  <div class="two-col">
+    <div class="info-box working">
+      <div class="title">What's Working</div>
+      <p>Position: #2 in a two-player large-jet market with a record $745B backlog. Capex is only 3.3% of revenue. Revenue has grown 9.5% a year despite the strikes and the grounding aftermath; Global Services is steadily profitable; and 2026 cash flow has stopped deteriorating.</p>
+    </div>
+    <div class="info-box watch">
+      <div class="title">What to Watch</div>
+      <p>Eleven of fourteen criteria are not met, nine with zero points: negative margins, FCF, ROIC and gross-margin erosion (-3.1pp), leverage around 12x EBITDA, a 35% rise in shares and no insider block. The stock has no earnings-based valuation floor: P/E is not meaningful and forward P/E is about 77x on FY2027 estimates.</p>
+    </div>
+  </div>
+
+  <div class="footer-note">
+    <b>Sources:</b> Boeing earnings releases: Q4 2021 (Jan 26, 2022), Q4 2023 (Jan 31, 2024), Q4 2025 (Jan 27, 2026), Q1 (Apr 22), Q2 (Jul 28) and Q3 2026 (Oct 27, 2026), boeing.mediaroom.com; stockanalysis.com (S&amp;P Global Market Intelligence): gross margin, net debt, ratios, statistics, ownership, price history, consensus (updated Nov 21-Dec 11, 2026); Flightglobal, Aerotime, Barchart/Airlinegeeks (FAA 737 rate approvals), Fitch/S&amp;P/Moody's press coverage (ratings), Reuters/Cornell/Breaking Defense (strikes). The 2024 IAM strike dates, the 2024 equity-raise size (~$21B) and the Spirit transaction terms are from press coverage and were not re-verified against filings; the 10-K was not re-read for this page. WACC, ROIC, EBITDA and consensus figures are third-party estimates. All figures USD. Price as of Dec 11, 2026 close; prepared Dec 15, 2026 &mdash; for personal portfolio research only. <b>Not investment advice, not for distribution.</b>
+  </div>
+</div>
+
+<!-- PAGE: SHARE PRICE HISTORY -->
+<div class="page">
+  <div class="sec-head"><div class="sec-num">6</div><div class="sec-title">Share Price &mdash; Last 5 Years</div></div>
+  <div class="sec-sub">The Boeing Company (NYSE: BA), USD. The shares have gone from about $201 at the end of 2021 to $160 today, after a year-end 2023 close of $261 and a 52-week high of $254.35; they are about 37% below that 52-week high and 4.5% a year lower on a price basis.</div>
+
+  <div class="chart-card">
+    <div class="chart-title">The Boeing Company &mdash; Year-End Close (NYSE, USD)</div>
+    <div class="chart-sub">Calendar year-end closes 2021-2025 plus the Dec 11, 2026 close. Prices are unadjusted for dividends (none paid) and there was no split in the window; the 2021-2024 closes are consistent with S&amp;P Global year-end market caps divided by share counts, the 2025 close ($217.12) is from a secondary price table. The dashed line is the straight-line annualised CAGR between the first and last points. Boeing's 2024 equity raise issued new shares, so per-share return reflects the dilution only indirectly.</div>
+<svg viewBox="0 0 700 210" xmlns="http://www.w3.org/2000/svg">
+<defs><linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2dd4bf" stop-opacity="0.28"/><stop offset="100%" stop-color="#2dd4bf" stop-opacity="0"/></linearGradient></defs>
+<line x1="46" y1="180" x2="680" y2="180" stroke="#1a2236" stroke-width="1"/><line x1="46" y1="130" x2="680" y2="130" stroke="#1a2236" stroke-width="1"/><line x1="46" y1="80" x2="680" y2="80" stroke="#1a2236" stroke-width="1"/>
+<path d="M 46.0,79.35 L 172.8,84.75 L 299.6,49.67 L 426.4,91.50 L 553.2,71.44 L 680.0,100.06 L 680.0,180.0 L 46.0,180.0 Z" fill="url(#lg)" stroke="none"/>
+<line x1="46.0" y1="79.35" x2="680.0" y2="100.06" stroke="#fbbf24" stroke-width="1.6" stroke-dasharray="5 4"/>
+<text x="363" y="20" text-anchor="middle" font-size="10.5" fill="#fbbf24" font-weight="700">5-Yr CAGR (FY21→Now): -4.5%</text>
+<path d="M 46.0,79.35 L 172.8,84.75 L 299.6,49.67 L 426.4,91.50 L 553.2,71.44 L 680.0,100.06" fill="none" stroke="#2dd4bf" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="46.0" cy="79.35" r="3" fill="#0e1626" stroke="#2dd4bf" stroke-width="1.6"/><text x="46.0" y="69.35" font-size="10.5" fill="#e2e8f0" text-anchor="middle" font-weight="700">$201.30</text><text x="46.0" y="198.0" font-size="9.5" fill="#7c8aa5" text-anchor="middle">2021</text>
+<circle cx="172.8" cy="84.75" r="3" fill="#0e1626" stroke="#2dd4bf" stroke-width="1.6"/><text x="172.8" y="74.75" font-size="10.5" fill="#e2e8f0" text-anchor="middle" font-weight="700">$190.49</text><text x="172.8" y="198.0" font-size="9.5" fill="#7c8aa5" text-anchor="middle">2022</text>
+<circle cx="299.6" cy="49.67" r="3" fill="#0e1626" stroke="#2dd4bf" stroke-width="1.6"/><text x="299.6" y="39.67" font-size="10.5" fill="#e2e8f0" text-anchor="middle" font-weight="700">$260.66</text><text x="299.6" y="198.0" font-size="9.5" fill="#7c8aa5" text-anchor="middle">2023</text>
+<circle cx="426.4" cy="91.50" r="3" fill="#0e1626" stroke="#2dd4bf" stroke-width="1.6"/><text x="426.4" y="108.50" font-size="10.5" fill="#e2e8f0" text-anchor="middle" font-weight="700">$177.00</text><text x="426.4" y="198.0" font-size="9.5" fill="#7c8aa5" text-anchor="middle">2024</text>
+<circle cx="553.2" cy="71.44" r="3" fill="#0e1626" stroke="#2dd4bf" stroke-width="1.6"/><text x="553.2" y="61.44" font-size="10.5" fill="#e2e8f0" text-anchor="middle" font-weight="700">$217.12</text><text x="553.2" y="198.0" font-size="9.5" fill="#7c8aa5" text-anchor="middle">2025</text>
+<circle cx="680.0" cy="100.06" r="4" fill="#2dd4bf" stroke="#2dd4bf" stroke-width="1.6"/><text x="672.0" y="90.06" font-size="10.5" fill="#e2e8f0" text-anchor="middle" font-weight="700">$159.87</text><text x="680.0" y="198.0" font-size="9.5" fill="#e2e8f0" text-anchor="middle">Now</text>
+</svg>
+  </div>
+
+  <div class="footer-note">
+    Year-end closes: 2021 $201.30, 2022 $190.49, 2023 $260.66, 2024 $177.00, 2025 $217.12; Dec 11, 2026 close $159.87 (stockanalysis.com / S&amp;P Global; 2021-24 closes cross-checked against year-end market caps). The 5-Yr CAGR is price-only from the 2021 point to the current price over 5 years. Nothing here is a forecast.<br>
+    Not investment advice &mdash; for personal research only.
+  </div>
+</div>
+
+<script src="../assets/live.js" defer></script>
+</body>
+</html>

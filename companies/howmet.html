@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Howmet Aerospace Inc. — Investment Case Dashboard</title>
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="alternate icon" href="../favicon.ico">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Not Your Financial Advisor">
+<meta property="og:url" content="https://notyourfinancialadvisor.com/companies/howmet.html">
+<meta property="og:title" content="Howmet Aerospace Inc. — Investment Case Dashboard">
+<meta property="og:description" content="Personal, fixed-checklist investment research dashboards covering 60+ companies. Not financial advice.">
+<meta property="og:image" content="https://notyourfinancialadvisor.com/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Howmet Aerospace Inc. — Investment Case Dashboard">
+<meta name="twitter:description" content="Personal, fixed-checklist investment research dashboards covering 60+ companies. Not financial advice.">
+<meta name="twitter:image" content="https://notyourfinancialadvisor.com/assets/og-image.png">
+<style>
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; }
+body { margin:0; background:#0a0e1a; color:#e2e8f0; font-family: 'Segoe UI', Arial, sans-serif; }
+.page { width: 210mm; height: 297mm; padding: 11mm 13mm; background: #0a0e1a; position: relative; overflow: hidden; page-break-after: always; }
+.page:last-child { page-break-after: auto; }
+.page{ margin:0 auto; }
+@media screen{ .page{ width:min(1100px, 94vw); } }
+@media print{ .page{ width:210mm !important; margin:0 !important; } }
+.eyebrow { color:#2dd4bf; font-size:11px; font-weight:700; letter-spacing:1.3px; text-transform:uppercase; margin-bottom:6px; }
+h1 { color:#f8fafc; font-size:26px; margin:0 0 10px 0; font-weight:700; }
+.badges { display:flex; gap:6px; margin-bottom:12px; flex-wrap:wrap; }
+.badge { background:#141b2e; border:1px solid #263049; border-radius:6px; padding:4px 10px; font-size:12px; color:#cbd5e1; }
+.badge.warn { background:#2a2110; border:1px solid #6b4a10; color:#fbbf24; font-weight:600; }
+.price { font-size:30px; font-weight:700; color:#f8fafc; margin:2px 0 0 0; }
+.price-sub { color:#7c8aa5; font-size:12px; margin-bottom:14px; }
+.metrics-row { display:flex; gap:10px; margin-bottom:12px; }
+.mcard { flex:1; background:#111827; border:1px solid #232c42; border-radius:10px; padding:12px 13px; }
+.mcard .label { font-size:11px; letter-spacing:0.8px; color:#7c8aa5; text-transform:uppercase; font-weight:700; margin-bottom:6px; }
+.mcard .val { font-size:20px; font-weight:700; color:#f8fafc; line-height:1.15; }
+.mcard .val.green { color:#34d399; } .mcard .val.red { color:#f87171; }
+.mcard .sub { font-size:11.5px; color:#7c8aa5; margin-top:4px; }
+.mcard .note { font-size:10.5px; color:#64748b; margin-top:6px; line-height:1.35; }
+.summary-card { background:#111827; border:1px solid #232c42; border-radius:10px; padding:14px 16px; margin-bottom:12px; display:flex; align-items:center; gap:18px; }
+.summary-legend { flex:1; font-size:12.5px; color:#cbd5e1; line-height:1.75; }
+.dot { display:inline-block; width:9px; height:9px; border-radius:50%; margin-right:7px; }
+.narrative { font-size:13px; color:#cbd5e1; line-height:1.65; margin-bottom:10px; }
+.callout { border-left:3px solid #f59e0b; background:#1a1710; border-radius:6px; padding:10px 13px; font-size:12.5px; color:#d6d3c4; line-height:1.55; }
+.callout b { color:#fbbf24; }
+.callout.blue { border-left-color:#3b82f6; background:#0f1a2e; color:#cfe0f5; } .callout.blue b { color:#60a5fa; }
+.callout.gray { border-left-color:#475569; background:#12151f; color:#cbd5e1; }
+.bignum-corner { position:absolute; right:13mm; bottom:9mm; font-size:15px; font-weight:700; color:#1c2438; letter-spacing:1px; }
+.sec-head { display:flex; align-items:center; gap:9px; margin-bottom:5px; }
+.sec-num { width:22px; height:22px; border-radius:50%; background:#2dd4bf; color:#052e2a; font-weight:700; font-size:13px; display:flex; align-items:center; justify-content:center; }
+.sec-title { font-size:18px; font-weight:700; color:#f8fafc; }
+.sec-sub { font-size:12px; color:#7c8aa5; margin:0 0 9px 31px; line-height:1.4; }
+.chart-card { background:#111827; border:1px solid #232c42; border-radius:10px; padding:10px 14px; margin-bottom:7px; }
+.chart-title { font-size:13.5px; font-weight:700; color:#f1f5f9; margin-bottom:2px; }
+.chart-sub { font-size:11.5px; color:#7c8aa5; margin-bottom:4px; line-height:1.35; }
+.legend-row { display:flex; gap:14px; margin-bottom:3px; font-size:11.5px; color:#94a3b8; flex-wrap:wrap; }
+.legend-row .dot { width:8px; height:8px; }
+.chart-card svg { width:100%; display:block; }
+.cagr-row { display:flex; gap:10px; margin-bottom:10px; }
+.cagr-card { flex:1; background:#111827; border:1px solid #232c42; border-radius:10px; padding:11px 13px; }
+.cagr-card .label { font-size:11px; letter-spacing:0.8px; color:#7c8aa5; text-transform:uppercase; font-weight:700; margin-bottom:5px; }
+.cagr-card .val { font-size:19px; font-weight:700; }
+.cagr-card .sub { font-size:11.5px; color:#7c8aa5; margin-top:3px; }
+table.datatable { width:100%; border-collapse:collapse; font-size:12px; }
+table.datatable th { text-align:left; color:#5eead4; font-size:11px; letter-spacing:0.6px; text-transform:uppercase; padding:6px 8px; border-bottom:1px solid #263049; font-weight:700; }
+table.datatable td { padding:6px 8px; border-bottom:1px solid #1a2236; color:#dbe4f0; }
+table.datatable tr:last-child td { border-bottom:none; }
+.criteria-table th, .criteria-table td { font-size:12px; }
+.status-pill { font-weight:700; font-size:10.5px; padding:2px 8px; border-radius:5px; display:inline-block; }
+.status-met { background:#0d2b20; color:#34d399; } .status-not { background:#301414; color:#f87171; } .status-score { background:#2a2110; color:#fbbf24; }
+.two-col { display:flex; gap:10px; margin-top:10px; }
+.info-box { flex:1; background:#111827; border:1px solid #232c42; border-radius:10px; padding:11px 13px; }
+.info-box .title { font-size:12.5px; font-weight:700; margin-bottom:6px; letter-spacing:0.4px; text-transform:uppercase; }
+.info-box.working .title { color:#34d399; } .info-box.watch .title { color:#f87171; }
+.info-box p { font-size:12px; color:#cbd5e1; line-height:1.55; margin:0; }
+.footer-note { font-size:10.5px; color:#5b6b85; line-height:1.5; margin-top:10px; text-align:center; } .footer-note b { color:#8a97ad; }
+.headline-box { background:#0f1a2e; border:1px solid #24406b; border-radius:10px; padding:10px 14px; margin-bottom:8px; }
+.headline-box .title { color:#60a5fa; font-size:13.5px; font-weight:700; margin-bottom:5px; } .headline-box p { font-size:12px; color:#cfe0f5; line-height:1.6; margin:0; }
+.ownership-row { display:flex; align-items:center; gap:22px; }
+.ownership-legend div { font-size:12.5px; color:#cbd5e1; margin-bottom:8px; }
+@media screen{ .page{ width:min(1100px, 94vw); } }
+.personal-note { background:#151024; border:1px solid #3b2a5c; border-radius:10px; padding:12px 15px; margin-bottom:10px; }
+.personal-note .title { color:#c4b5fd; font-size:13px; font-weight:700; margin-bottom:6px; }
+.personal-note p { font-size:12px; color:#dcd6ee; line-height:1.6; margin:0 0 7px 0; }
+.personal-note p:last-child { margin-bottom:0; }
+@media screen{ .page{ height:auto !important; overflow:visible !important; } }
+</style>
+</head>
+<body>
+
+<!-- ============ PAGE 1 — COVER / SUMMARY ============ -->
+<div class="page">
+  <div class="eyebrow">Investment Case Dashboard</div>
+  <h1>Howmet Aerospace Inc.</h1>
+  <div class="badges">
+    <div class="badge">NYSE: HWM</div>
+    <div class="badge">FY ends Dec 31 (Q3 2026 reported Oct 29, 2026)</div>
+    <div class="badge">HQ: Pittsburgh, Pennsylvania</div>
+    <div class="badge">Reports &amp; trades in USD</div>
+    <div class="badge">Separated from Arconic Corporation, Apr 1, 2020</div>
+    <div class="badge warn">Premium Valuation (~46x Trailing GAAP P/E, ~37x Forward) &mdash; Priced for Sustained 20%+ Growth</div>
+  </div>
+
+  <div class="price">$234.27</div>
+  <div class="price-sub">Dec 11, 2026 close (NYSE, USD; latest verified close) &middot; Market cap &asymp; $93.2B (397.7M shares &times; $234.27) &middot; 52-wk range $183.52 &ndash; $310.00 (S&amp;P via stockanalysis.com, as of Nov 29) &middot; YTD &asymp; +14.3% (vs $205.02 at Dec 31, 2025) &middot; Beta 1.30 &middot; Analyst consensus: Strong Buy (22 analysts), avg PT $296.29 (+26%) &middot; Dividend $0.14 quarterly ($0.56/yr, ~0.24% yield) &middot; Next report (Q4/FY2026): February 2027 (date not confirmed)</div>
+  <div style="font-size:10.5px;color:#7c8aa5;margin-bottom:8px;"><b style="color:#94a3b8;">Market position:</b> Howmet makes the turbine blades, vanes and rings inside jet engines and industrial gas turbines (Engine Products, 51% of FY2025 sales), plus aerospace fasteners, airframe structures and forged aluminum truck wheels. Its largest customers are engine makers: RTX and GE Aerospace were each about 11% of FY2025 third-party sales (secondary source; Safran, Rolls-Royce, Boeing and Airbus are also key). It is a co-leader with Berkshire Hathaway's Precision Castparts in airfoil castings; see Section 3 for competitors and Section 4 for how this was scored.</div>
+  <div class="callout gray" style="margin-bottom:12px;"><b style="color:#94a3b8;">Basis &amp; definition note:</b> Every figure is in US dollars. Howmet's fiscal year is the calendar year. The basis is five full fiscal years FY2021&ndash;FY2025, the trailing twelve months to Sep 30, 2026 (TTM) and the latest reported quarter, Q3 2026 (reported Oct 29, 2026). Financials are S&amp;P Global Market Intelligence standardised figures via stockanalysis.com (&ldquo;Op. Income&rdquo; = operating income before restructuring and special items; FCF = operating cash flow minus capex), cross-checked to Howmet's Q3 2026 release, FY2025 release and Q3 2026 10-Q. Company GAAP operating income was $2,046m in FY2025 (24.8% margin). Net income and EPS are GAAP, attributable to common shareholders; &ldquo;Adj. EPS&rdquo; is the company's EPS excluding special items. The company is the former Arconic Inc. (renamed Howmet in April 2020 after the split-off of Arconic Corporation), so all years shown are continuing Howmet operations. Net debt/EBITDA is the company's own figure.</div>
+
+  <div class="metrics-row">
+    <div class="mcard">
+      <div class="label">Revenue (FY2025)</div>
+      <div class="val" style="color:#34d399;">$8.25B</div>
+      <div class="sub">+11.1% YoY (FY2024: +11.9%)</div>
+      <div class="note">TTM to Sep 2026: $9.73B (+22.0%). Q3 2026 revenue $2.70B, +29% (organic +25%), the fastest quarter on record. FY2026 guidance $10.3B (+25%).</div>
+    </div>
+    <div class="mcard">
+      <div class="label">EBIT Margin (operating)</div>
+      <div class="val" style="color:#34d399;">25.5%</div>
+      <div class="sub">FY2025, up from 16.6% in FY2021</div>
+      <div class="note">GAAP operating margin 24.8%; adjusted EBITDA margin 29.3% (FY2024: 25.8%). Q3 2026: operating margin 28.8%, adjusted EBITDA margin 32.5%. Gross margin 34.2% (FY2021: 27.6%).</div>
+    </div>
+    <div class="mcard">
+      <div class="label">ROIC vs Est. WACC</div>
+      <div class="val" style="color:#34d399;">25.3% vs ~11.0%</div>
+      <div class="sub">Spread &asymp; +14.3pp (S&amp;P Global)</div>
+      <div class="note">Third-party estimates. ROIC has risen from 9.2% in FY2021 as margins expanded; the 2026 acquisitions ($1.9B, mostly goodwill) will dilute it somewhat.</div>
+    </div>
+    <div class="mcard">
+      <div class="label">Net Debt / EBITDA</div>
+      <div class="val" style="color:#fbbf24;">~1.3x</div>
+      <div class="sub">Sep 30, 2026 (company-defined)</div>
+      <div class="note">Net debt $3.94B (debt $4.44B less cash $0.51B). Up from ~1.0x at Dec 2025 after $1.9B of acquisitions, yet management expects year-end 2026 leverage close to the 2025 exit level. Ratings: Fitch A-, S&amp;P BBB+, Moody's Baa1 (positive outlook).</div>
+    </div>
+    <div class="mcard" style="border-color:#4c1d95;">
+      <div class="label" style="color:#a78bfa;">Martinero Index</div>
+      <div class="val" style="color:#c4b5fd;">76/100</div>
+      <div class="sub">Weighted score (see About)</div>
+      <div class="note">Strong score: 26% EBIT CAGR, 25% margins, rising gross margin, ROIC far above WACC, falling share count, modest leverage. Held back by a 13.5% revenue CAGR from a depressed FY2021 base, 68% FCF conversion, a premium multiple and no insider stake.</div>
+    </div>
+  </div>
+
+  <div class="summary-card">
+    <svg width="120" height="120" viewBox="0 0 120 120">
+      <circle cx="60" cy="60" r="50" fill="none" stroke="#1a2236" stroke-width="18"/>
+      <circle cx="60" cy="60" r="50" fill="none" stroke="#34d399" stroke-width="18" stroke-dasharray="224.4 314.16" stroke-dashoffset="0" transform="rotate(-90 60 60)"/>
+      <circle cx="60" cy="60" r="50" fill="none" stroke="#f87171" stroke-width="18" stroke-dasharray="89.8 314.16" stroke-dashoffset="-224.4" transform="rotate(-90 60 60)"/>
+      <text x="60" y="56" text-anchor="middle" font-size="20" font-weight="700" fill="#f8fafc">10/14</text>
+      <text x="60" y="72" text-anchor="middle" font-size="8" fill="#7c8aa5">fully met</text>
+    </svg>
+    <div class="summary-legend">
+      <div><span class="dot" style="background:#34d399;"></span><b>10 criteria fully met</b> &mdash; EBIT CAGR, EBIT margin, FCF CAGR, market position (co-#1 in engine airfoils), concentration (score 2), ROIC vs WACC, leverage under 2x, share count (-8%), capex intensity and gross-margin stability</div>
+      <div><span class="dot" style="background:#f87171;"></span><b>4 not met</b> &mdash; revenue CAGR (13.5% vs 15%), FCF conversion (68% vs 80%), entry multiple (ratio 1.07 vs own average) and insider ownership (~0.8%)</div>
+    </div>
+  </div>
+
+  <div class="narrative">
+    Howmet Aerospace is a Pittsburgh-based maker of mission-critical engineered metal parts. <b>Engine Products</b> (about half of sales) produces investment-cast turbine airfoils (blades and vanes), seamless rolled rings and structural parts for jet engines and industrial gas turbines; <b>Fastening Systems</b> makes aerospace fasteners, fluid fittings and installation systems; <b>Engineered Structures</b> makes titanium and aluminum forgings, extrusions and machined airframe structures; and <b>Forged Wheels</b> makes forged aluminum wheels for heavy trucks. Its edge is technology and scale in the hardest-to-make parts: management says its leading position in sophisticated turbine blades is difficult to replicate, and engine makers' production and shop-visit volumes drive its sales directly. FY2025 revenue grew 11.1% to $8.25B at a 25.5% operating margin, and 2026 has accelerated sharply: Q3 revenue rose 29% (25% organic), adjusted EBITDA 43% to $879m (32.5% margin) and adjusted EPS 54% to $1.46. Gas-turbine sales rose 45% as data-centre power demand pushes turbine makers to sell-out through 2030-31, and spares (about 21% of Q3 sales) rose 30%. FY2026 guidance has been raised three times, from $9.1B revenue and $4.45 adjusted EPS in February to $10.3B and $5.50 now; management's first look at 2027 is revenue of about $11.5B (+12%). At $234.27 the shares trade at about 46x trailing GAAP and ~43x guided 2026 adjusted earnings, a premium to Howmet's own year-end average of ~43x, so the stock needs the growth to continue.
+  </div>
+
+  <div class="callout">
+    <b>Three distortions to keep in mind:</b> (1) <b>M&amp;A in 2026</b> &mdash; Howmet closed Brunner (Feb 2026) and CAM (Apr 6, 2026, ~$1.8B cash from Stanley Black &amp; Decker) and sold its Savannah disk-forging plant (Mar 31, 2026); reported Q3 growth of 29% is 25% organic. (2) <b>Special items</b> &mdash; Q1 2026 GAAP EPS of $1.44 includes a $93m gain on the Savannah sale (adjusted EPS about $1.23, derived), and Q4 2025 includes restructuring and a UK pension settlement charge, which is why this page shows both GAAP and adjusted EPS. (3) <b>Aluminum pass-through</b> &mdash; higher aluminum prices lift Forged Wheels revenue (+32% in Q3) while diluting its margin (26.3%); tariffs are likewise passed through with a lag, so revenue growth overstates volume growth in that segment.
+  </div>
+
+  <div class="bignum-corner">HWM</div>
+</div>
+
+<!-- ============ PAGE 2 — FIVE-YEAR ANNUAL FINANCIALS ============ -->
+<div class="page">
+  <div class="sec-head"><div class="sec-num">1</div><div class="sec-title">Five-Year Financial Trajectory</div></div>
+  <div class="sec-sub">FY2021-FY2025 (calendar years) plus trailing twelve months to Sep 30, 2026, USD millions (S&amp;P Global Market Intelligence). Op. Income = operating income before restructuring and special items; Free Cash Flow = operating cash flow minus capex. FY2021 revenue fell 5.5% on the Covid-era aerospace trough; 2026 includes the Brunner and CAM acquisitions.</div>
+
+  <div class="chart-card">
+    <div class="chart-title">Revenue, EBIT &amp; Free Cash Flow &mdash; Annual ($m)</div>
+    <div class="chart-sub">Axis in $ millions. Revenue grew +13.9%, +17.2%, +11.9% and +11.1% in FY2022-25, EBIT rose 2.6x over four years and FCF 5.7x (from a depressed FY2021 base of $250m). Operating margin expanded every year from 16.6% to 25.5%, so profit grew roughly twice as fast as sales.</div>
+    <div class="legend-row"><span><span class="dot" style="background:#2dd4bf;"></span>Revenue</span><span><span class="dot" style="background:#60a5fa;"></span>Operating income (EBIT)</span><span><span class="dot" style="background:#fbbf24;"></span>Free Cash Flow</span></div>
+    <svg viewBox="0 0 860 280" xmlns="http://www.w3.org/2000/svg">
+<line x1="60" y1="240.0" x2="840" y2="240.0" stroke="#1e293b" stroke-width="1"/><text x="50" y="244.0" text-anchor="end" font-size="11" fill="#64748b">0</text>
+<line x1="60" y1="196.0" x2="840" y2="196.0" stroke="#1e293b" stroke-width="1"/><text x="50" y="200.0" text-anchor="end" font-size="11" fill="#64748b">2,000</text>
+<line x1="60" y1="152.0" x2="840" y2="152.0" stroke="#1e293b" stroke-width="1"/><text x="50" y="156.0" text-anchor="end" font-size="11" fill="#64748b">4,000</text>
+<line x1="60" y1="108.0" x2="840" y2="108.0" stroke="#1e293b" stroke-width="1"/><text x="50" y="112.0" text-anchor="end" font-size="11" fill="#64748b">6,000</text>
+<line x1="60" y1="64.0" x2="840" y2="64.0" stroke="#1e293b" stroke-width="1"/><text x="50" y="68.0" text-anchor="end" font-size="11" fill="#64748b">8,000</text>
+<line x1="60" y1="20.0" x2="840" y2="20.0" stroke="#1e293b" stroke-width="1"/><text x="50" y="24.0" text-anchor="end" font-size="11" fill="#64748b">10,000</text>
+<line x1="60" y1="240" x2="840" y2="240" stroke="#475569" stroke-width="1.3"/>
+<rect x="85.0" y="130.6" width="30" height="109.4" rx="2" fill="#2dd4bf"/>
+<text x="100.0" y="125.6" text-anchor="middle" font-size="10" fill="#cbd5e1" font-weight="400">4,972</text>
+<rect x="123.0" y="221.8" width="30" height="18.1" rx="2" fill="#60a5fa"/>
+<text x="138.0" y="216.8" text-anchor="middle" font-size="10" fill="#ffffff" font-weight="700">825</text>
+<rect x="161.0" y="234.5" width="30" height="5.5" rx="2" fill="#fbbf24"/>
+<text x="176.0" y="229.5" text-anchor="middle" font-size="10" fill="#fde68a" font-weight="400">250</text>
+<text x="138.0" y="262" text-anchor="middle" font-size="11" fill="#94a3b8">FY2021</text>
+<rect x="241.0" y="115.4" width="30" height="124.6" rx="2" fill="#2dd4bf"/>
+<text x="256.0" y="110.4" text-anchor="middle" font-size="10" fill="#cbd5e1" font-weight="400">5,663</text>
+<rect x="279.0" y="218.1" width="30" height="21.9" rx="2" fill="#60a5fa"/>
+<text x="294.0" y="213.1" text-anchor="middle" font-size="10" fill="#ffffff" font-weight="700">995</text>
+<rect x="317.0" y="228.1" width="30" height="11.9" rx="2" fill="#fbbf24"/>
+<text x="332.0" y="223.1" text-anchor="middle" font-size="10" fill="#fde68a" font-weight="400">540</text>
+<text x="294.0" y="262" text-anchor="middle" font-size="11" fill="#94a3b8">FY2022</text>
+<rect x="397.0" y="93.9" width="30" height="146.1" rx="2" fill="#2dd4bf"/>
+<text x="412.0" y="88.9" text-anchor="middle" font-size="10" fill="#cbd5e1" font-weight="400">6,640</text>
+<rect x="435.0" y="213.9" width="30" height="26.1" rx="2" fill="#60a5fa"/>
+<text x="450.0" y="208.9" text-anchor="middle" font-size="10" fill="#ffffff" font-weight="700">1,185</text>
+<rect x="473.0" y="225.0" width="30" height="15.0" rx="2" fill="#fbbf24"/>
+<text x="488.0" y="220.0" text-anchor="middle" font-size="10" fill="#fde68a" font-weight="400">682</text>
+<text x="450.0" y="262" text-anchor="middle" font-size="11" fill="#94a3b8">FY2023</text>
+<rect x="553.0" y="76.5" width="30" height="163.5" rx="2" fill="#2dd4bf"/>
+<text x="568.0" y="71.5" text-anchor="middle" font-size="10" fill="#cbd5e1" font-weight="400">7,430</text>
+<rect x="591.0" y="204.6" width="30" height="35.4" rx="2" fill="#60a5fa"/>
+<text x="606.0" y="199.6" text-anchor="middle" font-size="10" fill="#ffffff" font-weight="700">1,607</text>
+<rect x="629.0" y="218.5" width="30" height="21.5" rx="2" fill="#fbbf24"/>
+<text x="644.0" y="213.5" text-anchor="middle" font-size="10" fill="#fde68a" font-weight="400">977</text>
+<text x="606.0" y="262" text-anchor="middle" font-size="11" fill="#94a3b8">FY2024</text>
+<rect x="709.0" y="58.5" width="30" height="181.5" rx="2" fill="#2dd4bf"/>
+<text x="724.0" y="53.5" text-anchor="middle" font-size="10" fill="#cbd5e1" font-weight="400">8,252</text>
+<rect x="747.0" y="193.7" width="30" height="46.3" rx="2" fill="#60a5fa"/>
+<text x="762.0" y="188.7" text-anchor="middle" font-size="10" fill="#ffffff" font-weight="700">2,105</text>
+<rect x="785.0" y="208.5" width="30" height="31.5" rx="2" fill="#fbbf24"/>
+<text x="800.0" y="203.5" text-anchor="middle" font-size="10" fill="#fde68a" font-weight="400">1,431</text>
+<text x="762.0" y="262" text-anchor="middle" font-size="11" fill="#f8fafc">FY2025</text>
+</svg>
+  </div>
+
+  <div class="cagr-row">
+    <div class="cagr-card">
+      <div class="label">Revenue CAGR (4yr, FY21-25)</div>
+      <div class="val" style="color:#fbbf24;">+13.5%</div>
+      <div class="sub">$4.97B &rarr; $8.25B &mdash; almost all organic through FY2025; 2026 growth (TTM +22%) is not yet in the window</div>
+    </div>
+    <div class="cagr-card">
+      <div class="label">EBIT CAGR (4yr, FY21-25)</div>
+      <div class="val" style="color:#34d399;">+26.4%</div>
+      <div class="sub">$825m &rarr; $2.1B &mdash; operating leverage, pricing and mix on engine parts and spares</div>
+    </div>
+    <div class="cagr-card">
+      <div class="label">FCF CAGR (4yr, FY21-25)</div>
+      <div class="val" style="color:#34d399;">+54.7%</div>
+      <div class="sub">$250m &rarr; $1,431m &mdash; low FY2021 base; TTM FCF is $1.93B and FY2026 guidance is ~$2.0B</div>
+    </div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">Gross &amp; Operating Margin Trend</div>
+    <div class="chart-sub">Gross margin (revenue minus cost of goods sold, which excludes depreciation) rose from 27.6% to 34.2% over FY2021-25 (TTM 36.6%), with a step-up from FY2024 as engine-part and spares volumes grew. Operating margin moved from 16.6% to 25.5% (TTM 28.0%). Criterion 14 uses gross margin.</div>
+    <div class="legend-row"><span><span class="dot" style="background:#60a5fa;"></span>Gross margin</span><span><span class="dot" style="background:#34d399;"></span>Operating (EBIT) margin</span></div>
+    <svg viewBox="0 0 700 135">
+<line x1="30" y1="110.0" x2="690" y2="110.0" stroke="#263049" stroke-width="1"/><text x="2" y="113.0" font-size="7.5" fill="#64748b">0%</text>
+<line x1="30" y1="76.0" x2="690" y2="76.0" stroke="#1a2236" stroke-width="1" stroke-dasharray="3 3"/><text x="2" y="79.0" font-size="7.5" fill="#64748b">20%</text>
+<line x1="30" y1="42.0" x2="690" y2="42.0" stroke="#1a2236" stroke-width="1" stroke-dasharray="3 3"/><text x="2" y="45.0" font-size="7.5" fill="#64748b">40%</text>
+<polyline points="60,63.1 205,62.1 350,62.5 495,57.5 640,51.9" fill="none" stroke="#60a5fa" stroke-width="2.2"/>
+<circle cx="60" cy="63.1" r="3.2" fill="#60a5fa"/><text x="60" y="56.1" text-anchor="middle" font-size="8" fill="#cbd5e1">27.6%</text>
+<circle cx="205" cy="62.1" r="3.2" fill="#60a5fa"/><text x="205" y="55.1" text-anchor="middle" font-size="8" fill="#cbd5e1">28.2%</text>
+<circle cx="350" cy="62.5" r="3.2" fill="#60a5fa"/><text x="350" y="55.5" text-anchor="middle" font-size="8" fill="#cbd5e1">27.9%</text>
+<circle cx="495" cy="57.5" r="3.2" fill="#60a5fa"/><text x="495" y="50.5" text-anchor="middle" font-size="8" fill="#cbd5e1">30.9%</text>
+<circle cx="640" cy="51.9" r="3.2" fill="#60a5fa"/><text x="640" y="44.9" text-anchor="middle" font-size="8" fill="#cbd5e1">34.2%</text>
+<polyline points="60,81.8 205,80.1 350,79.7 495,73.2 640,66.6" fill="none" stroke="#34d399" stroke-width="2.2"/>
+<circle cx="60" cy="81.8" r="3.2" fill="#34d399"/><text x="60" y="95.8" text-anchor="middle" font-size="8" fill="#cbd5e1">16.6%</text>
+<circle cx="205" cy="80.1" r="3.2" fill="#34d399"/><text x="205" y="94.1" text-anchor="middle" font-size="8" fill="#cbd5e1">17.6%</text>
+<circle cx="350" cy="79.7" r="3.2" fill="#34d399"/><text x="350" y="93.7" text-anchor="middle" font-size="8" fill="#cbd5e1">17.9%</text>
+<circle cx="495" cy="73.2" r="3.2" fill="#34d399"/><text x="495" y="87.2" text-anchor="middle" font-size="8" fill="#cbd5e1">21.6%</text>
+<circle cx="640" cy="66.6" r="3.2" fill="#34d399"/><text x="640" y="80.6" text-anchor="middle" font-size="8" fill="#cbd5e1">25.5%</text>
+<text x="60" y="128" text-anchor="middle" font-size="8" fill="#94a3b8">FY2021</text>
+<text x="205" y="128" text-anchor="middle" font-size="8" fill="#94a3b8">FY2022</text>
+<text x="350" y="128" text-anchor="middle" font-size="8" fill="#94a3b8">FY2023</text>
+<text x="495" y="128" text-anchor="middle" font-size="8" fill="#94a3b8">FY2024</text>
+<text x="640" y="128" text-anchor="middle" font-size="8" fill="#94a3b8">FY2025</text>
+</svg>
+  </div>
+
+  <table class="datatable">
+    <tr><th>FY (Dec 31, $m)</th><th>Revenue</th><th>Op. Income</th><th>Op. Margin</th><th>Net Income</th><th>EPS (GAAP, diluted)</th><th>Adj. EPS</th><th>Diluted shares (M)</th><th>Free Cash Flow</th><th>FCF/EBIT</th><th>Capex</th><th>Net Debt*</th><th>DPS</th></tr>
+    <tr><td>FY2021</td><td>4,972</td><td>825</td><td>16.6%</td><td>256</td><td>$0.59</td><td>$1.01</td><td>435</td><td>250</td><td>30.3%</td><td>199</td><td>3,626</td><td>$0.04</td></tr>
+    <tr><td>FY2022</td><td>5,663</td><td>995</td><td>17.6%</td><td>467</td><td>$1.11</td><td>$1.40</td><td>421</td><td>540</td><td>54.3%</td><td>193</td><td>3,486</td><td>$0.10</td></tr>
+    <tr><td>FY2023</td><td>6,640</td><td>1,185</td><td>17.9%</td><td>763</td><td>$1.83</td><td>$1.84</td><td>416</td><td>682</td><td>57.6%</td><td>219</td><td>3,225</td><td>$0.17</td></tr>
+    <tr><td>FY2024</td><td>7,430</td><td>1,607</td><td>21.6%</td><td>1,153</td><td>$2.81</td><td>$2.69</td><td>410</td><td>977</td><td>60.8%</td><td>321</td><td>2,907</td><td>$0.26</td></tr>
+    <tr><td>FY2025</td><td>8,252</td><td>2,105</td><td>25.5%</td><td>1,506</td><td>$3.71</td><td>$3.77</td><td>406</td><td>1,431</td><td>68.0%</td><td>453</td><td>2,471</td><td>$0.44</td></tr>
+    <tr><td>TTM (Sep'26)</td><td>9,731</td><td>2,727</td><td>28.0%</td><td>2,053</td><td>$5.11</td><td>$5.07*</td><td>400</td><td>1,930</td><td>70.8%</td><td>469</td><td>3,936</td><td>$0.50</td></tr>
+  </table>
+  <div class="footer-note" style="margin-top:6px;">* Net debt FY2021-FY2025 is S&amp;P's standardised total debt (including leases) minus cash; the Sep 2026 figure ($3,936m) is the 10-Q balance sheet (debt $4,443m less cash $507m), and the company's own ratio is ~1.3x. Adj. EPS is the company's net income excluding special items per diluted share: FY2021 $1.01 and FY2022 $1.40 from the FY2022 release comparison, FY2023 $1.84, FY2024 $2.69, FY2025 $3.77; TTM adj. EPS = Q4 2025 $1.05 + Q1 $1.23* + Q2 $1.33 + Q3 $1.46 (*Q1 2026 adj. EPS derived from the reported six-month total of $2.56, not read directly from the release). GAAP EPS includes one-offs (e.g. FY2021 and FY2022 special charges and the Q1 2026 Savannah gain). Dividends per share are as declared (TTM = four quarters to Q3 2026; current quarterly rate $0.14). FY2026 (Dec 2026) is not yet reported.</div>
+  <div class="footer-note">Source: stockanalysis.com (S&amp;P Global Market Intelligence) annual, quarterly and TTM statements (data updated Oct 29 - Nov 29, 2026); Howmet Q4/FY2025 release (Feb 12, 2026, Exhibit 99.1 to Form 8-K), Q3 2026 release (Oct 29, 2026) and Q3 2026 Form 10-Q. USD millions unless stated.</div>
+</div>
+
+<!-- ============ PAGE 3 — QUARTERLY TREND ============ -->
+<div class="page">
+  <div class="sec-head"><div class="sec-num">2</div><div class="sec-title">Latest Quarter (Q3 2026) &amp; Eight-Quarter Trend</div></div>
+  <div class="sec-sub">Quarter ended Sep 30, 2026, reported Oct 29, 2026 (before the market opened; the stock rose 5.5% that day and was volatile after). Q4 2026 results are due in February 2027.</div>
+
+  <div class="headline-box">
+    <div class="title">What the quarter actually showed</div>
+    <p>Revenue rose 29% to $2,703m (organic +25%, the strongest on record; acquisitions and the Savannah sale net to +4pp), above the top of guidance. By market: commercial aerospace +32% (organic +27%), defense aerospace +10% (organic +3%), gas turbines +45%, commercial transportation +28% (volume recovery plus aluminum pass-through). Adjusted EBITDA rose 43% to $879m (margin 32.5%, +310bp YoY) and adjusted EPS 54% to $1.46 (GAAP $1.42). Engine Products grew 33% to $1,451m with a 39.1% segment margin (+580bp) while adding ~520 net employees; Fastening Systems grew 41% (10% excluding CAM and Brunner) to $630m; Engineered Structures fell 4% (+8% excluding Savannah) with margin up 290bp to 23.7%; Forged Wheels grew 32% to $327m. Spares revenue rose 30% to ~$570m (21% of sales). Free cash flow was $562m after a record $147m of capex; Howmet repurchased $500m of stock (average $264.77) and the board added $5B to the buyback authorization (now $5.397B). Net debt/EBITDA is about 1.3x.</p>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">Revenue &mdash; Last 8 Quarters ($m)</div>
+    <div class="chart-sub">YoY: Q4 '24 +9.2%, Q1 '25 +6.5%, Q2 '25 +9.2%, Q3 '25 +13.8%, Q4 '25 +14.7%, Q1 '26 +19.1%, Q2 '26 +24.1%, Q3 '26 +29.4%. Growth has stepped up for six straight quarters; organic growth was 19%, 21% and 25% in Q1-Q3 2026.</div>
+    <div class="legend-row"><span><span class="dot" style="background:#2dd4bf;"></span>Quarterly revenue, $m</span></div>
+    <svg viewBox="0 0 700 160">
+<line x1="10" y1="130" x2="690" y2="130" stroke="#263049" stroke-width="1"/>
+<rect x="22" y="68.4" width="56" height="61.6" fill="#2dd4bf"/><text x="50" y="63.4" text-anchor="middle" font-size="9" fill="#cbd5e1">1,891</text><text x="50" y="145" text-anchor="middle" font-size="9.5" fill="#94a3b8">Q4 '24</text>
+<rect x="106" y="66.8" width="56" height="63.2" fill="#2dd4bf"/><text x="134" y="61.8" text-anchor="middle" font-size="9" fill="#cbd5e1">1,942</text><text x="134" y="145" text-anchor="middle" font-size="9.5" fill="#94a3b8">Q1 '25</text>
+<rect x="190" y="63.2" width="56" height="66.8" fill="#2dd4bf"/><text x="218" y="58.2" text-anchor="middle" font-size="9" fill="#cbd5e1">2,053</text><text x="218" y="145" text-anchor="middle" font-size="9.5" fill="#94a3b8">Q2 '25</text>
+<rect x="274" y="62.0" width="56" height="68.0" fill="#2dd4bf"/><text x="302" y="57.0" text-anchor="middle" font-size="9" fill="#cbd5e1">2,089</text><text x="302" y="145" text-anchor="middle" font-size="9.5" fill="#94a3b8">Q3 '25</text>
+<rect x="358" y="59.4" width="56" height="70.6" fill="#2dd4bf"/><text x="386" y="54.4" text-anchor="middle" font-size="9" fill="#cbd5e1">2,168</text><text x="386" y="145" text-anchor="middle" font-size="9.5" fill="#94a3b8">Q4 '25</text>
+<rect x="442" y="54.7" width="56" height="75.3" fill="#2dd4bf"/><text x="470" y="49.7" text-anchor="middle" font-size="9" fill="#cbd5e1">2,313</text><text x="470" y="145" text-anchor="middle" font-size="9.5" fill="#94a3b8">Q1 '26</text>
+<rect x="526" y="47.1" width="56" height="82.9" fill="#2dd4bf"/><text x="554" y="42.1" text-anchor="middle" font-size="9" fill="#cbd5e1">2,547</text><text x="554" y="145" text-anchor="middle" font-size="9.5" fill="#94a3b8">Q2 '26</text>
+<rect x="610" y="42.0" width="56" height="88.0" fill="#2dd4bf"/><text x="638" y="37.0" text-anchor="middle" font-size="9" fill="#cbd5e1">2,703</text><text x="638" y="145" text-anchor="middle" font-size="9.5" fill="#94a3b8">Q3 '26</text>
+</svg>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">Operating Income &mdash; Last 8 Quarters ($m)</div>
+    <div class="chart-sub">Operating income (before restructuring and special items) has risen in every one of the last eight quarters, and the margin has expanded from 22.6% (Q4 '24) to 28.8% (Q3 '26).</div>
+    <div class="legend-row"><span><span class="dot" style="background:#60a5fa;"></span>Operating income, $m</span></div>
+    <svg viewBox="0 0 700 160">
+<line x1="10" y1="130" x2="690" y2="130" stroke="#263049" stroke-width="1"/>
+<rect x="22" y="81.6" width="56" height="48.4" fill="#60a5fa"/><text x="50" y="76.6" text-anchor="middle" font-size="9" fill="#cbd5e1">428</text><text x="50" y="145" text-anchor="middle" font-size="9.5" fill="#94a3b8">Q4 '24</text>
+<rect x="106" y="75.3" width="56" height="54.7" fill="#60a5fa"/><text x="134" y="70.3" text-anchor="middle" font-size="9" fill="#cbd5e1">484</text><text x="134" y="145" text-anchor="middle" font-size="9.5" fill="#94a3b8">Q1 '25</text>
+<rect x="190" y="71.9" width="56" height="58.1" fill="#60a5fa"/><text x="218" y="66.9" text-anchor="middle" font-size="9" fill="#cbd5e1">514</text><text x="218" y="145" text-anchor="middle" font-size="9.5" fill="#94a3b8">Q2 '25</text>
+<rect x="274" y="69.4" width="56" height="60.6" fill="#60a5fa"/><text x="302" y="64.4" text-anchor="middle" font-size="9" fill="#cbd5e1">536</text><text x="302" y="145" text-anchor="middle" font-size="9.5" fill="#94a3b8">Q3 '25</text>
+<rect x="358" y="65.4" width="56" height="64.6" fill="#60a5fa"/><text x="386" y="60.4" text-anchor="middle" font-size="9" fill="#cbd5e1">571</text><text x="386" y="145" text-anchor="middle" font-size="9.5" fill="#94a3b8">Q4 '25</text>
+<rect x="442" y="56.3" width="56" height="73.7" fill="#60a5fa"/><text x="470" y="51.3" text-anchor="middle" font-size="9" fill="#cbd5e1">652</text><text x="470" y="145" text-anchor="middle" font-size="9.5" fill="#94a3b8">Q1 '26</text>
+<rect x="526" y="47.9" width="56" height="82.1" fill="#60a5fa"/><text x="554" y="42.9" text-anchor="middle" font-size="9" fill="#cbd5e1">726</text><text x="554" y="145" text-anchor="middle" font-size="9.5" fill="#94a3b8">Q2 '26</text>
+<rect x="610" y="42.0" width="56" height="88.0" fill="#60a5fa"/><text x="638" y="37.0" text-anchor="middle" font-size="9" fill="#cbd5e1">778</text><text x="638" y="145" text-anchor="middle" font-size="9.5" fill="#94a3b8">Q3 '26</text>
+</svg>
+  </div>
+
+  <table class="datatable">
+    <tr><th>Quarter</th><th>Revenue ($m)</th><th>YoY</th><th>Op. income ($m)</th><th>Op. margin</th><th>EPS (GAAP)</th><th>Adj. EPS</th><th>FCF ($m)</th></tr>
+    <tr><td>Q4 '24</td><td>1,891</td><td>+9.2%</td><td>428</td><td>22.6%</td><td>$0.77</td><td>$0.74</td><td>378</td></tr>
+    <tr><td>Q1 '25</td><td>1,942</td><td>+6.5%</td><td>484</td><td>24.9%</td><td>$0.84</td><td>$0.86</td><td>134</td></tr>
+    <tr><td>Q2 '25</td><td>2,053</td><td>+9.2%</td><td>514</td><td>25.0%</td><td>$1.00</td><td>$0.91</td><td>344</td></tr>
+    <tr><td>Q3 '25</td><td>2,089</td><td>+13.8%</td><td>536</td><td>25.7%</td><td>$0.95</td><td>$0.95</td><td>423</td></tr>
+    <tr><td>Q4 '25</td><td>2,168</td><td>+14.7%</td><td>571</td><td>26.3%</td><td>$0.92</td><td>$1.05</td><td>530</td></tr>
+    <tr><td>Q1 '26</td><td>2,313</td><td>+19.1%</td><td>652</td><td>28.2%</td><td>$1.44</td><td>$1.23*</td><td>359</td></tr>
+    <tr><td>Q2 '26</td><td>2,547</td><td>+24.1%</td><td>726</td><td>28.5%</td><td>$1.33</td><td>$1.33</td><td>479</td></tr>
+    <tr><td>Q3 '26</td><td>2,703</td><td>+29.4%</td><td>778</td><td>28.8%</td><td>$1.42</td><td>$1.46</td><td>562</td></tr>
+  </table>
+  <div class="footer-note" style="margin-top:4px;">* Q1 2026 adjusted EPS is derived from the reported six-month figure ($2.56) less Q2 ($1.33). Q1 2026 GAAP EPS includes a $93m pre-tax gain on the Savannah sale; Q4 2025 includes restructuring and a UK pension settlement charge. Operating income is the S&amp;P standardised figure (GAAP Q3 2026: $777m). FCF = operating cash flow minus capex.</div>
+
+  <table class="datatable" style="margin-top:6px;">
+    <tr><th>Segment revenue ($m)</th><th>FY2021</th><th>FY2022</th><th>FY2023</th><th>FY2024</th><th>FY2025</th><th>Q3 2026 (YoY)</th><th>Q3 2026 adj. EBITDA margin</th></tr>
+    <tr><td>Engine Products</td><td>2,282</td><td>2,698</td><td>3,266</td><td>3,735</td><td>4,242</td><td>1,451 (+33%)</td><td>39.1%</td></tr>
+    <tr><td>Fastening Systems</td><td>1,044</td><td>1,117</td><td>1,349</td><td>1,576</td><td>1,745</td><td>630 (+41%; +10% ex-M&amp;A)</td><td>29.4%</td></tr>
+    <tr><td>Engineered Structures</td><td>725</td><td>790</td><td>878</td><td>1,065</td><td>1,226</td><td>295 (-4%; +8% ex-Savannah)</td><td>23.7%</td></tr>
+    <tr><td>Forged Wheels</td><td>921</td><td>1,058</td><td>1,147</td><td>1,054</td><td>1,039</td><td>327 (+32%)</td><td>26.3%</td></tr>
+    <tr><td><b>Total</b></td><td><b>4,972</b></td><td><b>5,663</b></td><td><b>6,640</b></td><td><b>7,430</b></td><td><b>8,252</b></td><td><b>2,703 (+29%; +25% organic)</b></td><td><b>32.5%</b></td></tr>
+  </table>
+  <div class="footer-note" style="margin-top:4px;">Segment history is as compiled by Fiscal.ai/stockanalysis.com; FY2025 and Q3 2026 match the company's recast figures (a titanium-alloy location moved from Engine Products to Engineered Structures in Q1 2026) while FY2021-24 may not be fully recast. Engine Products was 51% of FY2025 sales.</div>
+
+  <div class="two-col" style="margin-top:6px;">
+    <div class="callout blue" style="flex:1;"><b>FY2026 guidance &mdash; raised three times:</b> Feb 12: revenue $9.10B, adj. EBITDA $2.76B, adj. EPS $4.45, FCF $1.60B. Aug 6 (after Q2, derived from the later raise): revenue ~$10.05B, adj. EPS ~$5.27, FCF ~$1.90B. <b>Oct 29 (latest):</b> revenue $10.29-10.31B (+$250m), adj. EBITDA $3.33B (32.3% margin, +$100m), adj. EPS $5.49-5.51 (+$0.23) and FCF $1.95-2.05B (+$100m). Q4 guide: revenue $2.75B, adj. EBITDA $900m, adj. EPS $1.50. Initial 2027 view: revenue ~$11.5B (+12%).</div>
+    <div class="callout blue" style="flex:1;"><b>Demand &amp; backlog commentary:</b> Howmet does not publish a dollar backlog; management points to the record commercial-aircraft order backlog (737, A320, 787, A350 production rising through 2027), an engine shop-visit backlog and &ldquo;time on wing&rdquo; durability problems on new-generation narrowbody engines that raise spares demand, strong F-35 and legacy-fighter spares, and possible missile-parts and inventory-replenishment orders not yet in guidance. Gas-turbine capacity is sold out through 2030, with customers saying 2031 is also sold; Howmet now expects gas-turbine sales to double from the 2025 base in three years (about $2.5B by decade-end at 2.5x).</div>
+  </div>
+</div>
+
+<!-- ============ PAGE 4 — VALUATION / BALANCE SHEET / OWNERSHIP ============ -->
+<div class="page">
+  <div class="sec-head"><div class="sec-num">3</div><div class="sec-title">Valuation, Balance Sheet &amp; Ownership</div></div>
+  <div class="sec-sub">Valuation uses trailing GAAP P/E (price / diluted GAAP EPS). Year-end points divide each December close by that year's diluted GAAP EPS; FY2021-22 earnings were depressed by large special charges, which inflates those multiples. Balance sheet leverage is modest and has been falling since FY2021 despite 2026 acquisitions.</div>
+
+  <div class="chart-card">
+    <div class="chart-title">Trailing GAAP P/E &mdash; FY-End vs. Current</div>
+    <div class="chart-sub">Current P/E 45.8x ($234.27 / TTM GAAP EPS $5.11) is 1.08x Howmet's FY2021-25 year-end average of 42.6x (54.0x, 35.5x, 29.6x, 38.9x, 55.3x). The range is wide (29.6x-55.3x) because earnings tripled while the share price rose almost 6.5x between FY2021 and FY2025. Year-end closes are unadjusted for dividends (FY2021 close is a derived figure; see price page).</div>
+    <div class="legend-row">
+      <span><span class="dot" style="background:#60a5fa;"></span>Trailing GAAP P/E (year-end)</span>
+      <span><span class="dot" style="background:#2dd4bf;"></span>Trailing GAAP P/E (current)</span>
+      <span><span class="dot" style="background:#fbbf24;"></span>Average of FY-end points shown</span>
+    </div>
+    <svg viewBox="0 0 700 140">
+<line x1="10" y1="110" x2="690" y2="110" stroke="#263049" stroke-width="1"/>
+<rect x="20" y="44.0" width="78" height="66.0" fill="#60a5fa"/><text x="59" y="39.0" text-anchor="middle" font-size="9" fill="#cbd5e1">54.0x</text><text x="59" y="123" text-anchor="middle" font-size="9" fill="#94a3b8">FY2021</text>
+<rect x="128" y="66.6" width="78" height="43.4" fill="#60a5fa"/><text x="167" y="61.6" text-anchor="middle" font-size="9" fill="#cbd5e1">35.5x</text><text x="167" y="123" text-anchor="middle" font-size="9" fill="#94a3b8">FY2022</text>
+<rect x="236" y="73.8" width="78" height="36.2" fill="#60a5fa"/><text x="275" y="68.8" text-anchor="middle" font-size="9" fill="#cbd5e1">29.6x</text><text x="275" y="123" text-anchor="middle" font-size="9" fill="#94a3b8">FY2023</text>
+<rect x="344" y="62.4" width="78" height="47.6" fill="#60a5fa"/><text x="383" y="57.4" text-anchor="middle" font-size="9" fill="#cbd5e1">38.9x</text><text x="383" y="123" text-anchor="middle" font-size="9" fill="#94a3b8">FY2024</text>
+<rect x="452" y="42.4" width="78" height="67.6" fill="#60a5fa"/><text x="491" y="37.4" text-anchor="middle" font-size="9" fill="#cbd5e1">55.3x</text><text x="491" y="123" text-anchor="middle" font-size="9" fill="#94a3b8">FY2025</text>
+<rect x="560" y="53.9" width="78" height="56.1" fill="#2dd4bf"/><text x="599" y="48.9" text-anchor="middle" font-size="9" fill="#cbd5e1">45.8x</text><text x="599" y="123" text-anchor="middle" font-size="9" fill="#94a3b8">Current</text>
+<line x1="10" y1="57.9" x2="690" y2="57.9" stroke="#fbbf24" stroke-width="1.2" stroke-dasharray="5 4"/><text x="688" y="53.9" text-anchor="end" font-size="9" fill="#fbbf24">avg 42.6x</text>
+</svg>
+  </div>
+
+  <div class="callout blue"><b>Forward P/E &amp; PEG:</b> S&amp;P's forward P/E was 34.4x at $217.41 (Nov 27), implying consensus next-twelve-month EPS of roughly $6.32; at $234.27 that is about 37x, versus year-end forward P/Es of 24.3x, 24.1x, 26.7x, 36.2x and 49.0x (average ~32.1x, S&amp;P) &mdash; a ratio of about 1.16. On the company's FY2026 adjusted EPS guidance ($5.50) the multiple is ~43x. S&amp;P's PEG was 1.06 at Nov 27 (consensus 3-year EPS growth ~28%). Average analyst target $296.29 (22 analysts) implies ~26% upside; several brokers cut targets after Q3 despite the beat (e.g. BTIG to $280, Jefferies to $350, UBS to $230 Neutral) while KeyBanc upgraded to Overweight. The scorecard uses the trailing GAAP basis (ratio 1.08 = 2/5).</div>
+
+  <div class="chart-card">
+    <div class="chart-title">CapEx ($m) &amp; CapEx Intensity (% of Revenue)</div>
+    <div class="chart-sub">Capex rose from $199m (4.0% of revenue) in FY2021 to a record $453m (5.5%) in FY2025, with 2026 year-to-date at $345m (4.6%). Most of the spend is in Engine Products for aerospace and gas-turbine capacity, backed by long-term customer contracts; management says spending will stay elevated beyond 2027 while it keeps FCF conversion high.</div>
+    <div class="legend-row"><span><span class="dot" style="background:#60a5fa;"></span>Capex ($m, bars)</span><span><span class="dot" style="background:#fbbf24;"></span>Capex / Revenue % (line)</span></div>
+    <svg viewBox="0 0 700 183">
+<line x1="10" y1="160" x2="690" y2="160" stroke="#263049" stroke-width="1"/>
+<rect x="30" y="124.2" width="60" height="35.8" fill="#60a5fa"/><text x="60" y="119.2" text-anchor="middle" font-size="8" fill="#cbd5e1">199</text><text x="60" y="173" text-anchor="middle" font-size="9" fill="#94a3b8">FY2021</text>
+<rect x="170" y="125.3" width="60" height="34.7" fill="#60a5fa"/><text x="200" y="120.3" text-anchor="middle" font-size="8" fill="#cbd5e1">193</text><text x="200" y="173" text-anchor="middle" font-size="9" fill="#94a3b8">FY2022</text>
+<rect x="310" y="120.6" width="60" height="39.4" fill="#60a5fa"/><text x="340" y="115.6" text-anchor="middle" font-size="8" fill="#cbd5e1">219</text><text x="340" y="173" text-anchor="middle" font-size="9" fill="#94a3b8">FY2023</text>
+<rect x="450" y="102.2" width="60" height="57.8" fill="#60a5fa"/><text x="480" y="97.2" text-anchor="middle" font-size="8" fill="#cbd5e1">321</text><text x="480" y="173" text-anchor="middle" font-size="9" fill="#94a3b8">FY2024</text>
+<rect x="590" y="78.5" width="60" height="81.5" fill="#60a5fa"/><text x="620" y="73.5" text-anchor="middle" font-size="8" fill="#cbd5e1">453</text><text x="620" y="173" text-anchor="middle" font-size="9" fill="#94a3b8">FY2025</text>
+<polyline points="60,68.0 200,75.1 340,76.4 480,64.2 620,50.1" fill="none" stroke="#fbbf24" stroke-width="2.2"/>
+<circle cx="60" cy="68.0" r="3" fill="#fbbf24"/><text x="60" y="59.0" text-anchor="middle" font-size="7.5" fill="#fde68a">4.00%</text>
+<circle cx="200" cy="75.1" r="3" fill="#fbbf24"/><text x="200" y="66.1" text-anchor="middle" font-size="7.5" fill="#fde68a">3.41%</text>
+<circle cx="340" cy="76.4" r="3" fill="#fbbf24"/><text x="340" y="67.4" text-anchor="middle" font-size="7.5" fill="#fde68a">3.30%</text>
+<circle cx="480" cy="64.2" r="3" fill="#fbbf24"/><text x="480" y="55.2" text-anchor="middle" font-size="7.5" fill="#fde68a">4.32%</text>
+<circle cx="620" cy="50.1" r="3" fill="#fbbf24"/><text x="620" y="41.1" text-anchor="middle" font-size="7.5" fill="#fde68a">5.49%</text>
+</svg>
+  </div>
+
+  <div class="two-col" style="margin-top:0;">
+    <div class="info-box" style="flex:1.1;">
+      <div class="title" style="color:#60a5fa;">Ownership Structure</div>
+      <div class="ownership-row">
+        <svg width="100" height="100" viewBox="0 0 120 120">
+<circle cx="60" cy="60" r="50" fill="none" stroke="#1a2236" stroke-width="18"/>
+<circle cx="60" cy="60" r="50" fill="none" stroke="#fbbf24" stroke-width="18" stroke-dasharray="2.5 314.16" stroke-dashoffset="0.0" transform="rotate(-90 60 60)"/>
+<circle cx="60" cy="60" r="50" fill="none" stroke="#2dd4bf" stroke-width="18" stroke-dasharray="289.3 314.16" stroke-dashoffset="-2.5" transform="rotate(-90 60 60)"/>
+<circle cx="60" cy="60" r="50" fill="none" stroke="#475569" stroke-width="18" stroke-dasharray="22.4 314.16" stroke-dashoffset="-291.8" transform="rotate(-90 60 60)"/>
+<text x="60" y="64" text-anchor="middle" font-size="12" font-weight="700" fill="#f8fafc">~0.8% insiders</text></svg>
+        <div class="ownership-legend">
+          <div><span class="dot" style="background:#fbbf24;"></span>Insiders ~0.8% (S&amp;P)</div>
+          <div><span class="dot" style="background:#2dd4bf;"></span>Institutions ~92.1%</div>
+          <div><span class="dot" style="background:#475569;"></span>Retail / other ~7.1%</div>
+        </div>
+      </div>
+    </div>
+    <div class="info-box">
+      <div class="title" style="color:#60a5fa;">Share Count &amp; Capital Return</div>
+      <p>397.7M shares outstanding (S&amp;P; 398M at Sep 30, 2026 per the 10-Q), down 0.8% in a year; diluted shares fell from 435M (FY2021) to 400M (Q3 2026), -8.0%, and management says more than 100M shares have been retired in eight years. Buybacks: $700m in 2025, $1.1B year-to-date in 2026 at an average $250.72 (Q3: $500m at $264.77), with $5.397B authorised after a $5B increase on Oct 28. Dividends are small but growing fast: $0.04 (FY2021) to $0.44 (FY2025), now $0.14 per quarter (+17% in Q3), a ~10% payout of earnings.</p>
+    </div>
+  </div>
+
+  <div class="callout blue" style="margin-top:8px;"><b>Management, ownership &amp; honest caveats:</b> John Plant is Executive Chairman and CEO (sole CEO since October 2021, when co-CEO Tolga Oal left); Patrick Winterlich is CFO. There is no founder or controlling holder; S&amp;P puts insiders at ~0.8% and institutions at ~92%, so ownership alignment is scored 0/5 on the site's bands (management is incentivised through equity pay, which is not counted here). Founder-style alignment is therefore not part of the case.</div>
+  <div class="callout gray" style="margin-top:8px;"><b>Balance sheet (Sep 30, 2026):</b> cash $507m; debt $4,443m (long-term $4,052m, commercial paper $390m, current $1m); net debt ~$3.9B, ~1.3x trailing adjusted EBITDA (1.0x at Dec 2025); undrawn $1B revolver; interest cover ~15x (S&amp;P). 2026 deployed $1.93B on acquisitions ($1.2B of notes issued in March, commercial paper and cash), $1.1B on buybacks and $0.35B on capex, offset by $226m of asset-sale proceeds. Goodwill $5.10B and intangibles $0.86B are 45% of $13.3B total assets; pension and other retirement liabilities total ~$0.53B. Credit ratings: Fitch A- (upgraded Feb 13, 2026), S&amp;P BBB+ (Sep 2025) and Moody's Baa1 with a positive outlook (May 2026); the company says all three are at least three notches investment grade (ratings per company filings as summarised by web search; check agency sites).</div>
+  <div class="callout" style="margin-top:8px;"><b>Competitors &amp; landscape:</b> Precision Castparts (Berkshire Hathaway, not separately listed) is Howmet's main rival in engine airfoils and structural castings; Doncasters and Consolidated Precision Products are private (an analyst on the Q3 call referred to GE acquiring CPP; Pratt &amp; Whitney has also invested in its own Asheville blade plant, so engine makers are moving toward insourcing). Customers and listed peers with site dashboards: <a href="ge-aerospace.html" style="color:#5eead4;">GE Aerospace</a>, <a href="rolls-royce.html" style="color:#5eead4;">Rolls-Royce</a>, <a href="airbus.html" style="color:#5eead4;">Airbus</a>; aerospace-parts peers <a href="heico.html" style="color:#5eead4;">HEICO</a> and <a href="transdigm.html" style="color:#5eead4;">TransDigm</a>. Other listed names in the chain: Safran and MTU Aero Engines (engine makers/customers), Carpenter Technology and ATI (nickel and titanium alloys, forgings), Hexcel (composites), Spirit AeroSystems (now part of Boeing). Key inputs are nickel, titanium, aluminum and cobalt; tariffs are expected to be passed through to customers with a lag.</div>
+</div>
+
+<!-- ============ PAGE 5 — SCORECARD ============ -->
+<div class="page">
+  <div class="sec-head"><div class="sec-num">4</div><div class="sec-title">14-Criterion Investment Scorecard</div></div>
+  <div class="sec-sub">Scored against this site's fixed checklist. Growth CAGRs are 4-year (FY2021&rarr;FY2025, calendar years). Market concentration (#6) is scored 1&ndash;5 and folded into the 14-item tally (1&ndash;2 = Met, 3&ndash;5 = Not met). Criterion #14 compares FY2025 gross margin with FY2022's (3 fiscal years). FY2026 is not yet reported and not used for the CAGRs; current-price items use the Dec 11, 2026 close.</div>
+
+  <table class="datatable criteria-table">
+    <tr><th>#</th><th>Criterion</th><th>Threshold</th><th>Howmet</th><th>Status</th></tr>
+    <tr><td>1</td><td>Revenue CAGR (4yr, FY21-25)</td><td>&ge;15%</td><td>+13.5% &mdash; $4.97B &rarr; $8.25B (FY2021 was a post-Covid low, -5.5%); 2026 is running far faster (TTM +22%) but is not in the FY window (score 3/5)</td><td><span class="status-pill status-not">Not met</span></td></tr>
+    <tr><td>2</td><td>EBIT CAGR (4yr, FY21-25)</td><td>&ge;15%</td><td>+26.4% &mdash; S&amp;P standardised operating income $825m &rarr; $2,105m (GAAP FY2025 operating income $2,046m) (score 5/5)</td><td><span class="status-pill status-met">Met</span></td></tr>
+    <tr><td>3</td><td>EBIT margin, latest FY</td><td>&ge;20%</td><td>25.5% (FY2025, standardised; GAAP 24.8%); 16.6% in FY2021; TTM 28.0%, Q3 2026 28.8% (score 5/5)</td><td><span class="status-pill status-met">Met</span></td></tr>
+    <tr><td>4</td><td>FCF CAGR (4yr, FY21-25)</td><td>&ge;15%</td><td>+54.7% &mdash; $250m &rarr; $1,431m (operating cash flow minus capex); the FY2021 base is depressed, so the rate flatters the trend (score 5/5)</td><td><span class="status-pill status-met">Met</span></td></tr>
+    <tr><td>5</td><td>Market share &mdash; #1 or #2 in category</td><td>#1 or #2</td><td>Co-leader with Berkshire-owned Precision Castparts in jet-engine airfoils/investment castings, and a top-tier aerospace fastener maker; management says it is gaining gas-turbine share. Judgment, no verified %-share (score 4/5)</td><td><span class="status-pill status-met">Met</span></td></tr>
+    <tr><td>6</td><td>Market concentration &mdash; 1&ndash;2 = Met, 3&ndash;5 = Not met</td><td>1 (mono) &ndash; 5 (open)</td><td>Score 2 &mdash; engine airfoil castings are a near-duopoly with long qualification cycles, though customers can insource or dual-source (GE, Pratt) and fasteners/structures are more contested. Judgment (score 4/5)</td><td><span class="status-pill status-met">Met (score 2)</span></td></tr>
+    <tr><td>7</td><td>ROIC vs WACC</td><td>ROIC clears WACC</td><td>ROIC 25.3% vs WACC 11.0% (S&amp;P), spread +14.3pp; FY2025 ROIC 22.6%. Third-party estimates (score 5/5)</td><td><span class="status-pill status-met">Met</span></td></tr>
+    <tr><td>8</td><td>Net debt/EBITDA</td><td>&lt;2x</td><td>~1.3x at Sep 30, 2026 (company: net debt $3.94B on debt $4.44B less cash $0.51B, over trailing adjusted EBITDA); 1.0x at Dec 31, 2025, before $1.9B of 2026 acquisitions (score 3/5)</td><td><span class="status-pill status-met">Met</span></td></tr>
+    <tr><td>9</td><td>FCF conversion (FCF/EBIT)</td><td>&ge;80%</td><td>68.0% (FY2025: FCF $1,431m / operating income $2,105m); TTM 70.8%; five-year path 30% / 54% / 58% / 61% / 68%. Against net income it is 95% (company's measure) (score 3/5)</td><td><span class="status-pill status-not">Not met</span></td></tr>
+    <tr><td>10</td><td>Entry multiple vs. own history</td><td>at/below average</td><td>GAAP P/E 45.8x ($234.27 / TTM EPS $5.11) vs 42.6x average of FY2021-25 year-ends, ratio 1.08; forward basis ~37x vs ~32x (1.16) (score 2/5)</td><td><span class="status-pill status-not">Not met</span></td></tr>
+    <tr><td>11</td><td>Share count trend &mdash; flat/declining</td><td>flat/declining</td><td>Diluted 435M (FY2021) &rarr; 406M (FY2025) &rarr; 400M (Q3 2026): -8.0% since FY2021, buybacks outpacing option dilution (score 4/5)</td><td><span class="status-pill status-met">Met</span></td></tr>
+    <tr><td>12</td><td>Insider/founder ownership &mdash; meaningful</td><td>meaningful</td><td>Insiders ~0.8% (S&amp;P); no founder or controlling holder, 92% institutional; Executive Chairman/CEO John Plant is a manager, not an owner-operator. No broad employee-ownership plan identified (score 0/5)</td><td><span class="status-pill status-not">Not met</span></td></tr>
+    <tr><td>13</td><td>Capex intensity</td><td>low / asset-light</td><td>5.5% of revenue in FY2025 (record $453m); 3.3-5.5% across FY2021-25; 2026 year-to-date 4.6%; management guides to elevated spend beyond 2027 (score 4/5)</td><td><span class="status-pill status-met">Met</span></td></tr>
+    <tr><td>14</td><td>Margin Stability &mdash; gross margin (&Delta; &ge; -1.0pp, 3-yr)</td><td>&Delta; &ge; -1.0pp (3-yr)</td><td>Gross margin 28.18% (FY2022) &rarr; 34.17% (FY2025), +5.99pp: improving. Basis: revenue minus cost of goods sold (company COGS excludes depreciation, shown separately) (score 5/5)</td><td><span class="status-pill status-met">Met</span></td></tr>
+  </table>
+
+  <div class="callout gray" style="margin-top:6px;"><b>Score arithmetic (Martinero Index = &Sigma; points/5 &times; weight &divide; 105 &times; 100):</b> #1 3&times;13=7.8 &middot; #2 5&times;11=11.0 &middot; #3 5&times;10=10.0 &middot; #4 5&times;8=8.0 &middot; #5 4&times;7=5.6 &middot; #6 4&times;6=4.8 &middot; #7 5&times;10=10.0 &middot; #8 3&times;6=3.6 &middot; #9 3&times;8=4.8 &middot; #10 2&times;8=3.2 &middot; #11 4&times;4=3.2 &middot; #12 0&times;5=0.0 &middot; #13 4&times;4=3.2 &middot; #14 5&times;5=5.0 (each = points/5 &times; weight). Total 80.2 / 105 = <b>76/100</b>. Criteria met: 10/14 on the binary thresholds. <b>Judgment calls:</b> #5 and #6 are qualitative (a duopoly with Precision Castparts and growing insourcing risk; no verified share data); #7 uses third-party ROIC/WACC; #8 uses the company's ~1.3x; #10 is applied on trailing GAAP P/E against five year-end observations that are themselves distorted by FY2021-22 special charges; #12 gives 0/5 on S&amp;P's 0.8% insider figure with no identified employee-ownership plan.</div>
+
+  <div class="two-col">
+    <div class="info-box working">
+      <div class="title">What's Working</div>
+      <p>Operating leverage on a supply-constrained product: EBIT has compounded at 26% a year since FY2021, operating margin has risen from 16.6% to 25.5% (TTM 28%) and gross margin by 6.6pp, while ROIC (25%) sits far above WACC (~11%). Demand is broad: commercial aerospace (+32% in Q3), spares (+30%), defense and gas turbines (+45%, sold out to 2030-31) all grew, FY2026 guidance has been raised three times and 2027 is guided to ~12% growth. Cash generation is strong ($1.9B TTM FCF), leverage is ~1.3x after $1.9B of acquisitions, the share count is down 8%, buybacks are accelerating ($5.4B authorised) and credit ratings have climbed to A-/BBB+/Baa1.</p>
+    </div>
+    <div class="info-box watch">
+      <div class="title">What to Watch</div>
+      <p>Valuation: ~46x trailing and ~37x forward earnings against a PEG near 1, so the shares need 20%+ growth to continue; they fell from $310 to $184 within a year despite beats. Customer concentration (RTX and GE ~11% each) and insourcing: GE and Pratt are investing in their own blade and casting capacity. Volumes depend on Boeing and Airbus build rates, engine durability fixes (which could reduce spares demand later), the Middle East conflict, jet-fuel prices and airline schedules. Nickel, titanium and aluminum costs and tariffs are passed through with a lag. The 2026 acquisitions lifted goodwill to $5.1B and diluted Fastening margins; FCF conversion is only ~68-71% of EBIT during an elevated capex phase; Howmet has no insider or founder anchor. Management's longer-dated gas-turbine targets are company statements, not guidance.</p>
+    </div>
+  </div>
+
+  <div class="footer-note">
+    <b>Sources:</b> stockanalysis.com (S&amp;P Global Market Intelligence): annual, quarterly and TTM financials, ratios, statistics, price history and market-cap history (data updated Oct 29 - Dec 11, 2026); Howmet Aerospace Q3 2026 earnings release (Oct 29, 2026), Q3 2026 earnings call transcript, Q3 2026 Form 10-Q, and Q4/FY2025 release (Feb 12, 2026, Exhibit 99.1 to Form 8-K) for results, guidance, segment data, buybacks and acquisitions; FY2021-24 adjusted EPS from Howmet's FY2022-FY2024 earnings releases; customer concentration and credit-rating actions from secondary web sources citing the FY2025 10-K and company filings. WACC, ROIC, forward EPS, ownership and analyst targets are third-party estimates. All figures USD. Price as of Dec 11, 2026 close; prepared Dec 15, 2026 &mdash; for personal portfolio research only. <b>Not investment advice, not for distribution.</b>
+  </div>
+</div>
+
+<!-- PAGE: SHARE PRICE HISTORY -->
+<div class="page">
+  <div class="sec-head"><div class="sec-num">5</div><div class="sec-title">Share Price &mdash; Last 5 Years</div></div>
+  <div class="sec-sub">Howmet Aerospace (NYSE: HWM), USD. The shares compounded from about $32 at the end of 2021 to $205 at the end of 2025 as margins and cash flow expanded, rising about 87% in 2025 alone. In 2026 the stock peaked at $310, fell to $183.52 in late October around the Q3 report, and has recovered to $234.27, about 24% below the 52-week high.</div>
+
+  <div class="chart-card">
+    <div class="chart-title">Howmet (HWM) &mdash; Year-End Close (NYSE, USD)</div>
+    <div class="chart-sub">Last close of December 2021-2025 plus the Dec 11, 2026 close, unadjusted for dividends (Howmet's yield is ~0.2%). Howmet has had no stock split in this window. The FY2021 close of $31.84 is derived from S&amp;P market-cap data and cross-checked to an adjusted-price source ($31.78); treat it as accurate to about 10 cents. The dashed line is the straight-line annualised CAGR between the first and last points. 52-week range $183.52 &ndash; $310.00.</div>
+<svg viewBox="0 0 700 210" xmlns="http://www.w3.org/2000/svg">
+<defs><linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2dd4bf" stop-opacity="0.28"/><stop offset="100%" stop-color="#2dd4bf" stop-opacity="0"/></linearGradient></defs>
+<line x1="46" y1="180" x2="680" y2="180" stroke="#1a2236" stroke-width="1"/><line x1="46" y1="130" x2="680" y2="130" stroke="#1a2236" stroke-width="1"/><line x1="46" y1="80" x2="680" y2="80" stroke="#1a2236" stroke-width="1"/>
+<path d="M 46.0,148.00 L 172.8,144.41 L 299.6,137.43 L 426.4,111.23 L 553.2,65.87 L 680.0,52.00 L 680.0,180.0 L 46.0,180.0 Z" fill="url(#lg)" stroke="none"/>
+<line x1="46.0" y1="148.00" x2="680.0" y2="52.00" stroke="#fbbf24" stroke-width="1.6" stroke-dasharray="5 4"/>
+<text x="363" y="20" text-anchor="middle" font-size="10.5" fill="#fbbf24" font-weight="700">5-Yr CAGR (FY21→Now): +49.1%</text>
+<path d="M 46.0,148.00 L 172.8,144.41 L 299.6,137.43 L 426.4,111.23 L 553.2,65.87 L 680.0,52.00" fill="none" stroke="#2dd4bf" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="46.0" cy="148.00" r="3" fill="#0e1626" stroke="#2dd4bf" stroke-width="1.6"/><text x="46.0" y="138.00" font-size="10.5" fill="#e2e8f0" text-anchor="middle" font-weight="700">$31.84</text><text x="46.0" y="198.0" font-size="9.5" fill="#7c8aa5" text-anchor="middle">FY21</text>
+<circle cx="172.8" cy="144.41" r="3" fill="#0e1626" stroke="#2dd4bf" stroke-width="1.6"/><text x="172.8" y="134.41" font-size="10.5" fill="#e2e8f0" text-anchor="middle" font-weight="700">$39.41</text><text x="172.8" y="198.0" font-size="9.5" fill="#7c8aa5" text-anchor="middle">FY22</text>
+<circle cx="299.6" cy="137.43" r="3" fill="#0e1626" stroke="#2dd4bf" stroke-width="1.6"/><text x="299.6" y="127.43" font-size="10.5" fill="#e2e8f0" text-anchor="middle" font-weight="700">$54.12</text><text x="299.6" y="198.0" font-size="9.5" fill="#7c8aa5" text-anchor="middle">FY23</text>
+<circle cx="426.4" cy="111.23" r="3" fill="#0e1626" stroke="#2dd4bf" stroke-width="1.6"/><text x="426.4" y="101.23" font-size="10.5" fill="#e2e8f0" text-anchor="middle" font-weight="700">$109.37</text><text x="426.4" y="198.0" font-size="9.5" fill="#7c8aa5" text-anchor="middle">FY24</text>
+<circle cx="553.2" cy="65.87" r="3" fill="#0e1626" stroke="#2dd4bf" stroke-width="1.6"/><text x="553.2" y="55.87" font-size="10.5" fill="#e2e8f0" text-anchor="middle" font-weight="700">$205.02</text><text x="553.2" y="198.0" font-size="9.5" fill="#7c8aa5" text-anchor="middle">FY25</text>
+<circle cx="680.0" cy="52.00" r="4" fill="#2dd4bf" stroke="#2dd4bf" stroke-width="1.6"/><text x="672.0" y="42.00" font-size="10.5" fill="#e2e8f0" text-anchor="middle" font-weight="700">$234.27</text><text x="680.0" y="198.0" font-size="9.5" fill="#e2e8f0" text-anchor="middle">Now</text>
+</svg>
+  </div>
+
+  <div class="footer-note">
+    Year-end closes: FY2021 $31.84 (derived), FY2022 $39.41, FY2023 $54.12, FY2024 $109.37, FY2025 $205.02; Dec 11, 2026 close $234.27. The 5-Yr CAGR is computed from the FY2021 close to the current price over 5 years (price only; a ~0.2% dividend yield adds little). Sources: stockanalysis.com / S&amp;P Global Market Intelligence, Macrotrends and other historical-price tables.<br>
+    Not investment advice &mdash; for personal research only.
+  </div>
+</div>
+
+<script src="../assets/live.js" defer></script>
+</body>
+</html>

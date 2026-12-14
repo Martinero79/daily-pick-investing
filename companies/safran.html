@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Safran Investment Dashboard</title>
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="alternate icon" href="../favicon.ico">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Not Your Financial Advisor">
+<meta property="og:url" content="https://notyourfinancialadvisor.com/companies/safran.html">
+<meta property="og:title" content="Safran Investment Dashboard">
+<meta property="og:description" content="Personal, fixed-checklist investment research dashboards covering 60+ companies. Not financial advice.">
+<meta property="og:image" content="https://notyourfinancialadvisor.com/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Safran Investment Dashboard">
+<meta name="twitter:description" content="Personal, fixed-checklist investment research dashboards covering 60+ companies. Not financial advice.">
+<meta name="twitter:image" content="https://notyourfinancialadvisor.com/assets/og-image.png">
+<style>
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:#0a0e1a; color:#e2e8f0; font-family: 'Segoe UI', Arial, sans-serif; }
+  .page {
+    width: 210mm; padding: 11mm 13mm;
+    background: #0a0e1a; position: relative; overflow: hidden;
+    page-break-after: always;
+  }
+  .page:last-child { page-break-after: auto; }
+.page{ margin:0 auto; }
+@media screen{ .page{ width:min(1100px, 94vw); height:auto; } }
+@media print{ .page{ width:210mm !important; height:297mm !important; margin:0 !important; } }
+  .eyebrow { color:#2dd4bf; font-size:11px; font-weight:700; letter-spacing:1.3px; text-transform:uppercase; margin-bottom:6px; }
+  h1 { color:#f8fafc; font-size:26px; margin:0 0 10px 0; font-weight:700; }
+  .badges { display:flex; gap:6px; margin-bottom:12px; flex-wrap:wrap; }
+  .badge { background:#141b2e; border:1px solid #263049; border-radius:6px; padding:4px 10px; font-size:12px; color:#cbd5e1; }
+  .badge.warn { background:#2a2110; border:1px solid #6b4a10; color:#fbbf24; font-weight:600; }
+  .price { font-size:30px; font-weight:700; color:#f8fafc; margin:2px 0 0 0; }
+  .price-sub { color:#7c8aa5; font-size:12px; margin-bottom:14px; }
+  .metrics-row { display:flex; gap:10px; margin-bottom:12px; }
+  .mcard { flex:1; background:#111827; border:1px solid #232c42; border-radius:10px; padding:12px 13px; }
+  .mcard .label { font-size:11px; letter-spacing:0.8px; color:#7c8aa5; text-transform:uppercase; font-weight:700; margin-bottom:6px; }
+  .mcard .val { font-size:20px; font-weight:700; color:#f8fafc; line-height:1.15; }
+  .mcard .val.green { color:#34d399; }
+  .mcard .val.red { color:#f87171; }
+  .mcard .sub { font-size:11.5px; color:#7c8aa5; margin-top:4px; }
+  .mcard .note { font-size:10.5px; color:#64748b; margin-top:6px; line-height:1.35; }
+  .summary-card { background:#111827; border:1px solid #232c42; border-radius:10px; padding:14px 16px; margin-bottom:12px; display:flex; align-items:center; gap:18px; }
+  .summary-legend { flex:1; font-size:12.5px; color:#cbd5e1; line-height:1.75; }
+  .dot { display:inline-block; width:9px; height:9px; border-radius:50%; margin-right:7px; }
+  .narrative { font-size:13px; color:#cbd5e1; line-height:1.65; margin-bottom:10px; }
+  .callout { border-left:3px solid #f59e0b; background:#1a1710; border-radius:6px; padding:10px 13px; font-size:12.5px; color:#d6d3c4; line-height:1.55; }
+  .callout b { color:#fbbf24; }
+  .callout.blue { border-left-color:#3b82f6; background:#0f1a2e; color:#cfe0f5; }
+  .callout.blue b { color:#60a5fa; }
+  .callout.gray { border-left-color:#475569; background:#12151f; color:#cbd5e1; }
+  .bignum-corner { text-align:right; margin-top:18px; font-size:15px; font-weight:700; color:#1c2438; letter-spacing:1px; }
+  @media print{ .bignum-corner{ position:absolute; right:13mm; bottom:9mm; margin-top:0; } }
+
+  .sec-head { display:flex; align-items:center; gap:9px; margin-bottom:5px; }
+  .sec-num { width:22px; height:22px; border-radius:50%; background:#2dd4bf; color:#052e2a; font-weight:700; font-size:13px; display:flex; align-items:center; justify-content:center; }
+  .sec-title { font-size:18px; font-weight:700; color:#f8fafc; }
+  .sec-sub { font-size:12px; color:#7c8aa5; margin:0 0 9px 31px; line-height:1.4; }
+
+  .chart-card { background:#111827; border:1px solid #232c42; border-radius:10px; padding:10px 14px; margin-bottom:7px; }
+  .chart-title { font-size:13.5px; font-weight:700; color:#f1f5f9; margin-bottom:2px; }
+  .chart-sub { font-size:11.5px; color:#7c8aa5; margin-bottom:4px; line-height:1.35; }
+  .legend-row { display:flex; gap:14px; margin-bottom:3px; font-size:11.5px; color:#94a3b8; }
+  .legend-row .dot { width:8px; height:8px; }
+  .chart-card svg { width:100%; display:block; }
+
+  .cagr-row { display:flex; gap:10px; margin-bottom:10px; }
+  .cagr-card { flex:1; background:#111827; border:1px solid #232c42; border-radius:10px; padding:11px 13px; }
+  .cagr-card .label { font-size:11px; letter-spacing:0.8px; color:#7c8aa5; text-transform:uppercase; font-weight:700; margin-bottom:5px; }
+  .cagr-card .val { font-size:19px; font-weight:700; }
+  .cagr-card .sub { font-size:11.5px; color:#7c8aa5; margin-top:3px; }
+
+  table.datatable { width:100%; border-collapse:collapse; font-size:12px; }
+  table.datatable th { text-align:left; color:#5eead4; font-size:11px; letter-spacing:0.6px; text-transform:uppercase; padding:6px 8px; border-bottom:1px solid #263049; font-weight:700; }
+  table.datatable td { padding:6px 8px; border-bottom:1px solid #1a2236; color:#dbe4f0; }
+  table.datatable tr:last-child td { border-bottom:none; }
+
+  .criteria-table th, .criteria-table td { font-size:12px; }
+  .status-pill { font-weight:700; font-size:10.5px; padding:2px 8px; border-radius:5px; display:inline-block; }
+  .status-met { background:#0d2b20; color:#34d399; }
+  .status-not { background:#301414; color:#f87171; }
+  .status-score { background:#2a2110; color:#fbbf24; }
+
+  .two-col { display:flex; gap:10px; margin-top:10px; }
+  .info-box { flex:1; background:#111827; border:1px solid #232c42; border-radius:10px; padding:11px 13px; }
+  .info-box .title { font-size:12.5px; font-weight:700; margin-bottom:6px; letter-spacing:0.4px; text-transform:uppercase; }
+  .info-box.working .title { color:#34d399; }
+  .info-box.watch .title { color:#f87171; }
+  .info-box p { font-size:12px; color:#cbd5e1; line-height:1.55; margin:0; }
+
+  .footer-note { font-size:10.5px; color:#5b6b85; line-height:1.5; margin-top:10px; text-align:center; }
+  .footer-note b { color:#8a97ad; }
+
+  .headline-box { background:#0f1a2e; border:1px solid #24406b; border-radius:10px; padding:10px 14px; margin-bottom:8px; }
+  .headline-box .title { color:#60a5fa; font-size:13.5px; font-weight:700; margin-bottom:5px; }
+  .headline-box p { font-size:12px; color:#cfe0f5; line-height:1.6; margin:0; }
+
+  .ownership-row { display:flex; align-items:center; gap:22px; }
+  .ownership-legend div { font-size:12.5px; color:#cbd5e1; margin-bottom:8px; }
+</style>
+</head>
+<body>
+
+<!-- PAGE 1 : COVER -->
+<div class="page">
+  <div class="eyebrow">Investment Case &middot; Aerospace Engines &amp; Equipment</div>
+  <h1>Safran SA</h1>
+  <div class="badges">
+    <span class="badge">Euronext Paris: SAF</span>
+    <span class="badge">FY ends Dec 31</span>
+    <span class="badge">HQ: Paris, France &middot; reports in EUR</span>
+    <span class="badge">CEO: Olivier Andri&egrave;s</span>
+    <span class="badge warn">French State ~11.7% &middot; employees ~5.6% &middot; stock &minus;10% on Q3 release day (Oct 23)</span>
+  </div>
+  <div class="price">&euro;325.40</div>
+  <div class="price-sub">Close Dec 11, 2026 (Euronext Paris, per Safran's website; Dec 14 intraday &euro;324.40, Dec 14 close not verified) &middot; Market cap &asymp; &euro;134.8B (414.33M shares after the Dec 2026 cancellation) &middot; 52-wk range &euro;262.60 &ndash; &euro;366.50 (Investing.com, Dec 12 &mdash; not independently verified) &middot; Analyst consensus: Buy, avg PT &asymp; &euro;375 (22 analysts, stockanalysis.com snapshot of Oct 25 &mdash; may be stale) &middot; FY2025 dividend &euro;3.35 (&asymp;1.0% yield)</div>
+  <div style="font-size:10.5px;color:#7c8aa5;margin-bottom:14px;"><b style="color:#94a3b8;">Top competitors:</b> <a href="ge-aerospace.html" style="color:#5eead4;">GE Aerospace</a> (50/50 partner in the CFM joint venture, so partner and competitor at once) &middot; RTX Pratt &amp; Whitney (GTF, the main narrowbody engine rival) &middot; <a href="rolls-royce.html" style="color:#5eead4;">Rolls-Royce</a> (widebody engines, business jets, defence) &middot; MTU Aero Engines (engine modules, MRO; no page on this site) &middot; Collins Aerospace (RTX) and Liebherr in landing gear and actuation &middot; main customer and airframer <a href="airbus.html" style="color:#5eead4;">Airbus</a> &middot; aftermarket-parts peers <a href="heico.html" style="color:#5eead4;">HEICO</a> and <a href="transdigm.html" style="color:#5eead4;">TransDigm</a></div>
+
+  <div class="metrics-row">
+    <div class="mcard">
+      <div class="label">Revenue (FY2025, adjusted)</div>
+      <div class="val">&euro;31.33B</div>
+      <div class="sub" style="color:#34d399;">+14.7% YoY (FY2024: +17.8%)</div>
+      <div class="note">IFRS revenue &euro;31.19B. Q3 2026 adjusted revenue &euro;9.0B, +14.7%; 9M 2026 &euro;26.6B, +17.5%. FY2021-25 CAGR +19.7% from a COVID-hit base.</div>
+    </div>
+    <div class="mcard">
+      <div class="label">EBIT Margin (FY2025)</div>
+      <div class="val" style="color:#fbbf24;">13.8%</div>
+      <div class="sub">IFRS operating income &euro;4.31B / IFRS revenue</div>
+      <div class="note">Adjusted recurring operating margin is 16.6% (H1 2026: 18.4%). Both are below this site's 20% bar.</div>
+    </div>
+    <div class="mcard">
+      <div class="label">ROIC vs Est. WACC</div>
+      <div class="val green">~23.6% / ~9.2%</div>
+      <div class="sub">Third-party (S&amp;P via stockanalysis.com)</div>
+      <div class="note">Safran does not publish ROIC or WACC. Directional only; definitions differ from company measures.</div>
+    </div>
+    <div class="mcard">
+      <div class="label">Net Cash (company-reported)</div>
+      <div class="val green">&euro;1.67B</div>
+      <div class="sub">Jun 30, 2026 (&euro;1.74B at Dec 31, 2025)</div>
+      <div class="note">After &euro;804M of H1 buybacks and a &euro;1.4B dividend. A pending ~&euro;3.65B (equity value) THEON deal would more than use it up (page 4).</div>
+    </div>
+    <div class="mcard" style="border-color:#4c1d95;">
+      <div class="label" style="color:#a78bfa;">Martinero Index</div>
+      <div class="val" style="color:#c4b5fd;">84/100</div>
+      <div class="sub">Weighted score (see About)</div>
+      <div class="note">High on growth, cash generation, a near-duopoly in narrowbody engines and net cash. Held back by margin below 20% and capex near 6% of revenue.</div>
+    </div>
+  </div>
+
+  <div class="summary-card">
+    <svg width="120" height="120" viewBox="0 0 120 120">
+      <circle cx="60" cy="60" r="50" fill="none" stroke="#1a2236" stroke-width="18"/>
+      <circle cx="60" cy="60" r="50" fill="none" stroke="#34d399" stroke-width="18" stroke-dasharray="269.3 314.16" stroke-dashoffset="0" transform="rotate(-90 60 60)"/>
+      <circle cx="60" cy="60" r="50" fill="none" stroke="#f87171" stroke-width="18" stroke-dasharray="44.9 314.16" stroke-dashoffset="-269.3" transform="rotate(-90 60 60)"/>
+      <text x="60" y="56" text-anchor="middle" font-size="20" font-weight="700" fill="#f8fafc">12/14</text>
+      <text x="60" y="72" text-anchor="middle" font-size="8" fill="#7c8aa5">fully met</text>
+    </svg>
+    <div class="summary-legend">
+      <div><span class="dot" style="background:#34d399;"></span><b>12 criteria met</b> &mdash; revenue, EBIT and FCF CAGR, market position, concentration, ROIC above WACC, net cash, FCF conversion (91% on IFRS operating income), entry multiple (adjusted basis, fragile), share count, ownership, margin stability</div>
+      <div><span class="dot" style="background:#f87171;"></span><b>2 not met</b> &mdash; EBIT margin (13.8% IFRS, 16.6% adjusted vs the 20% bar) and capex intensity (5.7% of revenue)</div>
+      <div><span class="dot" style="background:#fbbf24;"></span>Market concentration score: <b style="color:#fbbf24;">2 / 5</b> &mdash; CFM (Safran/GE) and Pratt &amp; Whitney dominate narrowbody engines; the rest of the group faces more competition</div>
+    </div>
+  </div>
+
+  <div class="narrative">
+    Safran is a French aerospace and defence group with three reporting divisions. <b>Propulsion</b> (50% of FY2025 adjusted revenue, 69% of recurring operating income) includes its half of CFM International with GE Aerospace, which builds the CFM56 and LEAP engines for the Airbus A320neo and Boeing 737 MAX, plus military engines (M88 for the Rafale), helicopter turbines and missile propulsion. <b>Equipment &amp; Defense</b> covers landing gear, nacelles, electrical systems, carbon brakes, avionics and defence electronics. <b>Aircraft Interiors</b> (cabin and seats, from the 2018 Zodiac Aerospace acquisition) turned profitable in 2024 and had a 3.2% margin in 2025. Services (aftermarket) were about 52% of FY2025 adjusted revenue (65% in Propulsion), which is why the CFM56 and LEAP installed base matters more to earnings than new-engine deliveries. 2021 was a pandemic-recovery year, so growth rates over FY2021-25 are flattered by a depressed starting point.
+  </div>
+
+  <div class="callout gray" style="margin-bottom:8px;">
+    <b style="color:#94a3b8;">Basis note (adjusted vs IFRS):</b> Safran's headline numbers are <b>adjusted</b>: revenue is restated at the hedged EUR/USD rate (about 1.12) and the mark-to-market of currency hedges and purchase-price amortisation (Sagem-Snecma, Zodiac and other deals) are removed. IFRS results are shown alongside. In this dashboard <b>EBIT = IFRS operating income (profit from operations)</b>, and the company's adjusted <b>recurring operating income</b> is an extra row. IFRS net income swings with non-cash hedge revaluations (FY2022 &minus;&euro;2.5B, FY2024 &minus;&euro;0.7B, FY2025 +&euro;7.2B), so IFRS EPS is shown but is a poor guide to earnings power; adjusted EPS is shown next to it. Scope: Collins Aerospace's flight-control and actuation activities were bought in July 2025 (consolidated from August; &euro;618M of FY2025 revenue); Safran Passenger Innovations was sold in January 2026 and its 50% of EZAir to Embraer in July 2026.
+  </div>
+  <div class="callout">
+    <b>Latest:</b> Q3 2026 revenue (Oct 23) was &euro;9,003M, +14.7% (+13.4% organic); guidance was kept at revenue up mid-teens, recurring operating income &euro;6.4-6.5B and free cash flow &euro;4.7-4.9B (raised on Jul 28). The shares fell about 10% that day to &euro;271.80 (stockanalysis.com) as civil spare-parts growth slowed to +17% in USD from +28% in H1; by Dec 11 they had recovered to &euro;325.40, and I did not find a single verified cause for the rebound. On Dec 3 Safran announced a proposed acquisition of 70.1% of THEON (defence optronics) at &euro;47.00 a share, equity value &euro;3.65B, expected to complete in H2 2027.
+  </div>
+
+  <div class="bignum-corner">12/14 CRITERIA MET</div>
+</div>
+
+<!-- PAGE 2 : ANNUAL FINANCIALS -->
+<div class="page">
+  <div class="sec-head"><div class="sec-num">1</div><div class="sec-title">Five-Year Financial Trajectory</div></div>
+  <div class="sec-sub">FY2021-FY2025, EUR millions. Revenue is Safran's adjusted headline figure; EBIT is IFRS operating income (profit from operations, after one-off items); recurring operating income is the company's own adjusted KPI and is shown as a separate row. Free cash flow is company-defined (operating cash flow less working-capital change and capex incl. capitalised R&amp;D), the same on both bases.</div>
+
+  <div class="chart-card">
+    <div class="chart-title">Revenue, EBIT &amp; Free Cash Flow &mdash; Annual (&euro;m)</div>
+    <div class="chart-sub">Revenue (adjusted) has doubled since FY2021. EBIT here is IFRS operating income, which includes one-offs (FY2025: &minus;&euro;479M of impairments and the Safran Passenger Innovations loss); recurring operating income was &euro;5,197M in FY2025. FY2021 was a pandemic-recovery base.</div>
+    <div class="legend-row"><span><span class="dot" style="background:#2dd4bf;"></span>Revenue (adjusted)</span><span><span class="dot" style="background:#60a5fa;"></span>EBIT (IFRS operating income)</span><span><span class="dot" style="background:#fbbf24;"></span>Free cash flow</span></div>
+    <svg viewBox="0 0 860 280" xmlns="http://www.w3.org/2000/svg">
+<line x1="60" y1="240.0" x2="840" y2="240.0" stroke="#1e293b" stroke-width="1"/><text x="50" y="244.0" text-anchor="end" font-size="11" fill="#64748b">0bn</text>
+<line x1="60" y1="185.0" x2="840" y2="185.0" stroke="#1e293b" stroke-width="1"/><text x="50" y="189.0" text-anchor="end" font-size="11" fill="#64748b">10bn</text>
+<line x1="60" y1="130.0" x2="840" y2="130.0" stroke="#1e293b" stroke-width="1"/><text x="50" y="134.0" text-anchor="end" font-size="11" fill="#64748b">20bn</text>
+<line x1="60" y1="75.0" x2="840" y2="75.0" stroke="#1e293b" stroke-width="1"/><text x="50" y="79.0" text-anchor="end" font-size="11" fill="#64748b">30bn</text>
+<line x1="60" y1="20.0" x2="840" y2="20.0" stroke="#1e293b" stroke-width="1"/><text x="50" y="24.0" text-anchor="end" font-size="11" fill="#64748b">40bn</text>
+<rect x="85" y="156.1" width="30" height="83.9" rx="2" fill="#2dd4bf"/>
+<text x="100" y="151.1" text-anchor="middle" font-size="10" fill="#cbd5e1" font-weight="400">15,257</text>
+<rect x="123" y="235.2" width="30" height="4.8" rx="2" fill="#60a5fa"/>
+<text x="138" y="230.2" text-anchor="middle" font-size="10" fill="#ffffff" font-weight="700">864</text>
+<rect x="161" y="230.8" width="30" height="9.2" rx="2" fill="#fbbf24"/>
+<text x="176" y="225.8" text-anchor="middle" font-size="10" fill="#fde68a" font-weight="400">1,680</text>
+<text x="138" y="262" text-anchor="middle" font-size="11" fill="#94a3b8">2021</text>
+<rect x="241" y="135.3" width="30" height="104.7" rx="2" fill="#2dd4bf"/>
+<text x="256" y="130.3" text-anchor="middle" font-size="10" fill="#cbd5e1" font-weight="400">19,035</text>
+<rect x="279" y="228.8" width="30" height="11.2" rx="2" fill="#60a5fa"/>
+<text x="294" y="223.8" text-anchor="middle" font-size="10" fill="#ffffff" font-weight="700">2,043</text>
+<rect x="317" y="225.3" width="30" height="14.7" rx="2" fill="#fbbf24"/>
+<text x="332" y="220.3" text-anchor="middle" font-size="10" fill="#fde68a" font-weight="400">2,666</text>
+<text x="294" y="262" text-anchor="middle" font-size="11" fill="#94a3b8">2022</text>
+<rect x="397" y="112.4" width="30" height="127.6" rx="2" fill="#2dd4bf"/>
+<text x="412" y="107.4" text-anchor="middle" font-size="10" fill="#cbd5e1" font-weight="400">23,199</text>
+<rect x="435" y="224.6" width="30" height="15.4" rx="2" fill="#60a5fa"/>
+<text x="450" y="219.6" text-anchor="middle" font-size="10" fill="#ffffff" font-weight="700">2,798</text>
+<rect x="473" y="223.8" width="30" height="16.2" rx="2" fill="#fbbf24"/>
+<text x="488" y="218.8" text-anchor="middle" font-size="10" fill="#fde68a" font-weight="400">2,945</text>
+<text x="450" y="262" text-anchor="middle" font-size="11" fill="#94a3b8">2023</text>
+<rect x="553" y="89.8" width="30" height="150.2" rx="2" fill="#2dd4bf"/>
+<text x="568" y="84.8" text-anchor="middle" font-size="10" fill="#cbd5e1" font-weight="400">27,317</text>
+<rect x="591" y="216.9" width="30" height="23.1" rx="2" fill="#60a5fa"/>
+<text x="606" y="211.9" text-anchor="middle" font-size="10" fill="#ffffff" font-weight="700">4,192</text>
+<rect x="629" y="222.5" width="30" height="17.5" rx="2" fill="#fbbf24"/>
+<text x="644" y="217.5" text-anchor="middle" font-size="10" fill="#fde68a" font-weight="400">3,189</text>
+<text x="606" y="262" text-anchor="middle" font-size="11" fill="#94a3b8">2024</text>
+<rect x="709" y="67.7" width="30" height="172.3" rx="2" fill="#2dd4bf"/>
+<text x="724" y="62.7" text-anchor="middle" font-size="10" fill="#cbd5e1" font-weight="400">31,329</text>
+<rect x="747" y="216.3" width="30" height="23.7" rx="2" fill="#60a5fa"/>
+<text x="762" y="211.3" text-anchor="middle" font-size="10" fill="#ffffff" font-weight="700">4,308</text>
+<rect x="785" y="218.4" width="30" height="21.6" rx="2" fill="#fbbf24"/>
+<text x="800" y="213.4" text-anchor="middle" font-size="10" fill="#fde68a" font-weight="400">3,921</text>
+<text x="762" y="262" text-anchor="middle" font-size="11" fill="#f8fafc">2025</text>
+</svg>
+  </div>
+
+  <div class="cagr-row">
+    <div class="cagr-card"><div class="label">Revenue CAGR (4yr, FY21-25)</div><div class="val" style="color:#34d399;">+19.7%</div><div class="sub">&euro;15.3B &rarr; &euro;31.3B adjusted (IFRS +19.8%); a COVID-trough start, plus Collins from Aug 2025</div></div>
+    <div class="cagr-card"><div class="label">EBIT CAGR (4yr, FY21-25)</div><div class="val" style="color:#34d399;">+49.4%</div><div class="sub">&euro;864M &rarr; &euro;4,308M IFRS operating income; recurring operating income +30.3% (&euro;1,805M &rarr; &euro;5,197M)</div></div>
+    <div class="cagr-card"><div class="label">FCF CAGR (4yr, FY21-25)</div><div class="val" style="color:#34d399;">+23.6%</div><div class="sub">&euro;1,680M &rarr; &euro;3,921M; FY2022-23 were helped by customer advances</div></div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">Margin Trend &mdash; Adjusted Recurring Operating Margin vs IFRS Operating Margin</div>
+    <div class="chart-sub">Green: adjusted recurring operating income / adjusted revenue (11.8% &rarr; 16.6%). Blue: IFRS operating income / IFRS revenue (5.7% &rarr; 13.8%; FY2025 fell from 15.1% because of &euro;479M of one-offs). Safran does not report a gross-profit line, so the scorecard uses EBIT margin as the stability proxy.</div>
+    <div class="legend-row"><span><span class="dot" style="background:#34d399;"></span>Recurring operating margin (adjusted)</span><span><span class="dot" style="background:#60a5fa;"></span>IFRS operating margin</span></div>
+    <svg viewBox="0 0 700 130">
+<line x1="30" y1="108" x2="690" y2="108" stroke="#263049" stroke-width="1"/>
+<line x1="30" y1="81.1" x2="690" y2="81.1" stroke="#1a2236" stroke-width="1" stroke-dasharray="3 3"/><text x="2" y="84.1" font-size="7.5" fill="#64748b">10%</text>
+<line x1="30" y1="54.2" x2="690" y2="54.2" stroke="#1a2236" stroke-width="1" stroke-dasharray="3 3"/><text x="2" y="57.2" font-size="7.5" fill="#64748b">20%</text>
+<text x="8" y="111" font-size="7.5" fill="#64748b">0%</text>
+<polyline points="60,76.2 205,74.0 350,71.3 495,67.4 640,63.4" fill="none" stroke="#34d399" stroke-width="2.2"/>
+<circle cx="60" cy="76.2" r="3.2" fill="#34d399"/><text x="60" y="69.2" text-anchor="middle" font-size="8" fill="#cbd5e1">11.8%</text>
+<circle cx="205" cy="74.0" r="3.2" fill="#34d399"/><text x="205" y="67.0" text-anchor="middle" font-size="8" fill="#cbd5e1">12.7%</text>
+<circle cx="350" cy="71.3" r="3.2" fill="#34d399"/><text x="350" y="64.3" text-anchor="middle" font-size="8" fill="#cbd5e1">13.6%</text>
+<circle cx="495" cy="67.4" r="3.2" fill="#34d399"/><text x="495" y="60.4" text-anchor="middle" font-size="8" fill="#cbd5e1">15.1%</text>
+<circle cx="640" cy="63.4" r="3.2" fill="#34d399"/><text x="640" y="56.4" text-anchor="middle" font-size="8" fill="#cbd5e1">16.6%</text>
+<polyline points="60,92.6 205,79.9 350,76.2 495,67.3 640,70.8" fill="none" stroke="#60a5fa" stroke-width="2.2"/>
+<circle cx="60" cy="92.6" r="3.2" fill="#60a5fa"/><text x="60" y="106.6" text-anchor="middle" font-size="8" fill="#93c5fd">5.7%</text>
+<circle cx="205" cy="79.9" r="3.2" fill="#60a5fa"/><text x="205" y="93.9" text-anchor="middle" font-size="8" fill="#93c5fd">10.5%</text>
+<circle cx="350" cy="76.2" r="3.2" fill="#60a5fa"/><text x="350" y="90.2" text-anchor="middle" font-size="8" fill="#93c5fd">11.8%</text>
+<circle cx="495" cy="67.3" r="3.2" fill="#60a5fa"/><text x="495" y="81.3" text-anchor="middle" font-size="8" fill="#93c5fd">15.1%</text>
+<circle cx="640" cy="70.8" r="3.2" fill="#60a5fa"/><text x="640" y="84.8" text-anchor="middle" font-size="8" fill="#93c5fd">13.8%</text>
+<text x="60" y="124" text-anchor="middle" font-size="8" fill="#94a3b8">2021</text>
+<text x="205" y="124" text-anchor="middle" font-size="8" fill="#94a3b8">2022</text>
+<text x="350" y="124" text-anchor="middle" font-size="8" fill="#94a3b8">2023</text>
+<text x="495" y="124" text-anchor="middle" font-size="8" fill="#94a3b8">2024</text>
+<text x="640" y="124" text-anchor="middle" font-size="8" fill="#94a3b8">2025</text>
+</svg>
+  </div>
+
+  <table class="datatable">
+    <tr><th>&euro;m unless stated</th><th>FY2021</th><th>FY2022</th><th>FY2023</th><th>FY2024</th><th>FY2025</th></tr>
+    <tr><td>Revenue &mdash; adjusted</td><td>15,257</td><td>19,035</td><td>23,199</td><td>27,317</td><td>31,329</td></tr>
+    <tr><td>Revenue &mdash; IFRS</td><td>15,133</td><td>19,523</td><td>23,651</td><td>27,716</td><td>31,189</td></tr>
+    <tr><td><b>EBIT &mdash; IFRS operating income</b></td><td>864</td><td>2,043</td><td>2,798</td><td>4,192</td><td>4,308</td></tr>
+    <tr><td>EBIT margin (IFRS)</td><td>5.7%</td><td>10.5%</td><td>11.8%</td><td>15.1%</td><td>13.8%</td></tr>
+    <tr><td>Recurring operating income &mdash; adjusted (extra row)</td><td>1,805</td><td>2,408</td><td>3,166</td><td>4,119</td><td>5,197</td></tr>
+    <tr><td>Recurring operating margin &mdash; adjusted</td><td>11.8%</td><td>12.7%</td><td>13.6%</td><td>15.1%</td><td>16.6%</td></tr>
+    <tr><td>Recurring operating income &mdash; IFRS</td><td>1,269</td><td>2,493</td><td>3,309</td><td>4,186</td><td>4,787</td></tr>
+    <tr><td>Net income, Group share &mdash; IFRS</td><td>43</td><td>(2,459)</td><td>3,444</td><td>(667)</td><td>7,177</td></tr>
+    <tr><td>EPS, diluted &mdash; IFRS (&euro;)</td><td>0.10</td><td>(5.76)</td><td>8.07</td><td>(1.60)</td><td>17.17</td></tr>
+    <tr><td>Net income, Group share &mdash; adjusted</td><td>760</td><td>1,178</td><td>2,028</td><td>3,068</td><td>3,174</td></tr>
+    <tr><td>EPS, diluted &mdash; adjusted (&euro;)</td><td>1.73</td><td>2.68</td><td>4.70</td><td>7.29</td><td>7.60</td></tr>
+    <tr><td>Diluted shares (M, weighted avg.)</td><td>440.1</td><td>440.2</td><td>431.4</td><td>420.7</td><td>417.9</td></tr>
+    <tr><td>Free cash flow</td><td>1,680</td><td>2,666</td><td>2,945</td><td>3,189</td><td>3,921</td></tr>
+    <tr><td>FCF / EBIT (IFRS operating income)</td><td>194%</td><td>130%</td><td>105%</td><td>76%</td><td>91%</td></tr>
+    <tr><td>FCF / recurring operating income (adj.)</td><td>93%</td><td>111%</td><td>93%</td><td>77%</td><td>75%</td></tr>
+    <tr><td>Capex incl. capitalised R&amp;D</td><td>756</td><td>879</td><td>1,325</td><td>1,543</td><td>1,800</td></tr>
+    <tr><td>Capex % of adjusted revenue</td><td>5.0%</td><td>4.6%</td><td>5.7%</td><td>5.6%</td><td>5.7%</td></tr>
+    <tr><td>Net cash / (net debt), year-end</td><td>(1,544)</td><td>14</td><td>374</td><td>1,738</td><td>1,738</td></tr>
+    <tr><td>Dividend per share (&euro;)</td><td>0.50</td><td>1.35</td><td>2.20</td><td>2.90</td><td>3.35</td></tr>
+  </table>
+  <div class="footer-note" style="margin-top:6px;text-align:left;">IFRS EPS: FY2023 and FY2025 are reported diluted figures; FY2024 is reported (&minus;1.60); FY2021 (&asymp;0.10) and FY2022 (&asymp;&minus;5.76, loss so basic = diluted) are my division of reported IFRS net income (&euro;43M and &minus;&euro;2,459M) by weighted shares and are approximate. Diluted shares are the weighted averages disclosed with the adjusted EPS; in loss years the IFRS count excludes anti-dilutive instruments (e.g. 426.7M basic in FY2022). The 2027 and 2028 convertible bonds were hedged or redeemed, so dilution has largely gone. FY2025 dividend proposed &euro;3.35 (+16%); FY2025 free cash flow after &euro;377M of French corporate surtax. Capex = tangible + intangible + capitalised R&amp;D as reported (&euro;1,800M in FY2025).</div>
+  <div class="footer-note">Source: Safran full-year results press releases for FY2021 (Feb 24, 2022), FY2022 (Feb 17, 2023), FY2023 (Feb 15, 2024), FY2024 (Feb 14, 2025) and FY2025 (Feb 13, 2026), safran-group.com. Computations (CAGRs, margins, ratios) are mine.</div>
+</div>
+
+<!-- PAGE 3 : QUARTERLY -->
+<div class="page">
+  <div class="sec-head"><div class="sec-num">2</div><div class="sec-title">Quarterly Trend &amp; Latest Results (Q3 2026)</div></div>
+  <div class="sec-sub">Safran reports revenue quarterly and profit half-yearly, so eight quarters of revenue are charted and profit is shown by half-year. Latest reported: Q3 2026 revenue (Oct 23, 2026) and H1 2026 results (Jul 28, 2026). Next: FY2026 results on Feb 9, 2027.</div>
+
+  <div class="headline-box">
+    <div class="title">What actually moved the stock</div>
+    <p>Q3 2026 adjusted revenue was <b style="color:#f8fafc;">&euro;9,003M, +14.7%</b> (+13.4% organic, a slowdown from +23.0% in Q1 and about +19% in Q2). Propulsion rose 13.2% organically (aftermarket +18.7%, OE +3.5%); civil spare parts grew 17.0% in USD and services 19.0%, versus +27.9% and +40.4% in H1, partly on tougher comparisons. LEAP deliveries were 535 (+5% YoY), the fifth quarter in a row above 500. Guidance was left unchanged (the July raise stands), which press reports said sat below consensus; the shares closed &euro;271.80 on Oct 23, down 10.0%. Equipment &amp; Defense grew 15.7% (+14.1% before the Ventilation transfer) and Aircraft Interiors 5.8% (+11.6% before transfer and the Safran Passenger Innovations disposal). Safran also noted lower M88 (Rafale) deliveries on export timing.</p>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">Adjusted Revenue &mdash; Last 8 Quarters (&euro;bn)</div>
+    <div class="chart-sub">Q2 2026 is derived (H1 &euro;17,571M less Q1 &euro;8,624M). Reported YoY growth: Q4'24 +18.7%, Q1'25 +16.7%, Q2'25 +10.0%, Q3'25 +18.3%, Q4'25 +14.1%, Q1'26 +18.8%, Q2'26 +19.1%, Q3'26 +14.7%.</div>
+    <div class="legend-row"><span><span class="dot" style="background:#2dd4bf;"></span>Adjusted revenue, &euro;bn</span></div>
+    <svg viewBox="0 0 700 160">
+<line x1="10" y1="130" x2="690" y2="130" stroke="#263049" stroke-width="1"/>
+<rect x="26" y="53.7" width="62" height="76.3" fill="#2dd4bf"/><text x="57" y="48.7" text-anchor="middle" font-size="9" fill="#cbd5e1">7.63</text><text x="57" y="145" text-anchor="middle" font-size="9.5" fill="#94a3b8">Q4'24</text>
+<rect x="108" y="57.5" width="62" height="72.5" fill="#2dd4bf"/><text x="139" y="52.5" text-anchor="middle" font-size="9" fill="#cbd5e1">7.26</text><text x="139" y="145" text-anchor="middle" font-size="9.5" fill="#94a3b8">Q1'25</text>
+<rect x="190" y="54.9" width="62" height="75.1" fill="#2dd4bf"/><text x="221" y="49.9" text-anchor="middle" font-size="9" fill="#cbd5e1">7.51</text><text x="221" y="145" text-anchor="middle" font-size="9.5" fill="#94a3b8">Q2'25</text>
+<rect x="272" y="51.5" width="62" height="78.5" fill="#2dd4bf"/><text x="303" y="46.5" text-anchor="middle" font-size="9" fill="#cbd5e1">7.85</text><text x="303" y="145" text-anchor="middle" font-size="9.5" fill="#94a3b8">Q3'25</text>
+<rect x="354" y="42.9" width="62" height="87.1" fill="#2dd4bf"/><text x="385" y="37.9" text-anchor="middle" font-size="9" fill="#cbd5e1">8.71</text><text x="385" y="145" text-anchor="middle" font-size="9.5" fill="#94a3b8">Q4'25</text>
+<rect x="436" y="43.8" width="62" height="86.2" fill="#2dd4bf"/><text x="467" y="38.8" text-anchor="middle" font-size="9" fill="#cbd5e1">8.62</text><text x="467" y="145" text-anchor="middle" font-size="9.5" fill="#94a3b8">Q1'26</text>
+<rect x="518" y="40.6" width="62" height="89.4" fill="#2dd4bf"/><text x="549" y="35.6" text-anchor="middle" font-size="9" fill="#cbd5e1">8.95</text><text x="549" y="145" text-anchor="middle" font-size="9.5" fill="#94a3b8">Q2'26</text>
+<rect x="600" y="40.0" width="62" height="90.0" fill="#2dd4bf"/><text x="631" y="35.0" text-anchor="middle" font-size="9" fill="#cbd5e1">9.00</text><text x="631" y="145" text-anchor="middle" font-size="9.5" fill="#94a3b8">Q3'26</text>
+</svg>
+  </div>
+  <table class="datatable">
+    <tr><th>&euro;m (adjusted)</th><th>Q4'24</th><th>Q1'25</th><th>Q2'25</th><th>Q3'25</th><th>Q4'25</th><th>Q1'26</th><th>Q2'26</th><th>Q3'26</th></tr>
+    <tr><td>Revenue</td><td>7,631</td><td>7,257</td><td>7,512</td><td>7,852</td><td>8,708</td><td>8,624</td><td>8,947</td><td>9,003</td></tr>
+    <tr><td>Growth YoY (reported)</td><td>+18.7%</td><td>+16.7%</td><td>+10.0%</td><td>+18.3%</td><td>+14.1%</td><td>+18.8%</td><td>+19.1%</td><td>+14.7%</td></tr>
+    <tr><td>LEAP deliveries (units)</td><td>378</td><td>319</td><td>411</td><td>510</td><td>562</td><td>520</td><td>510</td><td>535</td></tr>
+  </table>
+  <div class="footer-note" style="margin-top:4px;text-align:left;">Revenue from Safran's quarterly tables (2024-25) and the Q1/Q3 2026 releases. LEAP: Q4'24 (378), Q1'25 (319) and Q1-Q3'26 (520, 510, 535; 9M 1,565, +26%) are reported or tie to reported totals; Q2'25 (&asymp;411) and Q3'25 (&asymp;510) are my derivation from the H1 2026 and Q3 2026 growth rates and the FY2025 total of 1,802, so treat them as approximate.</div>
+
+  <table class="datatable" style="margin-top:8px;">
+    <tr><th>Half-year (adjusted)</th><th>H1 2025</th><th>H2 2025</th><th>H1 2026</th><th>FY2025</th></tr>
+    <tr><td>Revenue (&euro;m)</td><td>14,769</td><td>16,560</td><td>17,571</td><td>31,329</td></tr>
+    <tr><td>Recurring operating income (&euro;m)</td><td>&asymp;2,510</td><td>&asymp;2,687</td><td>3,237</td><td>5,197</td></tr>
+    <tr><td>Recurring operating margin</td><td>17.0%</td><td>&asymp;16.2%</td><td>18.4%</td><td>16.6%</td></tr>
+    <tr><td>Free cash flow (&euro;m)</td><td>1,834</td><td>&asymp;2,087</td><td>2,616</td><td>3,921</td></tr>
+    <tr><td>Net income, adjusted (&euro;m) / EPS (&euro;)</td><td>1,587 / 3.80</td><td>&asymp;1,587 / &asymp;3.80</td><td>1,924 / 4.63</td><td>3,174 / 7.60</td></tr>
+    <tr><td>Net income, IFRS (&euro;m) / EPS (&euro;)</td><td>5,045 / 12.07</td><td>2,132 / &asymp;5.1</td><td>1,750 / 4.21</td><td>7,177 / 17.17</td></tr>
+  </table>
+  <div class="footer-note" style="margin-top:4px;text-align:left;">H2 2025 and the H1 2025 recurring operating income are derived (full year less first half; H1 2025 = H1 2026 &divide; 1.29) and approximate. H1 2026 IFRS EPS &euro;4.21 vs adjusted &euro;4.63. H1 2026 includes a &euro;322M French corporate surtax charge.</div>
+
+  <table class="datatable" style="margin-top:8px;">
+    <tr><th>Division (FY2025, adjusted)</th><th>Revenue (&euro;m)</th><th>Rec. op. income (&euro;m)</th><th>Margin</th><th>Services / aftermarket share</th><th>H1 2026 margin</th></tr>
+    <tr><td>Propulsion</td><td>15,668 (+14.8%)</td><td>3,600</td><td>23.0%</td><td>64.6%</td><td>24.5%</td></tr>
+    <tr><td>Equipment &amp; Defense</td><td>12,302 (+15.9%)</td><td>1,565</td><td>12.7%</td><td>39.1%</td><td>13.1%</td></tr>
+    <tr><td>Aircraft Interiors</td><td>3,349 (+10.3%)</td><td>108</td><td>3.2%</td><td>36.8%</td><td>3.7%</td></tr>
+    <tr><td>Holding &amp; other</td><td>10</td><td>(77)</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td></tr>
+  </table>
+
+  <div class="two-col" style="margin-top:8px;">
+    <div class="callout blue" style="flex:1;">
+      <b>FY2026 guidance (raised Jul 28, confirmed Oct 23):</b> revenue up mid-teens; recurring operating income &euro;6.4-6.5B (was &euro;6.1-6.2B); free cash flow &euro;4.7-4.9B, including about &euro;500M of French corporate surtax. Assumptions: LEAP deliveries up high-teens (9M: +26%), civil spare parts and services revenue each up mid-twenties in USD, EUR/USD 1.15 spot and 1.12 hedge. Watch items: supply chain and the Middle East conflict. <b>2028 ambitions (Feb 2026):</b> ~10% revenue CAGR 2024-28, recurring operating income &euro;7.0-7.5B, ~&euro;21B cumulative FCF 2024-28.
+    </div>
+    <div class="callout" style="flex:1;">
+      <b>LEAP ramp &amp; durability:</b> deliveries went 845 (2021), 1,136, 1,570, then dipped to 1,407 in 2024 on supply constraints, and reached a record 1,802 in 2025. LEAP-1A's high-pressure-turbine durability kit was certified by FAA and EASA in Dec 2024, and 2025 was the first year of profit recognition on LEAP-1A rate-per-flight-hour contracts. Higher LEAP volume has a margin cost: new engines and a lower spare-engine ratio dilute Propulsion margin versus high-margin CFM56 spares, which is a recurring theme in management commentary.
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 4 : VALUATION -->
+<div class="page">
+  <div class="sec-head"><div class="sec-num">3</div><div class="sec-title">Valuation, Balance Sheet &amp; Ownership</div></div>
+  <div class="sec-sub">IFRS earnings are distorted by non-cash hedge revaluations (two of five year-ends are losses, one is near zero), so the valuation comparison below uses year-end price over <b>adjusted</b> diluted EPS, a like-for-like series. The IFRS reading is given in the callout.</div>
+
+  <div class="chart-card">
+    <div class="chart-title">Trailing P/E on Adjusted Diluted EPS &mdash; FY-End vs. Current</div>
+    <div class="chart-sub">Current 38.6x = &euro;325.40 / trailing-12-month adjusted EPS of &euro;8.43 (FY2025 &euro;7.60 + H1 2026 &euro;4.63 &minus; H1 2025 &euro;3.80). The FY2021-25 year-end average is 41.6x (62.2x, 43.6x, 33.9x, 29.1x, 39.1x), so the ratio is 0.93. The average is pulled up by the depressed FY2021 earnings; the multiple has been in a 29-39x band since FY2023.</div>
+    <div class="legend-row"><span><span class="dot" style="background:#60a5fa;"></span>Year-end close / adjusted EPS</span><span><span class="dot" style="background:#2dd4bf;"></span>Current</span><span><span class="dot" style="background:#fbbf24;"></span>FY21-25 average</span></div>
+    <svg viewBox="0 0 700 140">
+<line x1="10" y1="110" x2="690" y2="110" stroke="#263049" stroke-width="1"/>
+<rect x="20" y="47.8" width="70" height="62.2" fill="#60a5fa"/><text x="55" y="42.8" text-anchor="middle" font-size="9" fill="#cbd5e1">62.2x</text><text x="55" y="123" text-anchor="middle" font-size="9" fill="#94a3b8">FY2021</text>
+<rect x="130" y="66.4" width="70" height="43.6" fill="#60a5fa"/><text x="165" y="61.4" text-anchor="middle" font-size="9" fill="#cbd5e1">43.6x</text><text x="165" y="123" text-anchor="middle" font-size="9" fill="#94a3b8">FY2022</text>
+<rect x="240" y="76.1" width="70" height="33.9" fill="#60a5fa"/><text x="275" y="71.1" text-anchor="middle" font-size="9" fill="#cbd5e1">33.9x</text><text x="275" y="123" text-anchor="middle" font-size="9" fill="#94a3b8">FY2023</text>
+<rect x="350" y="80.9" width="70" height="29.1" fill="#60a5fa"/><text x="385" y="75.9" text-anchor="middle" font-size="9" fill="#cbd5e1">29.1x</text><text x="385" y="123" text-anchor="middle" font-size="9" fill="#94a3b8">FY2024</text>
+<rect x="460" y="70.9" width="70" height="39.1" fill="#60a5fa"/><text x="495" y="65.9" text-anchor="middle" font-size="9" fill="#cbd5e1">39.1x</text><text x="495" y="123" text-anchor="middle" font-size="9" fill="#94a3b8">FY2025</text>
+<rect x="570" y="71.4" width="70" height="38.6" fill="#2dd4bf"/><text x="605" y="66.4" text-anchor="middle" font-size="9" fill="#cbd5e1">38.6x</text><text x="605" y="123" text-anchor="middle" font-size="9" fill="#94a3b8">Current</text>
+<line x1="10" y1="68.4" x2="690" y2="68.4" stroke="#fbbf24" stroke-width="1.2" stroke-dasharray="5 4"/><text x="688" y="64.4" text-anchor="end" font-size="9" fill="#fbbf24">FY21-25 avg 41.6x</text>
+</svg>
+  </div>
+
+  <div class="callout blue">
+    <b>IFRS and forward P/E:</b> on IFRS EPS the trailing P/E is &asymp;35.0x (&euro;325.40 / &euro;9.31, S&amp;P trailing EPS to June 2026), but the year-end history is not usable: FY2021 &asymp;1,000x+ (EPS &euro;0.10), FY2022 and FY2024 negative, FY2023 19.8x and FY2025 17.3x. Applied mechanically to those two clean readings (average 18.6x) the ratio would be about 1.9 and the entry-multiple criterion would score 0/5 instead of 3/5; I judged the adjusted series the fairer comparison and flag it. <b>Forward P/E:</b> stockanalysis.com showed 23.3x at &euro;271.80 on Oct 25 (implied forward EPS &asymp;&euro;11.7); at &euro;325.40 that is about 27.9x if consensus is unchanged, which I could not verify. I did not find a verified forward P/E history, so no forward comparison is scored.
+  </div>
+
+  <div class="two-col" style="margin-top:8px;">
+    <div class="chart-card" style="flex:1.1;margin-bottom:0;">
+      <div class="chart-title">Ownership Structure (Dec 31, 2025)</div>
+      <div class="ownership-row">
+        <div style="flex:0 0 150px;"><svg viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg"><g transform="rotate(-90 110 110)"><circle cx="110" cy="110" r="70" fill="none" stroke="#60a5fa" stroke-width="40" stroke-dasharray="51.55 439.82" stroke-dashoffset="-0.00"/><circle cx="110" cy="110" r="70" fill="none" stroke="#fbbf24" stroke-width="40" stroke-dasharray="24.41 439.82" stroke-dashoffset="-51.55"/><circle cx="110" cy="110" r="70" fill="none" stroke="#f87171" stroke-width="40" stroke-dasharray="1.50 439.82" stroke-dashoffset="-75.96"/><circle cx="110" cy="110" r="70" fill="none" stroke="#64748b" stroke-width="40" stroke-dasharray="362.37 439.82" stroke-dashoffset="-77.45"/></g></svg></div>
+        <div class="ownership-legend">
+          <div><span class="dot" style="background:#60a5fa;"></span>French State &asymp; 11.72%</div>
+          <div><span class="dot" style="background:#fbbf24;"></span>Employees &asymp; 5.55%</div>
+          <div><span class="dot" style="background:#f87171;"></span>Treasury shares &asymp; 0.34%</div>
+          <div><span class="dot" style="background:#64748b;"></span>Public / institutions &asymp; 82.39%</div>
+        </div>
+      </div>
+    </div>
+    <div class="info-box" style="flex:1;">
+      <div class="title" style="color:#60a5fa;">Share Count &amp; Buybacks</div>
+      <p>418.34M shares at end-2025; 4.01M treasury shares were cancelled in Dec 2026, leaving <b>414.33M</b> (Dec 7, 2026). A &euro;5B buyback for cancellation was announced in Dec 2024 for 2025-28: &euro;1.35B in 2025, &euro;804M in H1 2026 and about &euro;1.25B (&asymp;4.0M shares) by Oct 20, 2026. The FY2025 dividend is &euro;3.35 (+16%, 40% payout on adjusted net income excluding some one-offs). Weighted basic shares fell 2.1% (426.7M &rarr; 417.9M) from FY2021 to FY2025; diluted fell 5.0% as convertibles were hedged and redeemed.</p>
+    </div>
+  </div>
+
+  <div class="callout blue" style="margin-top:8px;">
+    <b>State and employee ownership (scored honestly):</b> the French State is the largest shareholder at about 11.7% of capital, and holds more than 10% of the voting rights (double voting rights apply to long-held registered shares). It is a stable, strategic holder rather than a founder or controlling insider. Employees and former employees hold about 5.55% (the main employee fund was at 4.99% after crossing below 5% in July 2026), and two directors represent employee shareholders. S&amp;P shows insiders (directors and executives) at 0.02%. Criterion #12 is scored in the 5-15% band (3/5) counting the State stake, as on the Airbus page; if only management and employee holdings counted it would be 1/5.
+  </div>
+  <div class="callout gray" style="margin-top:8px;">
+    <b>Balance sheet &amp; capital allocation:</b> net cash &euro;1,667M at Jun 30, 2026 (cash &euro;6.5B), after a &euro;700M bond was repaid in March 2026; S&amp;P upgraded Safran to A (stable) on Sep 14, 2026. The proposed THEON deal (Dec 3, 2026) is for 70.1% at &euro;47.00 a share (about &euro;2.59B) followed by a mandatory offer for the rest (equity value &euro;3.65B, EV &euro;3.92B, about 18.3x 2027E EBITDA per Safran); funded from cash, expected to close in H2 2027 and subject to approvals. On my arithmetic, paying about &euro;3.65B for the equity from a &euro;1.7B net cash position would leave roughly &euro;2B of net debt before 2027 free cash flow and buybacks; management has not given a net-debt target that I found. Capex has risen from 5.0% to 5.7% of revenue (&euro;1.8B in FY2025) to add MRO and OE capacity.
+  </div>
+</div>
+
+<!-- PAGE 5 : SCORECARD -->
+<div class="page">
+  <div class="sec-head"><div class="sec-num">4</div><div class="sec-title">14-Criterion Investment Scorecard</div></div>
+  <div class="sec-sub">Scored against this site's fixed checklist; every criterion could be scored (no N/A). Market concentration (#6) is scored 1&ndash;5 and folded into the 14-item tally (1&ndash;2 = Met). EBIT-based criteria use IFRS operating income; CAGRs are 4-year (FY2021-25). Criterion #14 uses EBIT margin as a proxy because Safran reports no gross-profit line.</div>
+
+  <table class="datatable criteria-table">
+    <tr><th>#</th><th>Criterion</th><th>Threshold</th><th>Safran</th><th>Status</th></tr>
+    <tr><td>1</td><td>Revenue CAGR (4yr, FY21-25)</td><td>&ge;15%</td><td>+19.7% adjusted (&euro;15.3B &rarr; &euro;31.3B); from a COVID-hit base and including the Collins acquisition (score 4/5)</td><td><span class="status-pill status-met">Met</span></td></tr>
+    <tr><td>2</td><td>EBIT CAGR (4yr, FY21-25)</td><td>&ge;15%</td><td>+49.4% IFRS operating income (&euro;864M &rarr; &euro;4,308M), a trough start; recurring operating income +30.3% (score 5/5)</td><td><span class="status-pill status-met">Met</span></td></tr>
+    <tr><td>3</td><td>EBIT margin, latest FY</td><td>&ge;20%</td><td>13.8% IFRS operating margin (FY2025); adjusted recurring margin 16.6%, 18.4% in H1 2026 (score 3/5)</td><td><span class="status-pill status-not">Not met</span></td></tr>
+    <tr><td>4</td><td>FCF CAGR (4yr, FY21-25)</td><td>&ge;15%</td><td>+23.6% (&euro;1,680M &rarr; &euro;3,921M) (score 5/5)</td><td><span class="status-pill status-met">Met</span></td></tr>
+    <tr><td>5</td><td>Market share &mdash; #1 or #2 in category</td><td>#1 or #2</td><td>Clear #1 in narrowbody engines through the 50/50 CFM JV with GE (LEAP is the exclusive 737 MAX engine and one of two A320neo options); also leading positions in landing gear, nacelles and helicopter turbines. No verified % share; judgment (score 5/5)</td><td><span class="status-pill status-met">Met</span></td></tr>
+    <tr><td>6</td><td>Market concentration &mdash; 1&ndash;2 = Met, 3&ndash;5 = Not met</td><td>1 (mono) &ndash; 5 (open)</td><td>Score 2 &mdash; narrowbody engines are a CFM / Pratt &amp; Whitney duopoly with very high barriers; interiors and parts of equipment are more contested (judgment) (score 4/5)</td><td><span class="status-pill status-met">Met</span></td></tr>
+    <tr><td>7</td><td>ROIC vs WACC</td><td>ROIC clears WACC</td><td>~23.6% ROIC vs ~9.2% WACC, spread +14.4pp (S&amp;P via stockanalysis.com, third-party, Oct 2026); not company-published (score 5/5)</td><td><span class="status-pill status-met">Met</span></td></tr>
+    <tr><td>8</td><td>Net debt/EBITDA</td><td>&lt;2x</td><td>Net cash &euro;1,667M (Jun 30, 2026); FY2025 EBITDA &euro;6,318M (score 5/5)</td><td><span class="status-pill status-met">Met</span></td></tr>
+    <tr><td>9</td><td>FCF conversion (FCF/EBIT)</td><td>&ge;80%</td><td>91% on IFRS operating income (&euro;3,921M / &euro;4,308M); 75% on adjusted recurring operating income, which would score 3/5 (score 4/5)</td><td><span class="status-pill status-met">Met</span></td></tr>
+    <tr><td>10</td><td>Entry multiple vs. own history</td><td>at/below average</td><td>Adjusted P/E 38.6x vs 41.6x FY21-25 year-end average (ratio 0.93); IFRS P/E not meaningful (ratio ~1.9 on two clean readings, would score 0/5). Fragile (score 3/5)</td><td><span class="status-pill status-met">Met</span></td></tr>
+    <tr><td>11</td><td>Share count trend &mdash; flat/declining</td><td>flat/declining</td><td>Weighted basic shares 426.7M &rarr; 417.9M (&minus;2.1%); diluted &minus;5.0%; now 414.33M after cancellations; &euro;5B buyback running (score 3/5)</td><td><span class="status-pill status-met">Met</span></td></tr>
+    <tr><td>12</td><td>Insider/founder ownership &mdash; meaningful</td><td>meaningful</td><td>French State ~11.7% plus employees ~5.55%; directors and executives ~0.02%. Not a founder or controlling holder; State stake scored as aligned long-term ownership (judgment, score 3/5)</td><td><span class="status-pill status-met">Met</span></td></tr>
+    <tr><td>13</td><td>Capex intensity</td><td>low / asset-light</td><td>5.7% of adjusted revenue (&euro;1,800M incl. capitalised R&amp;D, FY2025), up from 5.0% in FY2021 (score 4/5)</td><td><span class="status-pill status-not">Not met</span></td></tr>
+    <tr><td>14</td><td>Margin Stability &mdash; EBIT margin (proxy: no gross margin)</td><td>&Delta; &ge; -1.0pp (3-yr)</td><td>Basis: EBIT margin (IFRS operating income / IFRS revenue), because Safran reports no gross profit. 10.5% (FY2022) &rarr; 13.8% (FY2025), +3.35pp; adjusted recurring margin 12.6% &rarr; 16.6% (+4.0pp) (score 5/5)</td><td><span class="status-pill status-met">Met</span></td></tr>
+  </table>
+
+  <div class="callout gray" style="margin-top:6px;">
+    <b>Score arithmetic (Martinero Index = &Sigma; points/5 &times; weight &divide; 105 &times; 100):</b> #1 4&times;13=10.4 &middot; #2 5&times;11=11.0 &middot; #3 3&times;10=6.0 &middot; #4 5&times;8=8.0 &middot; #5 5&times;7=7.0 &middot; #6 4&times;6=4.8 &middot; #7 5&times;10=10.0 &middot; #8 5&times;6=6.0 &middot; #9 4&times;8=6.4 &middot; #10 3&times;8=4.8 &middot; #11 3&times;4=2.4 &middot; #12 3&times;5=3.0 &middot; #13 4&times;4=3.2 &middot; #14 5&times;5=5.0. Total 88.0 / 105 = <b>84/100</b>. Criteria met: 12/14 on the binary thresholds. <b>Judgment calls and sensitivities:</b> #5/#6 are qualitative; #7 uses a third-party ROIC and WACC; #9 on adjusted recurring income would be 75% (3/5, Not met), taking the index to 83 and 11/14; #10 on IFRS EPS would be 0/5 (Not met), taking the index to 79 and 11/14; #12 would be 1/5 without the State stake. Applying both #9 and #10 alternatives gives about 78 and 10/14.
+  </div>
+
+  <div class="two-col">
+    <div class="info-box working">
+      <div class="title">What's Working</div>
+      <p>Revenue nearly doubled in four years and FY2026 guidance was raised in July with 9M revenue up 17.5%. About half of revenue is aftermarket, anchored by a large and ageing CFM56 base and a fast-growing LEAP fleet, with LEAP-1A service contracts now recognising profit. Adjusted recurring margin reached 18.4% in H1 2026, Aircraft Interiors has moved from losses to a small profit, free cash flow is on track for &euro;4.7-4.9B, net cash is positive, S&amp;P upgraded the rating to A, and a &euro;5B buyback is shrinking the share count. Defence (Rafale engines, AASM Hammer, optronics) is a second growth leg.</p>
+    </div>
+    <div class="info-box watch">
+      <div class="title">What to Watch</div>
+      <p>The shares fell 10% on Q3 as civil spare-parts growth slowed (+17% in USD vs +28% in H1), and the company itself attributed part of the H1 strength to a favourable CFM56 workscope mix and comparison base. Margin is below the 20% bar, capex is rising to build capacity, and the trailing P/E (about 39x adjusted, 35x IFRS) is not low in absolute terms. IFRS earnings are volatile because of hedge revaluations and French corporate surtax (about &euro;500M of 2026 cash). LEAP growth depends on supply-chain health, and a large share of earnings rests on the CFM56/LEAP aftermarket and on Airbus and Boeing build rates. The proposed &euro;3.65B THEON acquisition adds integration and regulatory risk and would exceed the current net cash. Several inputs are third-party or judgment (ROIC/WACC, market share, forward P/E); the 52-week range and analyst target could not be fully verified.</p>
+    </div>
+  </div>
+
+  <div class="footer-note">
+    <b>Sources:</b> Safran press releases: FY2021-FY2025 results, H1 2026 results (Jul 28, 2026), Q3 2026 revenue (Oct 23, 2026), Dec 2026 releases on share capital, governance and THEON; Safran website (share price, capital structure at Dec 31, 2025); stockanalysis.com / S&amp;P Global (ROIC, WACC, trailing EPS, analyst consensus, snapshot Oct 25, 2026); Traders Union and Yahoo Finance (year-end closes). Price: Dec 11, 2026 close; prepared Dec 15, 2026. <b>Not investment advice; for personal research only.</b>
+  </div>
+</div>
+
+<!-- PAGE : SHARE PRICE HISTORY -->
+<div class="page">
+  <div class="sec-head"><div class="sec-num">5</div><div class="sec-title">Share Price &mdash; Last 5 Years</div></div>
+  <div class="sec-sub">Safran SA &mdash; EUR share price, Euronext Paris. The stock tripled from the end of 2021 (still in the pandemic recovery) as aftermarket and LEAP volumes rebuilt, with a sharp 10% drop on Oct 23, 2026 followed by a rebound.</div>
+
+  <div class="chart-card">
+    <div class="chart-title">Safran &mdash; Year-End Close (Euronext Paris, EUR)</div>
+    <div class="chart-sub">Year-end closes 2021-2025 (unadjusted for dividends; no stock split in the window) plus the Dec 11, 2026 close. The dashed line is the annualised price CAGR from Dec 31, 2021 to Dec 11, 2026 (about 4.9 years), excluding dividends. Current price matches the cover.</div>
+<svg viewBox="0 0 700 210" xmlns="http://www.w3.org/2000/svg">
+<defs><linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2dd4bf" stop-opacity="0.28"/><stop offset="100%" stop-color="#2dd4bf" stop-opacity="0"/></linearGradient></defs>
+<line x1="46" y1="28.0" x2="680" y2="28.0" stroke="#1a2236" stroke-width="1"/>
+<line x1="46" y1="78.7" x2="680" y2="78.7" stroke="#1a2236" stroke-width="1"/>
+<line x1="46" y1="129.3" x2="680" y2="129.3" stroke="#1a2236" stroke-width="1"/>
+<line x1="46" y1="180.0" x2="680" y2="180.0" stroke="#1a2236" stroke-width="1"/>
+<text x="363" y="20" text-anchor="middle" font-size="10.5" fill="#fbbf24" font-weight="700">5-Yr CAGR (FY21&rarr;Now): +25.1%</text>
+<path d="M 46.0,136.94 L 172.8,133.23 L 299.6,116.22 L 426.4,95.16 L 553.2,61.04 L 680.0,49.84 L 680.0,180.0 L 46.0,180.0 Z" fill="url(#lg)" stroke="none"/>
+<line x1="46.0" y1="136.94" x2="680.0" y2="49.84" stroke="#fbbf24" stroke-width="1.6" stroke-dasharray="5 4"/>
+<path d="M 46.0,136.94 L 172.8,133.23 L 299.6,116.22 L 426.4,95.16 L 553.2,61.04 L 680.0,49.84" fill="none" stroke="#2dd4bf" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="46.0" cy="136.94" r="3" fill="#0e1626" stroke="#2dd4bf" stroke-width="1.6"/>
+<text x="46.0" y="124.94" font-size="10.5" fill="#e2e8f0" text-anchor="middle" font-weight="700">&euro;107.66</text>
+<text x="46.0" y="198.0" font-size="9.5" fill="#7c8aa5" text-anchor="middle">2021</text>
+<circle cx="172.8" cy="133.23" r="3" fill="#0e1626" stroke="#2dd4bf" stroke-width="1.6"/>
+<text x="172.8" y="121.23" font-size="10.5" fill="#e2e8f0" text-anchor="middle" font-weight="700">&euro;116.92</text>
+<text x="172.8" y="198.0" font-size="9.5" fill="#7c8aa5" text-anchor="middle">2022</text>
+<circle cx="299.6" cy="116.22" r="3" fill="#0e1626" stroke="#2dd4bf" stroke-width="1.6"/>
+<text x="299.6" y="104.22" font-size="10.5" fill="#e2e8f0" text-anchor="middle" font-weight="700">&euro;159.46</text>
+<text x="299.6" y="198.0" font-size="9.5" fill="#7c8aa5" text-anchor="middle">2023</text>
+<circle cx="426.4" cy="95.16" r="3" fill="#0e1626" stroke="#2dd4bf" stroke-width="1.6"/>
+<text x="426.4" y="83.16" font-size="10.5" fill="#e2e8f0" text-anchor="middle" font-weight="700">&euro;212.10</text>
+<text x="426.4" y="198.0" font-size="9.5" fill="#7c8aa5" text-anchor="middle">2024</text>
+<circle cx="553.2" cy="61.04" r="3" fill="#0e1626" stroke="#2dd4bf" stroke-width="1.6"/>
+<text x="553.2" y="49.04" font-size="10.5" fill="#e2e8f0" text-anchor="middle" font-weight="700">&euro;297.40</text>
+<text x="553.2" y="198.0" font-size="9.5" fill="#7c8aa5" text-anchor="middle">2025</text>
+<circle cx="680.0" cy="49.84" r="4" fill="#2dd4bf" stroke="#2dd4bf" stroke-width="1.6"/>
+<text x="678.0" y="37.84" font-size="10.5" fill="#e2e8f0" text-anchor="end" font-weight="700">&euro;325.40</text>
+<text x="680.0" y="198.0" font-size="9.5" fill="#7c8aa5" text-anchor="middle">Now</text>
+</svg>
+  </div>
+
+  <div class="footer-note">
+    Year-end closes: 2021 &euro;107.66, 2022 &euro;116.92, 2023 &euro;159.46 (Traders Union; 2022 and 2023 also match Digrin), 2024 &euro;212.10 (Yahoo Finance and Traders Union) and 2025 &euro;297.40 (Yahoo Finance; Traders Union shows &euro;297.70). The 2021 and 2023 closes rest on a single source and should be treated as approximate. The window starts from a pandemic-recovery base, so the CAGR is not a guide to future returns. Not investment advice &mdash; for personal research only.
+  </div>
+</div>
+
+<script src="../assets/live.js" defer></script>
+</body>
+</html>
