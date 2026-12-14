@@ -38,13 +38,13 @@ const COMPANIES = [
   {
     slug: "asml-holding",
     name: "ASML Holding N.V.",
-    ticker: "NASDAQ: ASML (ADR) / AMS: ASML",
+    ticker: "AMS: ASML (also NASDAQ ADR)",
     sector: "Semiconductor Lithography Equipment",
     industry: "Semiconductors",
     subIndustry: "Semiconductor Equipment",
     tags: ["Near-Monopoly", "Geopolitically Critical"],
     dateFeatured: "2026-08-12",
-    price: "$1,495.16",
+    price: "€1,338.80",
     score: "11 / 14",
     martinero: 81,                    // Martinero Index (weighted 1-100 score, see About)
     momentum: { status: "accelerating", recent: 15.6, prior: 2.6 },  // revenue growth, most recent FY vs prior FY (non-scored)
