@@ -3960,7 +3960,7 @@ const COMPANIES = [
     sector: "Healthcare",
     industry: "Medical Devices & Services",
     subIndustry: "Organ Transplant Perfusion & Logistics",
-    tags: ["Organ transplant", "Medical devices", "Logistics/aviation", "Founder-led", "Convertible debt", "Tenbagger test"],
+    tags: ["Organ transplant", "Medical devices", "Logistics/aviation", "Founder-led", "Convertible debt"],
     dateFeatured: "2026-11-25",
     price: "$93.42",
     score: "4 / 14",
@@ -4077,6 +4077,24 @@ const COMPANIES = [
     quarterYoY: { period: "Q3 2026", growth: 27.1 },
     blurb: "Bank core-processing, payments and capital-markets technology provider that sold 55% of Worldpay in 2024 and closed the $13.5B Total Issuing Solutions (ex-TSYS issuer) purchase and the sale of its remaining 45% Worldpay stake on Jan 9, 2026. Q3 2026 revenue rose 27% reported but only 3.7% pro forma, and FIS cut 2026 guidance on Nov 4; the shares fell 24% that day and now trade near 4x adjusted earnings with net debt of 3.7x EBITDA and a 7.7% dividend yield.",
     file: "companies/fis.html"
+  },
+
+  {
+    slug: "sony",
+    name: "Sony Group Corporation",
+    ticker: "TSE: 6758 · NYSE ADR: SONY",
+    sector: "Entertainment, Gaming, Music & Image Sensors",
+    industry: "Consumer Discretionary",
+    subIndustry: "Diversified Entertainment & Electronics",
+    tags: [],
+    dateFeatured: "2026-12-14",
+    price: "¥4,091",
+    score: "8 / 14",
+    martinero: 64,
+    momentum: { status: "decelerating", recent: 3.7, prior: 6.9 },
+    quarterYoY: { period: "Q2 FY2026", growth: 10.3 },
+    blurb: "Diversified entertainment and technology group (PlayStation, Music, Pictures, consumer electronics, image sensors); Financial Services was spun off in Oct 2025, so figures are on a continuing-operations basis. Q2 FY2026 sales rose 10% (about 4% at constant currency) and operating income 45% to ¥622B, and FY2026 guidance was raised to ¥1.87T of operating income. Strong FCF conversion, about zero net debt and a shrinking share count, offset by 10% revenue and 8% EBIT CAGRs, an 11.6% margin, a 6% P/E premium to its own history and no insider stake.",
+    file: "companies/sony.html"
   },
 
   // Add the next company below this line, as a new {...} block ⬇
