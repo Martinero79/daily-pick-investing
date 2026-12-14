@@ -4097,6 +4097,60 @@ const COMPANIES = [
     file: "companies/sony.html"
   },
 
+  {
+    slug: "safran",
+    name: "Safran SA",
+    ticker: "Euronext Paris: SAF",
+    sector: "Industrials",
+    industry: "Industrials",
+    subIndustry: "Aerospace Engines & Equipment",
+    tags: ["Aerospace", "Aero Engines", "Aftermarket Services", "CFM JV", "Buybacks"],
+    dateFeatured: "2026-12-15",
+    price: "€325.40",
+    score: "12 / 14",
+    martinero: 84,
+    momentum: { status: "decelerating", recent: 14.7, prior: 17.8 },
+    quarterYoY: { period: "Q3 2026", growth: 14.7 },
+    blurb: "French aerospace and defence group behind the CFM LEAP engine (50/50 with GE), plus landing gear, nacelles, electrical systems, cabin interiors and defence electronics. Q3 2026 adjusted revenue rose 14.7% to €9.0B, and 2026 guidance was raised in July to €6.4-6.5B recurring operating income and €4.7-4.9B free cash flow. It has net cash, a €5B buyback running and a pending ~€3.65B THEON defence-optronics acquisition.",
+    file: "companies/safran.html"
+  },
+
+  {
+    slug: "boeing",
+    name: "The Boeing Company",
+    ticker: "NYSE: BA",
+    sector: "Industrials",
+    industry: "Industrials",
+    subIndustry: "Commercial Aircraft Manufacturing",
+    tags: ["Duopoly", "Turnaround", "Defense", "Negative FCF", "Heavy Dilution"],
+    dateFeatured: "2026-12-15",
+    price: "$159.87",
+    score: "3 / 14",
+    martinero: 18,
+    momentum: { status: "accelerating", recent: 34.5, prior: -14.5 },
+    quarterYoY: { period: "Q3 2026", growth: 3.9 },
+    blurb: "One half of the large-jet duopoly with Airbus, with a record $745B backlog including more than 6,300 commercial airplanes. It has had no underlying operating profit in any of the last five fiscal years, and net debt is about $25B. Q3 2026 revenue was $24.2B, Commercial Airplanes lost $697M, free cash flow turned positive at $0.5B, and the shares fell 10.7% on the report.",
+    file: "companies/boeing.html"
+  },
+
+  {
+    slug: "howmet",
+    name: "Howmet Aerospace Inc.",
+    ticker: "NYSE: HWM",
+    sector: "Industrials",
+    industry: "Industrials",
+    subIndustry: "Aerospace Engine Components & Fasteners",
+    tags: ["Aerospace", "Jet Engine Components", "Gas Turbines", "Aftermarket Spares", "Defense", "Buybacks"],
+    dateFeatured: "2026-12-15",
+    price: "$234.27",
+    score: "10 / 14",
+    martinero: 76,
+    momentum: { status: "steady", recent: 11.1, prior: 11.9 },
+    quarterYoY: { period: "Q3 2026", growth: 29.4 },
+    blurb: "Howmet Aerospace makes the turbine blades, vanes and rings inside jet engines and industrial gas turbines, plus aerospace fasteners, airframe structures and forged truck wheels, and it supplies GE, RTX/Pratt, Safran and Rolls-Royce. FY2025 revenue rose 11.1% to $8.25B at a 25.5% operating margin, and Q3 2026 revenue grew 29% (25% organic) with gas turbines up 45%. FY2026 guidance has been raised three times, to $10.3B of revenue and $5.50 adjusted EPS. At about 46x trailing GAAP earnings the stock trades above its own year-end average.",
+    file: "companies/howmet.html"
+  },
+
   // Add the next company below this line, as a new {...} block ⬇
 
 ];
