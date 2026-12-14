@@ -51,7 +51,7 @@ const COMPANIES = [
     quarterYoY: { period: "Q3 2026", growth: 55.2 },  // latest reported quarter revenue YoY (non-scored, separate from annual trend)
     blurb: "Sole supplier of EUV lithography systems, the chokepoint behind every leading-edge chip. Q3 2026 revenue was a record €11.7B (+55% YoY) at a 57.5% gross margin, and the FY2026 sales guide is €44-45B. It clears margin, ROIC and balance-sheet bars comfortably. After a ~14% pullback since August, trailing P/E (~39x) is only modestly above its own average, so the valuation miss is now narrow; the 5-yr FCF CAGR still misses, a base-effect artifact of FY2021.",
     file: "companies/asml-holding.html",
-    personalNote: "ASML is where my portfolio started, 13 years ago, and it taught me a lesson. It nearly doubled fast, so I sold a chunk around €100 to bank some profit — a mistake in hindsight, given it's now trading above €1,600. ASML holds a near-monopoly on the EUV lithography machines behind every leading-edge chip, which is exactly why the US leans on the EU over what it can export, and to whom. It's one leg of the ASML-TSMC-NVIDIA chain driving the AI buildout — boom or bust, I honestly don't know."
+    personalNote: "ASML is where my portfolio started, 13 years ago, and I still own it. It also taught me a lesson. It nearly doubled fast, so I sold a chunk to bank some profit — a mistake in hindsight, given how far it has run since. For me it has been a tenbagger. ASML holds a near-monopoly on the EUV lithography machines behind every leading-edge chip, which is exactly why the US leans on the EU over what it can export, and to whom. It's one leg of the ASML-TSMC-NVIDIA chain driving the AI buildout — boom or bust, I honestly don't know."
   },
 
   {
