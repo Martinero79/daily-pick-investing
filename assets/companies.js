@@ -4151,6 +4151,60 @@ const COMPANIES = [
     file: "companies/howmet.html"
   },
 
+  {
+    slug: "constellation-energy",
+    name: "Constellation Energy Corporation",
+    ticker: "NASDAQ: CEG",
+    sector: "Nuclear & Independent Power Generation",
+    industry: "Utilities",
+    subIndustry: "Independent Power Producers & Nuclear Generation",
+    tags: ["Nuclear power", "Data-center power", "Calpine acquisition", "Independent power producer", "Utilities"],
+    dateFeatured: "2026-12-16",
+    price: "$235.70",
+    score: "5 / 14",
+    martinero: 54,
+    momentum: { status: "accelerating", recent: 8.3, prior: -5.4 },
+    quarterYoY: { period: "Q3 2026", growth: 45.4 },
+    blurb: "Constellation operates the largest US nuclear fleet and, since the Calpine acquisition closed on Jan 7, 2026, about 55 GW including gas and geothermal, plus a retail supply business. Q3 2026 revenue was $9.55B (+45.4% reported, mostly Calpine) with adjusted EPS of $5.06, and FY2026 guidance was raised to $12.50-12.80. About 8,500 MW of long-term deals were signed in 2026, including Microsoft, Meta, Amazon and Google. All required Calpine divestitures are complete.",
+    file: "companies/constellation-energy.html"
+  },
+
+  {
+    slug: "linde",
+    name: "Linde plc",
+    ticker: "NASDAQ: LIN",
+    sector: "Industrial Gases",
+    industry: "Materials",
+    subIndustry: "Industrial Gases",
+    tags: ["Industrial Gases", "Materials", "Dividend Aristocrat", "Long-term Contracts", "Oligopoly"],
+    dateFeatured: "2026-12-17",
+    price: "$487.88",
+    score: "9 / 14",
+    martinero: 55,
+    momentum: { status: "accelerating", recent: 3.0, prior: 0.5 },
+    quarterYoY: { period: "Q3 2026", growth: 9.2 },
+    blurb: "Linde is the world's largest industrial gases company, supplying oxygen, nitrogen, hydrogen and specialty gases through on-site plants, bulk delivery and cylinders, and building gas plants for third parties. Gross margin rose from 41.7% (FY2022) to 48.8% (FY2025). Q3 2026 sales were a record $9.4B (+9%), but free cash flow has fallen as capex reached about 15% of sales.",
+    file: "companies/linde.html"
+  },
+
+  {
+    slug: "advantest",
+    name: "Advantest Corporation",
+    ticker: "TSE: 6857",
+    sector: "Semiconductor Test Equipment",
+    industry: "Semiconductors",
+    subIndustry: "Semiconductor Test Equipment",
+    tags: ["Semiconductors", "AI", "Japan", "Test Equipment"],
+    dateFeatured: "2026-12-18",
+    price: "¥29,285",
+    score: "12 / 14",
+    martinero: 85,
+    momentum: { status: "decelerating", recent: 44.7, prior: 60.3 },
+    quarterYoY: { period: "Q2 FY2026 (Jul–Sep 2026)", growth: 81.7 },
+    blurb: "Advantest is a Tokyo-based maker of automatic test equipment for semiconductors, including SoC testers for AI and logic chips and memory testers. It reports a 65% share of its market (company figure). Revenue was ¥1,128.6bn in the year to March 2026 (Advantest's FY2025) at a 44.2% operating margin, and the company is in net cash.",
+    file: "companies/advantest.html"
+  },
+
   // Add the next company below this line, as a new {...} block ⬇
 
 ];
