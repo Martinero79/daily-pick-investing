@@ -45,8 +45,8 @@ const COMPANIES = [
     tags: ["Near-Monopoly", "Geopolitically Critical"],
     dateFeatured: "2026-08-12",
     price: "€1,338.80",
-    score: "11 / 14",
-    martinero: 81,                    // Martinero Index (weighted 1-100 score, see About)
+    score: "10 / 14",
+    martinero: 77,                    // Martinero Index (weighted 1-100 score, see About)
     momentum: { status: "accelerating", recent: 15.6, prior: 2.6 },  // revenue growth, most recent FY vs prior FY (non-scored)
     quarterYoY: { period: "Q3 2026", growth: 55.2 },  // latest reported quarter revenue YoY (non-scored, separate from annual trend)
     blurb: "Sole supplier of EUV lithography systems, the chokepoint behind every leading-edge chip. Q3 2026 revenue was a record €11.7B (+55% YoY) at a 57.5% gross margin, and the FY2026 sales guide is €44-45B. It clears margin, ROIC and balance-sheet bars comfortably. After a ~14% pullback since August, trailing P/E (~39x) is only modestly above its own average, so the valuation miss is now narrow; the 5-yr FCF CAGR still misses, a base-effect artifact of FY2021.",
@@ -4203,6 +4203,24 @@ const COMPANIES = [
     quarterYoY: { period: "Q2 FY2026 (Jul–Sep 2026)", growth: 81.7 },
     blurb: "Advantest is a Tokyo-based maker of automatic test equipment for semiconductors, including SoC testers for AI and logic chips and memory testers. It reports a 65% share of its market (company figure). Revenue was ¥1,128.6bn in the year to March 2026 (Advantest's FY2025) at a 44.2% operating margin, and the company is in net cash.",
     file: "companies/advantest.html"
+  },
+
+  {
+    slug: "medtronic",
+    name: "Medtronic plc",
+    ticker: "NYSE: MDT",
+    sector: "Medical Devices",
+    industry: "MedTech",
+    subIndustry: "Medical Devices",
+    tags: ["Medical Devices", "Cardiac Ablation", "Surgical Robotics", "Dividend Growth", "MiniMed Split-off"],
+    dateFeatured: "2026-12-21",
+    price: "$93.21",
+    score: "7 / 14",
+    martinero: 42,
+    momentum: { status: "accelerating", recent: 8.4, prior: 3.6 },
+    quarterYoY: { period: "Q2 FY2027 (Aug-Oct 2026)", growth: 4.5 },
+    blurb: "Medtronic is one of the largest pure-play medical-device makers. It sells cardiovascular (pacemakers, ablation, structural heart), neuroscience (spine, neuromodulation) and medical-surgical products. FY2026 (year to Apr 24, 2026) revenue grew 8.4% to $36.4B, but over FY2022-26 revenue compounded at only 3.5%, EBIT at 1.5% and FCF fell 2.4% a year. The MiniMed diabetes unit was split off on Oct 15, 2026, and the Hugo surgical robot is tracked as a watch item against Intuitive Surgical.",
+    file: "companies/medtronic.html"
   },
 
   // Add the next company below this line, as a new {...} block ⬇
