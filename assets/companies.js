@@ -4223,6 +4223,42 @@ const COMPANIES = [
     file: "companies/medtronic.html"
   },
 
+  {
+    slug: "johnson-johnson",
+    name: "Johnson & Johnson",
+    ticker: "NYSE: JNJ",
+    sector: "Healthcare",
+    industry: "Healthcare",
+    subIndustry: "Diversified Healthcare (Pharma & MedTech)",
+    tags: ["Pharma", "MedTech", "Oncology", "Surgical Robotics", "Dividend Growth", "Orthopaedics Spin-off"],
+    dateFeatured: "2026-12-24",
+    price: "$256.17",
+    score: "6 / 14",
+    martinero: 50,
+    momentum: { status: "steady", recent: 6.1, prior: 4.3 },
+    quarterYoY: { period: "Q3 2026", growth: 5.9 },
+    blurb: "Johnson & Johnson is the world's largest diversified healthcare group, split into Innovative Medicine (64% of sales: oncology, immunology, neuroscience) and MedTech (36%: cardiovascular, surgery, orthopaedics, vision). Q3 2026 sales rose 5.9% to $25.4B at a ~26-28% operating margin, and 2026 guidance was raised. Figures are continuing operations ex-Kenvue, with the DePuy Synthes orthopaedics separation still pending.",
+    file: "companies/johnson-johnson.html"
+  },
+
+  {
+    slug: "vistra",
+    name: "Vistra Corp.",
+    ticker: "NYSE: VST",
+    sector: "Integrated Power Producers & Retail Electricity",
+    industry: "Utilities",
+    subIndustry: "Integrated Power Producers & Retail Electricity",
+    tags: ["Power Generation", "Retail Electricity", "Nuclear", "Natural Gas", "Data Center Power", "Buybacks"],
+    dateFeatured: "2026-12-27",
+    price: "$148.74",
+    score: "5 / 14",
+    martinero: 55,
+    momentum: { status: "decelerating", recent: 3.0, prior: 16.5 },
+    quarterYoY: { period: "Q3 2026", growth: 27.7 },
+    blurb: "Vistra is a Texas-based integrated power company with a large competitive retail electricity business (TXU Energy) and a gas, nuclear, coal, solar and battery fleet across ERCOT and PJM. Q3 2026 revenue rose 27.7% and Ongoing Operations adjusted EBITDA rose about 50% to $2.38B, while GAAP results swing with unrealized hedge gains (+$559m in Q3). Net debt is ~$19B (~2.5x EBITDA) and the Cogentrix gas-plant acquisition closed in October 2026.",
+    file: "companies/vistra.html"
+  },
+
   // Add the next company below this line, as a new {...} block ⬇
 
 ];

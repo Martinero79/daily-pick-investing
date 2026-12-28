@@ -14,8 +14,9 @@ function personalNoteHTML(c) {
   if (!c.personalNote) return "";
   return `
     <div class="personal-note">
-      <div class="kicker">Why I picked this one</div>
+      <div class="kicker">Why I picked this one${c.dateFeatured ? " &middot; written " + fmtDate(c.dateFeatured) : ""}</div>
       <p>${c.personalNote}<span class="signoff">— Maarten</span></p>
+      ${c.noteUpdate ? `<p class="note-update"><b>Update (latest results):</b> ${c.noteUpdate}</p>` : ""}
     </div>`;
 }
 
@@ -175,7 +176,7 @@ function cardHTML(c, opts) {
     ? `<span class="score-chip martinero-chip">Martinero ${c.martinero}/100</span>` : "";
   const liveBlock = opts.live ? liveQuoteHTML(c) : "";
   return `
-    <div class="company-card" data-href="view.html?c=${encodeURIComponent(c.slug)}">
+    <div class="company-card" data-href="${c.file}">
       <div class="card-top">
         <span class="pill">${c.ticker}</span>
         <span class="card-date">${fmtDate(c.dateFeatured)}</span>
@@ -192,7 +193,7 @@ function cardHTML(c, opts) {
           ${momentumChipHTML(c)}
           ${quarterYoYHTML(c)}
         </span>
-        <a class="card-link" href="view.html?c=${encodeURIComponent(c.slug)}">View dashboard →</a>
+        <a class="card-link" href="${c.file}">View dashboard →</a>
       </div>
     </div>`;
 }
@@ -234,7 +235,7 @@ document.addEventListener("DOMContentLoaded", () => {
         <div id="hero-live-note" style="display:none;font-size:11.5px;color:#7c8aa5;margin:4px 0 8px;line-height:1.4;"></div>
         ${(c.momentum || c.quarterYoY) ? `<div style="margin:2px 0 4px 0;display:flex;gap:6px;flex-wrap:wrap;">${momentumChipHTML(c)}${quarterYoYHTML(c)}</div>` : ""}
         ${personalNoteHTML(c)}
-        <a class="btn" href="view.html?c=${encodeURIComponent(c.slug)}">View full dashboard →</a>`;
+        <a class="btn" href="${c.file}">View full dashboard →</a>`;
     }
   }
 
@@ -378,7 +379,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const rows = ranked.map((c, i) => `
         <tr>
           <td class="num">${i + 1}</td>
-          <td><a class="card-link" href="view.html?c=${encodeURIComponent(c.slug)}">${c.name}</a><div class="card-date">${c.ticker}</div></td>
+          <td><a class="card-link" href="${c.file}">${c.name}</a><div class="card-date">${c.ticker}</div></td>
           <td>${c.sector || ""}</td>
           <td class="num">${c.score || ""}</td>
           <td class="num"><span class="score-chip martinero-chip">${c.martinero}/100</span></td>
@@ -419,6 +420,8 @@ document.addEventListener("DOMContentLoaded", () => {
     const titleEl = document.getElementById("view-title");
     const openEl = document.getElementById("open-new-tab");
     if (c) {
+      // Old links: go straight to the static dashboard page (better for search engines and sharing).
+      window.location.replace(c.file);
       document.title = c.name + " — Not Your Financial Advisor";
       if (titleEl) titleEl.textContent = c.name;
       if (openEl) openEl.href = c.file;
