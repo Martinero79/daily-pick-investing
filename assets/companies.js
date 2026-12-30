@@ -81,12 +81,12 @@ const COMPANIES = [
     subIndustry: "Diversified Semiconductors & Infrastructure Software",
     tags: [],
     dateFeatured: "2026-08-14",
-    price: "$416.08",
+    price: "$397.98",
     score: "10 / 14",
-    martinero: 85,                    // Martinero Index (weighted 1-100 score, see About)
-    momentum: { status: "decelerating", recent: 23.9, prior: 44.0 },  // revenue growth, most recent FY vs prior FY (non-scored)
-    quarterYoY: { period: "Q3 FY2026", growth: 86.0 },  // latest reported quarter revenue YoY (non-scored, separate from annual trend)
-    blurb: "Diversified semiconductor and enterprise software conglomerate — custom AI accelerators (ASICs) alongside VMware virtualization. Clears growth, margin, ROIC and balance-sheet bars comfortably; misses are mostly structural, including a concentrated customer base and thin insider ownership.",
+    martinero: 82,                    // Martinero Index (weighted 1-100 score, see About)
+    momentum: { status: "accelerating", recent: 66.7, prior: 23.9 },  // revenue growth, most recent FY vs prior FY (non-scored)
+    quarterYoY: { period: "Q4 FY2026", growth: 96.7 },  // latest reported quarter revenue YoY (non-scored, separate from annual trend)
+    blurb: "Diversified semiconductor and enterprise software conglomerate: custom AI accelerators and networking alongside VMware virtualization. FY2026 revenue rose 67% to $106.5B with a 51.4% operating margin, and Q4 AI semiconductor revenue jumped 245% to $22.3B. It clears the growth, margin, ROIC and balance-sheet bars comfortably; the misses are market concentration, thin insider ownership, a P/E still above its own average and a share count 15% higher since FY2022.",
     file: "companies/broadcom.html"
   },
 
@@ -609,12 +609,12 @@ const COMPANIES = [
     subIndustry: "Cybersecurity",
     tags: ["AI/SaaS"],
     dateFeatured: "2026-08-28",
-    price: "$227.96",
+    price: "$263.13",
     score: "5 / 14",
-    martinero: 56,                    // Martinero Index (weighted 1-100 score, see About)
-    momentum: { status: "decelerating", recent: 21.8, prior: 29.1 },  // revenue growth, most recent FY vs prior FY (non-scored)
-    quarterYoY: { period: "Q2 FY2027", growth: 26.0 },  // latest reported quarter revenue YoY (non-scored, separate from annual trend)
-    blurb: "The fastest, most consistent revenue growth found anywhere on this site — +34.9% CAGR over FY2022-26, never below +21% in any single year — funded almost entirely by strong free cash flow (+29.7% CAGR, 27-32% FCF margin every year) rather than GAAP profit. GAAP operating income has never been positive in five fiscal years due to heavy stock-based compensation, which drags this framework's score down hard: no valid EBIT CAGR to compute, no ROIC reading, and a P/FCF of 145x that's roughly double its own 5-year average after the Aug 27, 2026 earnings-beat pop (+20.5% in one day on record net-new ARR). The 49/100 undersells the underlying business quality — read it alongside the FCF story, not instead of it. Balance sheet carries no net debt and $4.41B in net cash.",
+    martinero: 53,                    // Martinero Index (weighted 1-100 score, see About)
+    momentum: { status: "decelerating", recent: 21.7, prior: 29.4 },  // revenue growth, most recent FY vs prior FY (non-scored)
+    quarterYoY: { period: "Q3 FY2027", growth: 28.3 },  // latest reported quarter revenue YoY (non-scored, separate from annual trend)
+    blurb: "CrowdStrike has grown revenue +34.9% a year over FY2022-26, never below +21% in any year, funded by strong free cash flow (27-32% margin every year) rather than GAAP profit. Q3 FY2027 revenue rose 28.3% with record net new ARR of $419M, GAAP operating income was almost breakeven, and the company agreed to buy Zscaler for about $43.9B in shares. The balance sheet holds $4.54B of net cash, but the stock trades at about 151x trailing free cash flow, roughly double its own 5-year average.",
     file: "companies/crwd.html",
     personalNote: "CrowdStrike is the first name where this framework's limits really showed up. By GAAP the picture looks rough — never once profitable at the operating-income line in five years — but free cash flow tells a completely different story: 27-32% margins every single year, growing almost 30% annually, funding a debt-free balance sheet with $4.4 billion in net cash. That gap is just what a hyper-growth SaaS business with heavy stock-based comp looks like, and I don't think the low binary score here should be read as 'weak company' — it's 'wrong yardstick for this particular shape of business.' What actually gives me pause is entirely about price and timing: the stock popped 20% in a single day right before I built this, on a genuinely excellent quarter, which means today's multiple (145x P/FCF, about double its own history) reflects a lot of very recent enthusiasm. I'd want to see this settle before getting interested at these levels, not because the business is bad, but because I'd rather not pay for a one-day pop."
   },
@@ -647,14 +647,15 @@ const COMPANIES = [
     subIndustry: "Cybersecurity",
     tags: ["AI/SaaS"],
     dateFeatured: "2026-08-29",
-    price: "$192.47",
-    score: "7 / 14",
-    martinero: 63,                    // Martinero Index (weighted 1-100 score, see About)
+    price: "$293.71",
+    score: "6 / 14",
+    martinero: 56,                    // Martinero Index (weighted 1-100 score, see About)
     momentum: { status: "steady", recent: 25.4, prior: 23.3 },  // revenue growth, most recent FY vs prior FY (non-scored)
-    quarterYoY: { period: "Q4 FY2026", growth: 24.9 },  // latest reported quarter revenue YoY (non-scored, separate from annual trend)
-    blurb: "Never GAAP operating-profitable, but the loss has narrowed every year (FY2026 GAAP margin -4.0%, and a record 24% non-GAAP margin in Q4). Q4 FY2026 revenue grew 24.9% to $898M and ARR grew 25% to $3.77B, though management guides FY2027 growth down to about 17%. Founder Jay Chaudhry's family holds about 35%, and the stock is down 39% over 52 weeks, so P/FCF of about 37x sits far below its 5-year average. Capex stepped up to 8% of revenue in FY2026, costing a scorecard point (7/14).",
+    quarterYoY: { period: "Q1 FY2027", growth: 20.5 },  // latest reported quarter revenue YoY (non-scored, separate from annual trend)
+    blurb: "CrowdStrike agreed on 23 November 2026 to acquire Zscaler in an all-stock deal (1.135 CRWD shares per ZS share, about $43.9B enterprise value), expected to close in the second half of CrowdStrike's fiscal 2028, subject to shareholder and regulatory approval. Q1 FY2027 revenue grew 20% to $949M and ARR 21% to $3.88B, with a GAAP operating margin of -3.5%; guidance has been withdrawn. After the jump to $293.71 the stock trades at about 56x free cash flow, in line with its five-year average rather than well below it.",
     file: "companies/zs.html",
-    personalNote: "Zscaler is the one in this batch where the price and the business seem to be telling different stories. The fundamentals are steadily converging on GAAP profitability — five years running of narrowing losses is not a fluke — and free cash flow has been compounding faster than revenue. Meanwhile the stock is down almost a third over the past year. Some of that is a genuine growth deceleration (management itself guided FY2027 ARR growth down to 16-17%), so I don't think it's simply 'the market is wrong.' But a 35% founder stake and a P/FCF multiple sitting at a third of its own five-year average is a combination I don't see very often, and it's enough to put this one on my watchlist for a closer look rather than filing it away next to CrowdStrike."
+    personalNote: "Zscaler is the one in this batch where the price and the business seem to be telling different stories. The fundamentals are steadily converging on GAAP profitability — five years running of narrowing losses is not a fluke — and free cash flow has been compounding faster than revenue. Meanwhile the stock is down almost a third over the past year. Some of that is a genuine growth deceleration (management itself guided FY2027 ARR growth down to 16-17%), so I don't think it's simply 'the market is wrong.' But a 35% founder stake and a P/FCF multiple sitting at a third of its own five-year average is a combination I don't see very often, and it's enough to put this one on my watchlist for a closer look rather than filing it away next to CrowdStrike.",
+    noteUpdate: "On 23 Nov 2026 CrowdStrike agreed to acquire Zscaler in an all-stock deal (1.135 CRWD shares per ZS share), and Zscaler withdrew its guidance. Q1 FY2027 revenue was $949M (+20%) and ARR $3.88B (+21%). At $293.71 the stock trades at about 56x free cash flow, in line with its FY22-26 average, so the valuation gap described above has closed. The Martinero Index is 56."
   },
 
   {
@@ -686,15 +687,15 @@ const COMPANIES = [
     subIndustry: "Data Cloud & Analytics",
     tags: ["AI/SaaS"],
     dateFeatured: "2026-08-29",
-    price: "$254.82",
+    price: "$303.62",
     score: "7 / 14",
-    martinero: 65,
+    martinero: 61,
     momentum: { status: "steady", recent: 28.9, prior: 29.2 },
-    quarterYoY: { period: "Q2 FY2027", growth: 35.1 },
-    blurb: "The lowest binary score in this site's AI/SaaS batch (7/14), driven by the widest GAAP gap of the group: revenue and free cash flow have both compounded at 40%+ annually, but operating margin is still deeply negative (-28.32% in FY2026), though the Q2 FY2027 quarter narrowed to -17.0% as revenue growth re-accelerated to +35% and management raised FY27 product revenue guidance to $6.07B. Private rival Databricks has overtaken Snowflake in ARR and is growing faster, a real reversal from 2023. After a roughly 22% pullback from late August, the stock trades at about 75x P/FCF, mid-range versus its own 59-97x band rather than cheap. Q3 FY2027 results are due 2 Dec.",
+    quarterYoY: { period: "Q3 FY2027", growth: 43.1 },
+    blurb: "Snowflake's growth has accelerated for four straight quarters: Q3 FY2027 revenue rose 43% to $1.74B, product revenue rose 45%, and FY27 product revenue guidance was raised to $6.232B. It is still loss-making on a GAAP basis (-30.6% operating margin in FY2026, narrowing to -12.9% in Q3), insider ownership is just 2.4%, and private rival Databricks overtook it in ARR in early 2026. At $303.62 the stock trades at about 87x free cash flow, in the upper half of its 59-97x year-end range excluding the FY2022 outlier.",
     file: "companies/snow.html",
     personalNote: "Snowflake is the toughest read in this batch for me. The growth numbers are genuinely excellent — 40% revenue CAGR, 86% FCF CAGR — but the GAAP losses aren't shrinking in dollar terms even as the margin percentage improves, and Databricks overtaking it in ARR is the kind of competitive shift I don't want to wave away as noise. I don't think this is a broken business by any means, but between the deepest losses in this batch, the thinnest insider ownership, and a well-funded private competitor now growing faster, this is one I'd want to see the FY2027 numbers on before getting more constructive. The valuation isn't demanding me to rush in either way — it's sitting in the middle of its own recent range, not screaming cheap or expensive.",
-    noteUpdate: "Q2 FY2027 is in: revenue $1.55B (+35%), GAAP operating margin -17.0%, and FY27 product revenue guidance raised to $6.07B. The stock is near $254.82, about 75x free cash flow. Q3 FY2027 results are due on 2 Dec.",
+    noteUpdate: "Q3 FY2027 is in: revenue $1.74B (+43%), GAAP operating margin -12.9%, and FY27 product revenue guidance raised to $6.232B. The stock is near $303.62, about 87x free cash flow. The Martinero Index is 61.",
   },
 
   {
@@ -745,12 +746,12 @@ const COMPANIES = [
     subIndustry: "CRM / Core Enterprise SaaS",
     tags: ["AI/SaaS"],
     dateFeatured: "2026-08-29",
-    price: "$256.00",
+    price: "$156.67",
     score: "10 / 14",
-    martinero: 81,                    // Martinero Index (weighted 1-100 score, see About)
+    martinero: 80,                    // Martinero Index (weighted 1-100 score, see About)
     momentum: { status: "steady", recent: 9.6, prior: 8.7 },  // revenue growth, most recent FY vs prior FY (non-scored)
-    quarterYoY: { period: "Q2 FY2027", growth: 11.0 },  // latest reported quarter revenue YoY (non-scored, separate from annual trend)
-    blurb: "The clearest 'core enterprise OS' name on this site — #1 in global CRM for 13 straight years, roughly 4x the market share of nearest rival Microsoft, and an AI story (Agentforce) that's now showing up as real revenue rather than roadmap talk: $1.5B annualized, up 240% YoY, with agentic workflow actions up 97% quarter-over-quarter. Margins have expanded cleanly and continuously from a 2022 trough of 2.07% to 21.47% today, and free cash flow has grown every single year. What holds the score back: overall revenue growth has structurally decelerated below this framework's 15% bar as the company has scaled past $40B, ROIC still hasn't cleared 15% despite real improvement, and a $25B debt-funded buyback in March 2026 flipped the balance sheet from net cash to a 2.40x leveraged position overnight — a deliberate capital-allocation call under investor pressure, not distress, but worth watching. Trades at 23.7x trailing P/E versus a 76.0x FY22/24-26 average (FY2023 excluded as a near-zero-earnings noise year), a steep discount to its own trading history.",
+    quarterYoY: { period: "Q3 FY2027", growth: 13.4 },  // latest reported quarter revenue YoY (non-scored, separate from annual trend)
+    blurb: "The clearest 'core enterprise OS' name on this site: #1 in global CRM for 13 straight years with roughly 4x the share of its nearest rival, and margins up from 2.07% in FY2022 to 21.47% in FY2026 (before restructuring charges). Q3 FY2027 revenue grew 13.4% to $11.63B (about 8.8% without Informatica), but free cash flow fell 33% and a soft Q4 guide helped push the stock to $156.67, about 42% below its 52-week high. It trades at 14.1x trailing P/E (about 22x excluding investment gains) versus a 76.0x own-history average, with revenue growth, ROIC and 2.67x net debt/EBITDA holding the score back.",
     file: "companies/crm.html",
     personalNote: "Salesforce is the steady, unglamorous complement to the AI story on this site so far — no single quarter of dramatic AI-native growth, just a genuinely dominant, 27-year-old market leader that's finally converting Agentforce into real dollars while margins have marched upward for five straight years without a stumble. What I like: this is about as close to a durable moat as software gets, and the valuation is the cheapest relative to its own history of anything I've covered. What gives me pause: the $25B debt-funded buyback is a real trade-off, not free money, and I want to see net debt actually come back down rather than just admire the buyback math. Growth has also cooled to a level that's healthy for a $200B company but doesn't clear my own bar — that's normal maturation, not a red flag, but it means this is more of a 'compounds steadily while I wait' name than a high-conviction re-rating story."
   },
@@ -933,12 +934,12 @@ const COMPANIES = [
     subIndustry: "Memory Semiconductors (DRAM, NAND & HBM)",
     tags: ["Memory Cycle", "AI Infrastructure"],
     dateFeatured: "2026-08-31",
-    price: "$778.31",
+    price: "$760.19",
     score: "7 / 14",
-    martinero: 54,                    // Martinero Index (weighted 1-100 score, see About)
-    momentum: { status: "decelerating", recent: 49.0, prior: 61.9 },  // revenue growth, most recent FY vs prior FY (non-scored)
-    quarterYoY: { period: "Q4 FY2026", growth: 379.1 },  // latest reported quarter revenue YoY (non-scored, separate from annual trend)
-    blurb: "The US-based leg of the memory trio alongside Samsung and SK hynix. Fiscal 2026 closed with Q4 revenue of $54.2B (+379.1% YoY) at an 80.7% GAAP operating margin, full-year revenue of $133.2B and a net cash position of about $68B. A genuine #2 in HBM (~21% share) with the widest ROIC/WACC spread of the three, but also the weakest FCF conversion (about 59%), 23% capex intensity and no anchor shareholder. The 5-year CAGRs still miss because the FY21-25 window ends before the ramp. At $778 the stock is about 38% below its $1,255 high, and trades at roughly 15x trailing FCF versus a 45x own-history average.",
+    martinero: 56,                    // Martinero Index (weighted 1-100 score, see About)
+    momentum: { status: "accelerating", recent: 256.3, prior: 48.9 },  // revenue growth, most recent FY vs prior FY (non-scored)
+    quarterYoY: { period: "Q1 FY2027", growth: 366.3 },  // latest reported quarter revenue YoY (non-scored, separate from annual trend)
+    blurb: "The US-based leg of the memory trio alongside Samsung and SK hynix. Q1 FY2027 revenue reached $63.6B (+366.3% YoY) at an 82.9% GAAP operating margin, with net cash of about $114B, though sequential growth is slowing and FCF conversion (about 62%) and 21% capex intensity remain the weakest of the three. At $760 the stock is about 39% below its $1,255 high and trades at roughly 9.4x trailing FCF versus a 45x own-history average; the 5-year CAGRs still miss because the FY21-25 window ends before the ramp.",
     file: "companies/micron.html",
     personalNote: "Micron is a useful check on how much a stock chart alone can mislead you. It's up more than SK hynix over the past year, and yet this is clearly the weaker of the two scorecards — 7/13 versus 10/13, Martinero 56 versus 89. None of that is because Micron's business is bad; if anything, the most recent quarter here is the single most explosive number in this whole memory batch, an 80% operating margin on revenue that's up 3.5x year-over-year. The gap comes down to a few specific, real things: Micron is burning more of its cash flow on capex than SK hynix is right now, its market position is a genuine #2 rather than a clear #1, and it doesn't have the kind of anchor shareholder structure that gave Samsung and SK hynix a pass on the insider-ownership criterion — Micron really is just a widely-held public company with no founder backstop. I don't think that makes Micron a worse investment necessarily, but I do think it makes it a more purely momentum-driven one right now, where more of the case rests on the trend continuing rather than on a moat that's already fully priced in. Between the two, if I had to hold only one through a memory-cycle downturn, SK hynix's scorecard gives me more comfort — but Micron is the one I'd watch most closely for a re-rating if that gap closes."
   },
@@ -1171,12 +1172,12 @@ const COMPANIES = [
     subIndustry: "Enterprise Software",
     tags: [],
     dateFeatured: "2026-09-03",
-    price: 125.35,
-    score: "5 / 14",
-    martinero: 53,                    // Martinero Index (weighted 1-100 score, see About)
+    price: "$115.26",
+    score: "4 / 14",
+    martinero: 46,                    // Martinero Index (weighted 1-100 score, see About)
     momentum: { status: "accelerating", recent: 17.35, prior: 8.38 },  // revenue growth, most recent FY vs prior FY (non-scored)
-    quarterYoY: { period: "Q1 FY27", growth: 29.6 },  // latest reported quarter revenue YoY (non-scored, separate from annual trend)
-    blurb: "Long-standing #1 in relational databases now making a massive, largely debt-funded bet on AI cloud infrastructure (OCI) — revenue and margin are both accelerating, but capex ate all of free cash flow and leverage has jumped to 4.45x net debt/EBITDA.",
+    quarterYoY: { period: "Q2 FY27", growth: 37.6 },  // latest reported quarter revenue YoY (non-scored, separate from annual trend)
+    blurb: "Long-standing #1 in relational databases now making a massive bet on AI cloud infrastructure (OCI). Q2 FY2027 revenue rose 38% and OCI grew 146% to $10.0B, but free cash flow was -$24.4B in the quarter, net debt/EBITDA is 3.86x and new share issues are diluting holders. The stock is down about 49% from its FY2026 fiscal year-end close and trades well below its own average P/E.",
     file: "companies/oracle.html"
   },
 
@@ -1207,12 +1208,12 @@ const COMPANIES = [
     subIndustry: "Creative, Document & Digital Experience Software",
     tags: ["AI/SaaS"],
     dateFeatured: "2026-09-04",
-    price: "$285.75",
+    price: "$205.01",
     score: "9 / 14",
-    martinero: 75,                    // Martinero Index (weighted 1-100 score, see About)
-    momentum: { status: "steady", recent: 10.53, prior: 10.80 },  // revenue growth, most recent FY vs prior FY (non-scored)
-    quarterYoY: { period: "Q3 FY2026", growth: 13.0 },  // latest reported quarter revenue YoY (non-scored, separate from annual trend)
-    blurb: "Adobe is the long-standing #1 in professional creative software (Photoshop/Illustrator/Premiere via Creative Cloud, an estimated 58-70% category share) and effectively invented and still leads document software (Acrobat/PDF) — margins are excellent and stable (36.63% operating margin FY2025, gross margin actually up 1.57pp over three years), FCF conversion runs above 100% of EBIT, the balance sheet is essentially net cash, and buybacks have cut share count every year since FY2021. But 5-year revenue, EBIT and FCF CAGRs all miss this framework's 15% growth bar, insider ownership is genuinely low at just 0.19%, and the stock is down roughly 54% from its FY2023 high on real fears that generative-AI tools erode the Creative Cloud moat — fears underscored by Adobe's own blocked $20B bid for Figma, terminated in December 2023 after regulators balked.",
+    martinero: 77,                    // Martinero Index (weighted 1-100 score, see About)
+    momentum: { status: "steady", recent: 12.09, prior: 10.53 },  // revenue growth, most recent FY vs prior FY (non-scored)
+    quarterYoY: { period: "Q4 FY2026", growth: 10.8 },  // latest reported quarter revenue YoY (non-scored, separate from annual trend)
+    blurb: "Adobe is the long-standing #1 in professional creative software and still leads document software (Acrobat/PDF). FY2026 was a record year, with revenue up 12% to $26.6B, a 35.4% operating margin and free cash flow above EBIT, while buybacks cut diluted shares 15% since FY2022. But growth still misses the 15% bar, FY2027 guidance implies only about 5% revenue growth and 3% ARR growth, insiders own just 0.14%, and the stock is down about 67% from its FY2023 close on generative-AI fears.",
     file: "companies/adobe.html"
   },
 
@@ -1568,12 +1569,12 @@ const COMPANIES = [
     subIndustry: "Wholesale Clubs & E-Commerce",
     tags: [],
     dateFeatured: "2026-09-10",
-    price: "$1,053.56",
-    score: "7 / 14",
-    martinero: 65,                    // Martinero Index (weighted 1-100 score, see About)
-    momentum: { status: "accelerating", recent: 8.17, prior: 5.02 },  // revenue growth, most recent FY vs prior FY (non-scored)
-    quarterYoY: { period: "Q4 FY2026", growth: 11.2 },  // latest reported quarter revenue YoY (non-scored, separate from annual trend)
-    blurb: "The standing counterexample to Walmart's thin-merchandise-margin model: Costco prices goods near cost to drive membership renewals, and its real profit engine is a separate, near-100%-margin membership-fee line (about 51% of FY2025 operating income from 1.9% of revenue). Q4 FY2026 net sales rose 11.2% to $93.9B and FY2026 net sales reached $297.2B. ROIC of 38.44% clears WACC and the balance sheet carries net cash. But the stock has never been cheap (~50.8x trailing P/E), and five-year revenue/EBIT/FCF CAGRs all miss this framework's 15% bars.",
+    price: "$1,056.83",
+    score: "9 / 14",
+    martinero: 64,                    // Martinero Index (weighted 1-100 score, see About)
+    momentum: { status: "accelerating", recent: 10.1, prior: 8.2 },  // revenue growth, most recent FY vs prior FY (non-scored)
+    quarterYoY: { period: "Q1 FY2027", growth: 12.7 },  // latest reported quarter revenue YoY (non-scored, separate from annual trend)
+    blurb: "The standing counterexample to Walmart's thin-merchandise-margin model: Costco prices goods near cost to drive membership renewals, and membership fees (1.9% of FY2026 revenue) equal about 51% of operating income. Q1 FY2027 net sales rose 12.7% to $74.4B and FY2026 revenue grew 10.1% to $303.2B. FY2026 ROIC of 35.75% clears WACC and there is still net cash after a $13.3B special dividend, but at ~48.2x trailing earnings the stock sits slightly above its own rich five-year average.",
     file: "companies/costco.html"
   },
 
@@ -2200,12 +2201,12 @@ const COMPANIES = [
     subIndustry: "Agricultural & Farm Machinery",
     tags: ["Cyclical", "Precision Ag", "Caterpillar Peer"],
     dateFeatured: "2026-09-29",
-    price: "$689.59",
+    price: "$636.11",
     score: "6 / 14",
-    martinero: 45,
-    momentum: { status: "accelerating", recent: -11.7, prior: -15.6 },
-    quarterYoY: { period: "Q3 FY2026", growth: 4.9 },
-    blurb: "The world's #1 agricultural equipment maker, with an almost debt-free equipment business and ROIC well above its cost of capital, but growth and margins are still near the cycle trough. At 38x trailing earnings against a 17x five-year average, the stock has already priced in the 2027 recovery.",
+    martinero: 42,
+    momentum: { status: "accelerating", recent: 4.4, prior: -11.7 },
+    quarterYoY: { period: "Q4 FY2026", growth: -2.3 },
+    blurb: "The world's #1 agricultural equipment maker, with a lightly indebted equipment business (~0.6x net debt/EBITDA) and a diluted share count down ~12% since FY2022. FY2026 revenue rose 4.4% to $47.7B, but large-ag sales fell 9%, the equipment margin slipped to 12.2% and net income was $4.86B. FY2027 guidance is $4.50-5.25B, and the shares trade at ~35x trailing earnings against a 21x fiscal-year-end average.",
     file: "companies/deere.html"
   },
 
@@ -2236,12 +2237,12 @@ const COMPANIES = [
     subIndustry: "Heavy Trucks & Construction Equipment",
     tags: ["Nordic", "Dividend Payer", "Caterpillar Peer"],
     dateFeatured: "2026-09-29",
-    price: "SEK 321.20",
+    price: "SEK 353.60",
     score: "5 / 14",
-    martinero: 49,
+    martinero: 50,
     momentum: { status: "decelerating", recent: -9.0, prior: -4.7 },
-    quarterYoY: { period: "Q3 2026", growth: 7.9 },
-    blurb: "Trucks-heavy Nordic cyclical (Volvo CE is a Caterpillar rival): net-cash industrial core, Industrivärden-anchored register, ~4% variable dividend. Sales are off the 2023 peak, but Q2 2026 truck orders rose 33%.",
+    quarterYoY: { period: "Q3 2026", growth: 8.0 },
+    blurb: "Trucks-heavy Nordic cyclical (Volvo CE is a Caterpillar rival) with a net-cash industrial core, an Industrivärden-anchored register and a variable dividend (~3.7% yield). Q3 2026 sales rose 8% to SEK 119.5bn, the adjusted margin reached 12.3% (helped by US tariff refunds) and truck orders rose 26%. The shares trade about 44% above their own five-year average P/E.",
     file: "companies/volvo-group.html"
   },
 
@@ -2399,12 +2400,12 @@ const COMPANIES = [
     subIndustry: "Consumer Electronics & Smart EVs",
     tags: ["Autos", "China", "Founder-Controlled"],
     dateFeatured: "2026-10-06",
-    price: "HK$23.88",
-    score: "7 / 14",
-    martinero: 62,
+    price: "HK$24.12",
+    score: "6 / 14",
+    martinero: 57,
     momentum: { status: "decelerating", recent: 24.97, prior: 35.04 },
-    quarterYoY: { period: "Q2 2026", growth: -6.1 },
-    blurb: "Xiaomi is a Beijing-based smartphone, consumer-IoT and internet-services group that launched an EV business in 2024 (SU7, YU7). FY2025 revenue was RMB 457.3B (+25.0% YoY) at a 22.3% gross margin and 7.1% standardised EBIT margin, with a net cash position. Q2 2026 revenue fell 6.1% YoY as memory-cost pressure hit smartphone margins and the EV segment returned to a loss.",
+    quarterYoY: { period: "Q3 2026", growth: -5.2 },
+    blurb: "Xiaomi is a Beijing-based smartphone, consumer-IoT and internet-services group that launched an EV business in 2024 (SU7, YU7, and SkyNomad SUVs in 2026). FY2025 revenue was RMB 457.3B (+25.0% YoY) at a 22.3% gross margin and 7.1% standardised EBIT margin, with a net cash position. Q3 2026 revenue fell 5.2% YoY and adjusted net profit fell 56.8% as memory costs hit smartphones and the EV segment lost RMB 3.4B, leaving ROIC below the cost of capital.",
     file: "companies/xiaomi.html"
   },
   {
@@ -2433,12 +2434,12 @@ const COMPANIES = [
     subIndustry: "Mass-Market Automakers",
     tags: ["Autos", "South Korea", "Captive Finance"],
     dateFeatured: "2026-10-06",
-    price: "₩295,500",
+    price: "₩318,000",
     score: "3 / 14",
     martinero: 31,
     momentum: { status: "steady", recent: 6.3, prior: 7.7 },
     quarterYoY: { period: "Q3 2026", growth: -3.4 },
-    blurb: "South Korea's largest carmaker (Hyundai and Genesis brands, 4.14M vehicles in 2025), with a captive finance arm and a roughly one-third stake in Kia. Q3 2026 revenue fell 3.4% to ₩45.1T on strike-hit volume (-11.3%), while operating profit rose 5.5% to ₩2.68T (5.9% margin) off a tariff-depressed base. Management cut FY2026 guidance to a 5.5-6.5% margin and 4.0M units and held the ₩2,500 quarterly dividend. The shares are about 62% below their 2026 high and trade at roughly 1.8x their own five-year average trailing P/E.",
+    blurb: "South Korea's largest carmaker (Hyundai and Genesis brands, 4.14M vehicles in 2025), with a captive finance arm and a roughly one-third stake in Kia. Q3 2026 revenue fell 3.4% to ₩45.1T on strike-hit volume (-11.3%), while operating profit rose 5.5% to ₩2.68T (5.9% margin) off a tariff-depressed base, and FY2026 guidance was cut to a 5.5-6.5% margin and 4.0M units. The shares are about 59% below their 2026 high and trade at 13.7x trailing earnings, or about 11.0x (1.8x their five-year average) on a like-for-like basis.",
     file: "companies/hyundai-motor.html"
   },
   {
@@ -2450,12 +2451,12 @@ const COMPANIES = [
     subIndustry: "Mass-Market Automakers",
     tags: ["Autos", "Family-Controlled", "Cyclical"],
     dateFeatured: "2026-10-06",
-    price: "$12.15",
+    price: "$12.75",
     score: "6 / 14",
-    martinero: 36,
+    martinero: 37,
     momentum: { status: "decelerating", recent: 1.2, prior: 5.0 },
     quarterYoY: { period: "Q3 2026", growth: -2.0 },
-    blurb: "Ford Motor Company is a Dearborn-based automaker selling Ford and Lincoln trucks, SUVs and vans through Ford Blue, Ford Pro and Model e, plus the Ford Credit captive lender. FY2025 revenue was a record $187.3B (+1.2%), but Company-adjusted EBIT was $6.8B (3.6% margin) and Company-adjusted FCF was $3.5B. Q2 2026 revenue fell 3.8% YoY.",
+    blurb: "Ford Motor Company is a Dearborn-based automaker selling Ford and Lincoln trucks, SUVs and vans through Ford Blue, Ford Pro and Model e, plus the Ford Credit captive lender. FY2025 revenue was a record $187.3B (+1.2%), but Company-adjusted EBIT was $6.8B (3.6% margin) and Company-adjusted FCF was $3.5B. Q3 2026 revenue fell 2.0% YoY to $49.5B while adjusted EBIT rose 3% to $2.7B, and full-year adjusted EBIT guidance was narrowed to $10.5-11B.",
     file: "companies/ford.html"
   },
   {
@@ -2467,12 +2468,12 @@ const COMPANIES = [
     subIndustry: "Luxury Sports Cars",
     tags: ["Autos", "Luxury", "Controlled Company"],
     dateFeatured: "2026-10-06",
-    price: "€41.60",
+    price: "€47.52",
     score: "5 / 14",
     martinero: 34,
     momentum: { status: "decelerating", recent: -9.5, prior: -1.1 },
-    quarterYoY: { period: "9M 2026", growth: -5.9 },
-    blurb: "Dr. Ing. h.c. F. Porsche AG is the Stuttgart sports-car maker (911, Cayenne, Macan, Taycan) and a Volkswagen Group company, listed in September 2022 with VW and Porsche SE holding all the voting shares. FY2025 revenue fell 9.5% to €36.3B and operating profit fell to €0.4B (1.1% margin) after about €3.9B of realignment, battery and US-tariff charges. In the first nine months of 2026 revenue fell 5.9% to €25.3B while operating profit recovered to €1.74B (6.9% margin) and deliveries fell 16%; FY2026 guidance was confirmed. Automotive net liquidity is €8.2B.",
+    quarterYoY: { period: "Q3 2026", growth: -7.5 },
+    blurb: "Dr. Ing. h.c. F. Porsche AG is the Stuttgart sports-car maker (911, Cayenne, Macan, Taycan) and a Volkswagen Group company, listed in September 2022 with VW and Porsche SE holding all the voting shares. In the first nine months of 2026 revenue fell 5.9% to €25.3B while operating profit recovered to €1.74B (6.9% margin) from €0.04B, but Q3 slipped to a 4.8% margin on 7.5% lower revenue. FY2026 guidance was confirmed and automotive net liquidity is €8.2B.",
     file: "companies/porsche-ag.html"
   },
   {
@@ -2518,12 +2519,12 @@ const COMPANIES = [
     subIndustry: "Mass-Market Automakers",
     tags: ["Autos", "Germany", "Restructuring"],
     dateFeatured: "2026-10-06",
-    price: "€68.54",
+    price: "€69.58",
     score: "6 / 14",
-    martinero: 38,
+    martinero: 37,
     momentum: { status: "steady", recent: -0.8, prior: 0.7 },
     quarterYoY: { period: "Q3 2026", growth: -6.3 },
-    blurb: "Volkswagen Group is the world's second-largest carmaker by volume, with Volkswagen, Audi, Porsche, Skoda, SEAT/Cupra, Traton and a large captive finance arm. FY2025 revenue was €321.9B with a 2.8% operating margin, and Automotive net liquidity was €34.5B. On Sep 18, 2026 the group cut 2026 guidance to an operating margin of up to 1%, citing ~€10B of one-offs including a ~€6B Porsche write-down.",
+    blurb: "Volkswagen Group is the world's second-largest carmaker by volume, with Volkswagen, Audi, Porsche, Skoda, SEAT/Cupra, Traton and a large captive finance arm. Q3 2026 revenue fell 6.3% to €75.3B and the operating result was a €5.9B loss after €7.8B of special items, mainly a €6.4B Porsche goodwill write-down; the nine-month margin before special items was 3.8%. 2026 guidance is an operating margin of up to 1%, and Automotive net liquidity is €33.0B.",
     file: "companies/volkswagen.html"
   },
   {
@@ -2552,12 +2553,12 @@ const COMPANIES = [
     subIndustry: "Mass-Market Automakers",
     tags: ["Autos", "South Korea", "Net Cash"],
     dateFeatured: "2026-10-06",
-    price: "₩112,600",
+    price: "₩109,100",
     score: "6 / 14",
     martinero: 50,
     momentum: { status: "steady", recent: 6.2, prior: 7.7 },
     quarterYoY: { period: "Q3 2026", growth: 10.1 },
-    blurb: "Kia is the Seoul-listed carmaker about 35% owned by Hyundai Motor, selling roughly 3 million vehicles a year with a growing hybrid and EV mix. Revenue is at a record (Q2 2026 +12.6% YoY), but FY2025 operating margin fell to 8.0% from 11.8% on US tariffs and higher incentives. It holds net cash of about ₩21T, roughly half its market cap.",
+    blurb: "Kia is the Seoul-listed carmaker about 35% owned by Hyundai Motor, selling roughly 3 million vehicles a year with a growing hybrid and EV mix. Q3 2026 revenue rose 10.1% to ₩31.6T and operating profit 24.3% to ₩1.82T (5.8% margin), but only because US tariff costs fell; profit was down 30.8% on Q2 and management said 2026 profitability will miss its target. It holds net cash of about ₩19.5T, roughly 46% of its market cap.",
     file: "companies/kia.html"
   },
   {
@@ -2603,12 +2604,12 @@ const COMPANIES = [
     subIndustry: "Electric Vehicles",
     tags: ["Autos", "Loss-Making", "Recent IPO"],
     dateFeatured: "2026-10-06",
-    price: "$14.60",
-    score: "2 / 14",
-    martinero: 20,
+    price: "$12.80",
+    score: "3 / 14",
+    martinero: 26,
     momentum: { status: "decelerating", recent: 8.4, prior: 12.1 },
     quarterYoY: { period: "Q3 2026", growth: 38.3 },
-    blurb: "Loss-making US EV maker (R1 pickup/SUV, Amazon van, new R2 SUV) with a Volkswagen joint venture. Gross margin has risen from -188% to +2.7% in three years and Q3 2026 deliveries hit a record 19,248, but the operating margin is still -67%, free cash flow is -$3.5B a year, and the share count is up about 61% since the 2021 IPO. Only revenue CAGR (a tiny-base effect) and gross-margin improvement pass; EBIT, FCF, ROIC, leverage, capex and dilution all score zero.",
+    blurb: "Loss-making US EV maker (R1 pickup/SUV, Amazon van, new R2 SUV) with a Volkswagen joint venture. Q3 2026 revenue rose 38% to a record $2.16B on record deliveries of 19,248, but the TTM operating margin is still -53%, TTM free cash flow is -$4.2B, and the share count is up about 62% since the 2021 IPO. Only revenue CAGR (a tiny-base effect), gross-margin improvement and a sliver of net cash ($71M) pass; EBIT, FCF, ROIC, capex and dilution all score zero.",
     file: "companies/rivian.html"
   },
 
@@ -2621,12 +2622,12 @@ const COMPANIES = [
     subIndustry: "Digital Banking",
     tags: ["FinTech", "Digital Bank", "Emerging Markets"],
     dateFeatured: "2026-10-05",
-    price: "$12.66",
+    price: "$13.23",
     score: "10 / 14",
     martinero: 91,
     momentum: { status: "decelerating", recent: 26.8, prior: 48.7 },
-    quarterYoY: { period: "Q3 2026", growth: 45.0 },
-    blurb: "Latin America's largest digital bank, with 139M customers across Brazil, Mexico and Colombia. Net income topped $1B in a single quarter, ROE is 33%, and the stock trades near 17x trailing earnings. Credit risk on an unsecured loan book and the cash-flow checklist items that don't fit a bank are the main caveats.",
+    quarterYoY: { period: "Q3 2026", growth: 34.4 },
+    blurb: "Latin America's largest digital bank, with 143M customers across Brazil, Mexico and Colombia and a new US launch. Q3 2026 net income was a record $1.09B with ROE at 32%, revenue growth slowed to 34%, and the stock trades near 17x trailing earnings. Rising 90+ day delinquencies (7.3%), Brazil political risk and the cash-flow checklist items that don't fit a bank are the main caveats.",
     file: "companies/nu-holdings.html"
   },
 
@@ -2639,12 +2640,12 @@ const COMPANIES = [
     subIndustry: "Restaurant POS & Payments Platform",
     tags: ["FinTech", "Restaurant Tech"],
     dateFeatured: "2026-10-05",
-    price: "$28.99",
+    price: "$33.68",
     score: "9 / 14",
-    martinero: 74,
+    martinero: 75,
     momentum: { status: "decelerating", recent: 24.05, prior: 28.33 },
     quarterYoY: { period: "Q3 2026", growth: 21.3 },
-    blurb: "Restaurant POS and payments platform that has swung from a $384M operating loss in 2022 to $305M profit and $608M free cash flow, with $1.7B net cash and ~23% growth. The share price has de-rated about 27% off its high despite raised guidance; GAAP margin is only 5%.",
+    blurb: "Restaurant POS and payments platform that has swung from a $384M operating loss in 2022 to a $305M profit and $608M free cash flow in 2025, with $1.9B net cash. Q3 2026 revenue grew 21.3%, net income rose 61% and FY2026 guidance was raised again. The shares are about 9% below their 52-week high on ~20x forward earnings; GAAP operating margin was only 5% in FY2025 (7.2% TTM).",
     file: "companies/toast.html"
   },
 
@@ -2675,12 +2676,12 @@ const COMPANIES = [
     subIndustry: "Payment Processing",
     tags: ["FinTech", "Turnaround"],
     dateFeatured: "2026-10-05",
-    price: "$52.53",
+    price: "$56.81",
     score: "8 / 14",
-    martinero: 65,
+    martinero: 64,
     momentum: { status: "decelerating", recent: 4.32, prior: 6.8 },
     quarterYoY: { period: "Q3 2026", growth: 2.0 },
-    blurb: "Global digital-payments platform (PayPal, Venmo, Braintree) with 439M accounts, ROIC far above cost of capital, and a share count down 27% since 2021. Growth has stalled at about 4-5%, insiders own almost nothing, and at roughly 10x earnings the stock is also moving on reported, unconfirmed takeover bids.",
+    blurb: "Global digital-payments platform (PayPal, Venmo, Braintree) with 440M accounts, ROIC far above cost of capital, and a share count down 29% since 2021. Q3 2026 revenue grew only 2% and GAAP operating income fell 8% on restructuring charges, though the full-year non-GAAP EPS guide was raised to about $5.60. Insiders own almost nothing, and the stock trades at roughly 11x earnings after a reported Stripe/Advent bid collapsed in August.",
     file: "companies/paypal.html"
   },
 
@@ -2764,12 +2765,12 @@ const COMPANIES = [
     subIndustry: "Enterprise Networking, Servers & AI Infrastructure",
     tags: ["Networking", "Servers", "AI Infrastructure", "Juniper Acquisition"],
     dateFeatured: "2026-10-08",
-    price: "$72.09",
-    score: "1 / 14",
-    martinero: 18,
-    momentum: { status: "accelerating", recent: 13.8, prior: 3.4 },
-    quarterYoY: { period: "Q3 FY2026", growth: 33.7 },
-    blurb: "Hewlett Packard Enterprise sells AI and enterprise servers, storage and a financing arm. Since buying Juniper Networks (closed July 2025) it also runs a large networking business. FY2021-25 revenue grew only about 5% a year and FY2025 was a Juniper-distorted trough. The July 2026 quarter showed revenue up 34%, and the stock trades near a record at about 37x trailing earnings.",
+    price: "$50.92",
+    score: "7 / 14",
+    martinero: 57,
+    momentum: { status: "accelerating", recent: 36.3, prior: 13.8 },
+    quarterYoY: { period: "Q4 FY2026", growth: 50.3 },
+    blurb: "Hewlett Packard Enterprise sells AI and enterprise servers and storage, runs a financing arm and, since buying Juniper Networks (closed July 2025), a large networking business. FY2026 revenue rose 36% to a record $46.7B, or 23% with Juniper counted in both years, and non-GAAP EPS doubled to $3.97. The stock is about 31% below its October high at roughly 17x trailing GAAP earnings, with gross margin expected to ease as AI-server volumes grow.",
     file: "companies/hewlett-packard-enterprise.html"
   },
   {
@@ -2816,12 +2817,12 @@ const COMPANIES = [
     subIndustry: "Premium Baijiu (Chinese Liquor)",
     tags: ["Baijiu", "Luxury & Scarcity", "State-Controlled", "China Consumer", "Dividend Payer"],
     dateFeatured: "2026-10-09",
-    price: "¥1,255.79",
+    price: "¥1,532.00",
     score: "10 / 14",
-    martinero: 74,
+    martinero: 73,
     momentum: { status: "decelerating", recent: -1.2, prior: 15.7 },
     quarterYoY: { period: "Q3 2026", growth: 3.1 },
-    blurb: "Kweichow Moutai makes Feitian Moutai, China's most prestigious premium baijiu (liquor), and earns a roughly 66% operating margin with almost no debt. FY2025 brought its first annual decline in revenue (¥168.8B, -1.2%) and net profit (-4.5%), and H1 2026 profit fell another 2.0%. The state (Guizhou SASAC) holds a controlling stake of about 54%, and foreign investors reach the shares through Stock Connect or A-share ETFs.",
+    blurb: "Kweichow Moutai makes Feitian Moutai, China's most prestigious premium baijiu (liquor), and earns a roughly 66% operating margin with almost no debt. FY2025 brought its first annual decline in revenue (¥168.8B, -1.2%) and net profit (-4.5%); Q3 2026 returned to modest growth (revenue +3.1%, net profit +3.8%), leaving nine-month profit down 0.25%. The state (Guizhou SASAC) holds a controlling stake of about 54.5%, and foreign investors reach the shares through Stock Connect or A-share ETFs.",
     file: "companies/kweichow-moutai.html"
   },
   {
@@ -2838,7 +2839,7 @@ const COMPANIES = [
     martinero: 21,
     momentum: { status: "decelerating", recent: -16.1, prior: -10.9 },
     quarterYoY: { period: "Q1 2026", growth: -18.9 },
-    blurb: "Sleep Number made adjustable-firmness smart beds with SleepIQ sleep tracking, sold mostly through about 600 company-owned stores. Sales fell from $2.19B in FY2021 to $1.41B in FY2025, with negative equity and going-concern doubt. The company filed Chapter 11 on 12 June 2026 and was delisted from Nasdaq. Its asset sale to Sleep Country Canada is listed as closed on 31 July 2026, and it says common shares are expected to receive no recovery. No Q2 or Q3 2026 results have been published; Q1 2026 (-18.9% YoY) is the last reported quarter.",
+    blurb: "Sleep Number made adjustable-firmness smart beds with SleepIQ sleep tracking, sold mostly through about 600 company-owned stores. Sales fell from $2.19B in FY2021 to $1.41B in FY2025, and the company filed Chapter 11 on 12 June 2026. The business was sold to Sleep Country Canada for $529.5M in cash on 31 July 2026; the plan of liquidation became effective on 7 December 2026 and the common shares were cancelled without any distribution. Q1 2026 (-18.9% YoY) is the last reported quarter.",
     file: "companies/sleep-number.html"
   },
   {
@@ -2884,12 +2885,12 @@ const COMPANIES = [
     subIndustry: "Health Technology (Imaging, Monitoring & Sleep)",
     tags: ["Turnaround", "Product Recall", "Sleep Apnea", "Medical Devices"],
     dateFeatured: "2026-10-21",
-    price: "€23.08",
-    score: "4 / 14",
-    martinero: 34,
+    price: "€27.32",
+    score: "3 / 14",
+    martinero: 33,
     momentum: { status: "steady", recent: -1.0, prior: -0.8 },
     quarterYoY: { period: "Q3 2026", growth: 2.1 },
-    blurb: "Hospital-technology group that has shed lighting and appliances to become a pure health-technology company, but is still working through the 2021 Respironics sleep and respiratory recall and a 2024 FDA consent decree that bars new US sleep-device sales. The underlying recovery is real (gross margin 40.4% to 45.2%, adjusted EBITA margin 7.4% to 12.3%), yet sales are flat and returns sit below the cost of capital.",
+    blurb: "Hospital-technology group that has shed lighting and appliances to become a pure health-technology company, but is still working through the 2021 Respironics sleep and respiratory recall and a 2024 FDA consent decree that bars new US sleep-device sales. Q3 2026 sales rose 2.1% (3% comparable) and the adjusted EBITA margin reached 13.0%, but a €288M provision for the US Department of Justice settlement cut reported operating income to €165M. Gross margin has recovered from 40.4% to 45.2% in three years, yet annual sales are flat, returns sit below the cost of capital, and at €27.32 the adjusted P/E is slightly above its own five-year average.",
     file: "companies/philips.html"
   },
 
@@ -2974,7 +2975,7 @@ const COMPANIES = [
     price: "€26.84",
     score: "8 / 14",
     martinero: 58,
-    momentum: { status: "accelerating", recent: 1.9, prior: -1.7 },
+    momentum: { status: "accelerating", recent: 1.9, prior: 0.2 },
     quarterYoY: { period: "Q3 2026", growth: 5.6 },
     blurb: "One of Europe's largest retail and wholesale banks, with a 16.3% ROTE in Q3 2026 (FY25: 13.6%), a 13.3% CET1 ratio and capital returns of about 107% of FY25 profit that have cut the share count ~23% since FY21. Q3 net result was €1.85bn (+3.5% YoY, below consensus) on income up 5.6%, and ING announced a further €1.9bn distribution. Income and net result CAGRs of ~5.6% and ~7.3% miss the 15% growth bar, and the stock still trades above its own FY21-FY25 P/E and P/B averages.",
     file: "companies/ing-groep.html"
@@ -3075,10 +3076,10 @@ const COMPANIES = [
     dateFeatured: "2026-10-25",
     price: "$82.39",
     score: "6 / 14",
-    martinero: 49,
+    martinero: 45,
     momentum: { status: "accelerating", recent: 1.7, prior: -0.4 },
     quarterYoY: { period: "Q3 2026", growth: 2.0 },
-    blurb: "Wells Fargo is a top-four U.S. bank (about $2.15tn of assets at FY25) whose growth was limited for years by the Federal Reserve's asset cap, imposed in February 2018 and lifted in June 2025. Revenue grew 1.6% a year over FY21-FY25 while shares fell about 20% through buybacks, and Q3 2026 revenue rose 2.0% YoY with EPS up 13%. The shares trade at about 1.85x tangible book against a five-year average near 1.50x.",
+    blurb: "Wells Fargo is a top-four U.S. bank (about $2.15tn of assets at FY25) whose growth was limited for years by the Federal Reserve's asset cap, imposed in February 2018 and lifted in June 2025. Revenue grew 1.4% a year over FY21-FY25 while shares fell about 20% through buybacks, and Q3 2026 revenue rose 2.0% YoY with EPS up 13%. The shares trade at about 1.85x tangible book against a five-year average near 1.50x.",
     file: "companies/wells-fargo.html"
   },
   {
@@ -3107,12 +3108,12 @@ const COMPANIES = [
     subIndustry: "Diversified Banks",
     tags: ["State-owned", "G-SIB", "China"],
     dateFeatured: "2026-10-25",
-    price: "HK$7.52",
+    price: "HK$8.01",
     score: "5 / 14",
     martinero: 40,
     momentum: { status: "accelerating", recent: 1.9, prior: -2.5 },
-    quarterYoY: { period: "Q3 2026", growth: 8.1 },
-    blurb: "The world's largest bank by total assets (RMB 53.5tn) and China's most profitable, ~66% owned by the state (Central Huijin plus Ministry of Finance). Capital is very strong (CET1 13.2%) and H1 2026 showed an income rebound, but operating income is below FY21, ROE has slid from 12.2% to 9.5%, and the H-share has re-rated from ~2.7x to ~6.4x earnings.",
+    quarterYoY: { period: "Q3 2026", growth: 9.5 },
+    blurb: "The world's largest bank by total assets (RMB 57.8tn at September 2026) and China's most profitable, ~66% owned by the state (Central Huijin plus Ministry of Finance). Q3 2026 operating income rose 9.5% and net profit 10.0%, and capital is very strong (CET1 13.1% before a RMB 100bn share placement completed in December 2026). FY2025 operating income is still below FY21, ROE has slid from 12.2% to 9.5%, and the H-share has re-rated from ~2.7x to ~6.5x earnings.",
     file: "companies/icbc.html"
   },
   {
@@ -3422,12 +3423,12 @@ const COMPANIES = [
     subIndustry: "Veterinary Diagnostics",
     tags: ["Healthcare", "Diagnostics", "Veterinary", "Recurring Revenue", "Buybacks"],
     dateFeatured: "2026-11-01",
-    price: "$551.21",
+    price: "$730.10",
     score: "9 / 14",
-    martinero: 72,
+    martinero: 69,
     momentum: { status: "accelerating", recent: 10.4, prior: 6.5 },
     quarterYoY: { period: "Q3 2026", growth: 9.9 },
-    blurb: "IDEXX is the global leader in companion-animal diagnostics, selling in-clinic analyzers and recurring consumables plus reference-lab services. Q3 2026 revenue rose 9.9% to $1.21B with a 33.1% operating margin and GAAP EPS up 18%, and FY2026 guidance was raised again on Nov 2. The share count has fallen about 9% over five years. At the last verified close ($551.21, Oct 30) the stock traded at about 37x trailing earnings, roughly 0.68x its own five-year average and about 28% below its 52-week high.",
+    blurb: "IDEXX is the global leader in companion-animal diagnostics, selling in-clinic analyzers and recurring consumables plus reference-lab services. Q3 2026 revenue rose 9.9% to $1.21B with a 33.1% operating margin and GAAP EPS up 18%; 2026 revenue and EPS guidance was raised on Nov 2 while the margin guide was trimmed. The shares jumped 21.9% on the results and closed at $730.10 on Dec 28, about 1% below the 52-week high and about 49x trailing earnings, roughly 0.90x their own five-year average.",
     file: "companies/idexx-laboratories.html"
   },
 
@@ -3458,12 +3459,12 @@ const COMPANIES = [
     subIndustry: "Aerospace & Defense Components",
     tags: ["Aerospace", "Defense", "Aftermarket Parts", "Acquisitive Compounder", "Founder-Family Led"],
     dateFeatured: "2026-11-01",
-    price: "$321.36",
-    score: "13 / 14",
-    martinero: 79,
-    momentum: { status: "decelerating", recent: 16.3, prior: 30.0 },
-    quarterYoY: { period: "Q3 FY2026", growth: 23.1 },
-    blurb: "HEICO makes FAA-approved PMA replacement aircraft parts and niche defense, space and electronics products, and is led by the founding Mendelson family. FY2025 revenue grew 16.3% to $4.49B at a 23.0% operating margin, with Q3 FY2026 sales up 23% to a record $1.41B. The stock trades at about 54x trailing GAAP earnings, close to its own five-year average.",
+    price: "$348.14",
+    score: "12 / 14",
+    martinero: 78,
+    momentum: { status: "accelerating", recent: 21.0, prior: 16.3 },
+    quarterYoY: { period: "Q4 FY2026", growth: 20.7 },
+    blurb: "HEICO makes FAA-approved PMA replacement aircraft parts and niche defense, space and electronics products, and is led by the Mendelson family. FY2026 revenue grew 21.0% to $5.43B at a 24.7% operating margin, with record Q4 sales of $1.46B (+21%) and full-year EPS up 32% to $6.45. The stock trades at about 54x trailing GAAP earnings, below its own five-year average of about 60x but still a very high multiple.",
     file: "companies/heico.html"
   },
 
@@ -3566,12 +3567,12 @@ const COMPANIES = [
     subIndustry: "Online vehicle auctions (salvage and used vehicles)",
     tags: ["Industrials", "Marketplaces", "Net cash", "Duopoly", "De-rated"],
     dateFeatured: "2026-11-01",
-    price: "$30.13",
+    price: "$34.09",
     score: "9 / 14",
-    martinero: 71,
+    martinero: 70,
     momentum: { status: "decelerating", recent: 0.4, prior: 9.7 },
-    quarterYoY: { period: "Q4 FY2026 (Jul 2026)", growth: 2.4 },
-    blurb: "Copart runs online auctions for salvage and used vehicles and is one of the two dominant U.S. platforms alongside IAA. FY2026 (July year-end) revenue grew only 0.4% to $4.67B, EBIT fell 2.6% (margin 35.4%) and the company holds $4.4B of net cash. The ACV Auctions deal (~$1.9B, closed Oct 15, 2026) is not yet in the numbers, and the shares trade at ~19x trailing earnings against a five-year average of ~29x.",
+    quarterYoY: { period: "Q1 FY2027 (Oct 2026)", growth: 4.8 },
+    blurb: "Copart runs online auctions for salvage and used vehicles and is one of the two dominant U.S. platforms alongside IAA. Q1 FY2027 revenue rose 4.8% to $1.21B (about 2% without ACV Auctions, bought in October 2026 for ~$1.85B), but operating income fell 15% and the 30.1% margin was the lowest in eight quarters. Net cash halved to $2.1B after the deal and buybacks, and the shares trade at ~23x trailing earnings against a five-year average of ~29x.",
     file: "companies/copart.html"
   },
 
@@ -3638,12 +3639,12 @@ const COMPANIES = [
     subIndustry: "Life Sciences Software",
     tags: ["Software", "Healthcare", "Cloud", "Net Cash"],
     dateFeatured: "2026-11-10",
-    price: "$306.40",
+    price: "$277.20",
     score: "13 / 14",
-    martinero: 84,
+    martinero: 85,
     momentum: { status: "steady", recent: 16.3, prior: 16.2 },
-    quarterYoY: { period: "Q2 FY2027 (Jul 2026)", growth: 17.6 },
-    blurb: "Veeva Systems sells cloud applications, data and AI agents to the global life sciences industry, led by Vault CRM and its R&D and Quality suites. Revenue was $3.20B in FY2026 (+16.3%) with a 29.6% GAAP operating margin, 146% FCF conversion, $7.1B of net cash and capex under 1% of revenue. Q2 FY2027 revenue grew 17.6% and guidance was raised, but the stock trades at about 50x trailing GAAP earnings after doubling from its April 2026 low.",
+    quarterYoY: { period: "Q3 FY2027 (Oct 2026)", growth: 17.5 },
+    blurb: "Veeva Systems sells cloud applications, data and AI agents to the global life sciences industry, led by Vault CRM and its R&D and Quality suites. Revenue was $3.20B in FY2026 (+16.3%) with a 29.6% GAAP operating margin, 146% FCF conversion, $7.6B of net cash and capex under 1% of revenue. Q3 FY2027 revenue grew 17.5% and guidance was raised again, but Q4 guidance implies growth slowing to about 14% and the stock trades at about 43x trailing GAAP earnings.",
     file: "companies/veeva-systems.html"
   },
 
@@ -3818,12 +3819,12 @@ const COMPANIES = [
     subIndustry: "Jewellery Retail",
     tags: ["Jewellery", "Share Buybacks", "Net Cash"],
     dateFeatured: "2026-11-16",
-    price: "$113.98",
+    price: "$93.63",
     score: "7 / 14",
-    martinero: 45,
+    martinero: 50,
     momentum: { status: "accelerating", recent: 1.6, prior: -6.5 },
-    quarterYoY: { period: "Q2 FY2027 (Jul 2026)", growth: -0.5 },
-    blurb: "Signet is the world's largest specialty diamond-jewellery retailer (Kay, Zales, Jared, Blue Nile, H.Samuel), with about 2,500 stores in the US, Canada and the UK. Revenue is 13% below the FY2022 peak, but cost cuts and buybacks (share count down about a third) have rebuilt earnings. Q2 FY2027 same-store sales rose 2.2% and adjusted operating income rose 25%, and the company has no financial debt.",
+    quarterYoY: { period: "Q3 FY2027 (Oct 2026)", growth: -3.3 },
+    blurb: "Signet is the world's largest specialty diamond-jewellery retailer (Kay, Zales, Jared, Blue Nile, H.Samuel), with about 2,500 stores in the US, Canada and the UK. Q3 FY2027 sales fell 3.3% as bridal demand weakened, while adjusted operating income rose 55% to $49.6M, helped by about $21M of tariff refunds. There is no financial debt, the share count is down about a third since FY2022, and the shares trade at ~9.7x trailing GAAP earnings.",
     file: "companies/signet-jewelers.html"
   },
 
@@ -3980,12 +3981,12 @@ const COMPANIES = [
     subIndustry: "Connected Operations / Fleet Telematics & IoT Software",
     tags: ["Software", "IoT", "Fleet telematics", "AI", "Founder-led", "Dual-class"],
     dateFeatured: "2026-11-26",
-    price: "$39.43",
+    price: "$43.50",
     score: "7 / 14",
-    martinero: 60,
+    martinero: 59,
     momentum: { status: "decelerating", recent: 29.6, prior: 33.3 },
-    quarterYoY: { period: "Q2 FY2027", growth: 29.9 },
-    blurb: "Samsara sells a subscription Connected Operations Platform (fleet telematics, AI dashcams and video safety, equipment and asset monitoring, IoT sensors) to transportation, construction, field services, utilities and other physical-operations customers. ARR reached $2.125B (+30%) in Q2 FY2027, and the company has been GAAP net profitable for four straight quarters, though GAAP operating margin is only about 1%. The founders control about 78% of votes through ten-vote Class B shares.",
+    quarterYoY: { period: "Q3 FY2027", growth: 30.1 },
+    blurb: "Samsara sells a subscription Connected Operations Platform (fleet telematics, AI dashcams and video safety, equipment and asset monitoring, IoT sensors) to transportation, construction, field services, utilities and other physical-operations customers. ARR reached $2.263B (+30%) in Q3 FY2027, and GAAP operating margin jumped to 8.3% in the fifth straight quarter of GAAP net profit, though it is only 3.4% over twelve months. The founders control about 78% of votes through ten-vote Class B shares.",
     file: "companies/samsara.html"
   },
 
@@ -4257,6 +4258,60 @@ const COMPANIES = [
     quarterYoY: { period: "Q3 2026", growth: 27.7 },
     blurb: "Vistra is a Texas-based integrated power company with a large competitive retail electricity business (TXU Energy) and a gas, nuclear, coal, solar and battery fleet across ERCOT and PJM. Q3 2026 revenue rose 27.7% and Ongoing Operations adjusted EBITDA rose about 50% to $2.38B, while GAAP results swing with unrealized hedge gains (+$559m in Q3). Net debt is ~$19B (~2.5x EBITDA) and the Cogentrix gas-plant acquisition closed in October 2026.",
     file: "companies/vistra.html"
+  },
+
+  {
+    slug: "ge-vernova",
+    name: "GE Vernova Inc.",
+    ticker: "NYSE: GEV",
+    sector: "Power Generation & Grid Equipment",
+    industry: "Industrials",
+    subIndustry: "Power Generation & Grid Equipment",
+    tags: ["Gas Turbines", "Data Center Power", "Grid Equipment", "Wind Power", "GE Spin-off"],
+    dateFeatured: "2026-12-28",
+    price: "$813.74",
+    score: "9 / 14",
+    martinero: 69,
+    momentum: { status: "accelerating", recent: 9.0, prior: 5.1 },
+    quarterYoY: { period: "Q3 2026", growth: 26.8 },
+    blurb: "GE Vernova, spun off from General Electric in April 2024, makes gas turbines, grid equipment and wind turbines. Q3 2026 revenue rose 26.8% (18% organic), backlog reached $197B and gas equipment under contract hit 122 GW, while Wind has lost money every year since FY2022. It holds $12.6B of net cash, but customer advances drive its cash flow, and its trailing P/E of about 21x is flattered by the Prolec GE gain and a tax benefit (about 34.5x forward).",
+    file: "companies/ge-vernova.html"
+  },
+
+  {
+    slug: "teradyne",
+    name: "Teradyne, Inc.",
+    ticker: "NASDAQ: TER",
+    sector: "Semiconductor Test Equipment",
+    industry: "Semiconductors",
+    subIndustry: "Semiconductor Test Equipment",
+    tags: ["Semiconductors", "AI", "Test Equipment", "Robotics", "Buybacks"],
+    dateFeatured: "2026-12-29",
+    price: "$228.06",
+    score: "8 / 14",
+    martinero: 54,
+    momentum: { status: "accelerating", recent: 13.1, prior: 5.4 },
+    quarterYoY: { period: "Q3 2026", growth: 69.8 },
+    blurb: "Teradyne is the strong #2 in semiconductor test equipment behind Advantest and also owns Universal Robots and MiR. Q3 2026 revenue rose 69.8% to $1,306m on AI compute and memory demand, but FY2025 was still below the FY2021 cyclical peak, so all three four-year growth rates are negative. The shares trade at 26.2x trailing GAAP earnings, against a five-year year-end average of 36.7x.",
+    file: "companies/teradyne.html"
+  },
+
+  {
+    slug: "lockheed-martin",
+    name: "Lockheed Martin Corporation",
+    ticker: "NYSE: LMT",
+    sector: "Aerospace & Defense",
+    industry: "Aerospace & Defense",
+    subIndustry: "Defense Prime Contractor",
+    tags: ["Defense", "Aerospace", "Missiles & Munitions", "US Defense Budget", "Dividend growth"],
+    dateFeatured: "2026-12-30",
+    price: "$627.32",
+    score: "6 / 14",
+    martinero: 49,
+    momentum: { status: "steady", recent: 5.6, prior: 5.1 },
+    quarterYoY: { period: "Q3 2026", growth: 11.3 },
+    blurb: "Lockheed Martin is the world's largest arms producer by revenue, with the F-35 at 27% of 2025 sales and the U.S. Government at 72%. Seven-year PAC-3 and THAAD awards lifted backlog to a record $292.0B and Q3 2026 sales rose 11.3%, but program losses in 2024 and 2025 left FY2025 operating profit and free cash flow below FY2021. The shares trade at 22.3x trailing GAAP earnings, against a five-year year-end average of 19.8x.",
+    file: "companies/lockheed-martin.html"
   },
 
   // Add the next company below this line, as a new {...} block ⬇
