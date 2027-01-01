@@ -4314,6 +4314,24 @@ const COMPANIES = [
     file: "companies/lockheed-martin.html"
   },
 
+  {
+    slug: "nike",
+    name: "NIKE, Inc.",
+    ticker: "NYSE: NKE",
+    sector: "Athletic Footwear & Apparel",
+    industry: "Consumer Discretionary",
+    subIndustry: "Athletic Footwear & Apparel",
+    tags: ["Sportswear", "Footwear", "Turnaround", "Tariffs", "China Exposure", "Dividend"],
+    dateFeatured: "2027-01-01",
+    price: "$32.44",
+    score: "8 / 14",
+    martinero: 46,
+    momentum: { status: "accelerating", recent: 0.2, prior: -9.8 },
+    quarterYoY: { period: "Q2 FY2027", growth: -11.3 },
+    blurb: "Nike is the world's largest seller of athletic footwear and apparel, with 22.9% of global sports footwear in 2025, down about three points in a year (Euromonitor, via Reuters). Under CEO Elliott Hill it is cutting supply and resetting Sportswear, Jordan and China: Q2 FY2027 sales fell 11.3% and FY2027 guidance is for a high-single-digit decline. The 16.9x trailing P/E is flattered by a $986m expected tariff recovery; the forward P/E is 27.7x.",
+    file: "companies/nike.html"
+  },
+
   // Add the next company below this line, as a new {...} block ⬇
 
 ];
