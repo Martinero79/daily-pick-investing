@@ -87,7 +87,8 @@ const COMPANIES = [
     momentum: { status: "accelerating", recent: 66.7, prior: 23.9 },  // revenue growth, most recent FY vs prior FY (non-scored)
     quarterYoY: { period: "Q4 FY2026", growth: 96.7 },  // latest reported quarter revenue YoY (non-scored, separate from annual trend)
     blurb: "Diversified semiconductor and enterprise software conglomerate: custom AI accelerators and networking alongside VMware virtualization. FY2026 revenue rose 67% to $106.5B with a 51.4% operating margin, and Q4 AI semiconductor revenue jumped 245% to $22.3B. It clears the growth, margin, ROIC and balance-sheet bars comfortably; the misses are market concentration, thin insider ownership, a P/E still above its own average and a share count 15% higher since FY2022.",
-    file: "companies/broadcom.html"
+    file: "companies/broadcom.html",
+    personalNote: "I used to own Broadcom and sold it in 2026. Not because I lost faith: I still believe in the company and plan to buy it again. So read this dashboard knowing that I like the business."
   },
 
   {
@@ -773,7 +774,7 @@ const COMPANIES = [
     blurb: "Dominant IT-workflow platform with about 44% of the ITSM market, 11/14 criteria met and a Martinero Index of 77. Q3 2026 revenue was a record $4.11B (+20.5% YoY), GAAP operating margin fell to 9.4% on acquisition amortization and stock comp, and ROIC is now below WACC. Full-year subscription guidance and the free-cash-flow margin target were raised. The shares fell 27% on Oct 29 on a slower Q4 cRPO guide (18.5%) and AI-disruption fears, and are down about 46% over 52 weeks at $87.61 (63x trailing P/E, 19.3x forward, PEG 0.79).",
     file: "companies/now.html",
     personalNote: "ServiceNow is the one I actually own — and the one where I walked straight into the exact trap this dashboard now flags for everyone else. I bought in on the growth story: five years of 20%+ revenue growth, accelerating rather than decelerating, real booked AI contract value rather than a projection. All of that is still true and still good. What I didn't weigh carefully enough going in was valuation — the 'Met' checkmark on entry multiple here means 90.4x is cheaper than ServiceNow's own unusually rich history, not that it's cheap outright, and a PEG north of 4x on trailing growth says the same thing more bluntly. I'm not selling. I still believe in the business, and I'd rather ride out a multiple correction — if one comes — than sell a company I think is genuinely well run. But if you're scanning this dashboard and reading 'Met' as 'cheap,' don't — I made close to that exact mistake myself, and I'd rather you learn it from my dashboard than from your own portfolio.",
-    noteUpdate: "Q3 2026 is in: revenue $4.11B (+20.5%). The shares fell about 27% on 29 Oct on a slower Q4 cRPO guide (18.5%) and AI-disruption fears, and the stock now sits near $87.61 at about 63x trailing earnings and 19x forward (PEG about 0.8). ROIC (8.5%) is now below the cost of capital (9.0%), so the Martinero Index is 77, down from 79.",
+    noteUpdate: "January 2027: I have since sold my ServiceNow shares. I still believe in the company and plan to buy it again. The valuation lesson above still stands. Q3 2026 is in: revenue $4.11B (+20.5%). The shares fell about 27% on 29 Oct on a slower Q4 cRPO guide (18.5%) and AI-disruption fears, and the stock now sits near $87.61 at about 63x trailing earnings and 19x forward (PEG about 0.8). ROIC (8.5%) is now below the cost of capital (9.0%), so the Martinero Index is 77, down from 79.",
   },
 
   {
