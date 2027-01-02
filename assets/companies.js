@@ -4332,6 +4332,24 @@ const COMPANIES = [
     file: "companies/nike.html"
   },
 
+  {
+    slug: "vertex",
+    name: "Vertex Pharmaceuticals",
+    ticker: "NASDAQ: VRTX",
+    sector: "Biopharmaceuticals",
+    industry: "Biotechnology",
+    subIndustry: "Cystic Fibrosis & Specialty Biotech",
+    tags: ["Near-Monopoly", "Cystic Fibrosis", "Gene Editing", "Pain", "Kidney Disease", "Net Cash"],
+    dateFeatured: "2027-01-02",
+    price: "$512.51",
+    score: "7 / 14",
+    martinero: 62,
+    momentum: { status: "decelerating", recent: 8.9, prior: 11.7 },
+    quarterYoY: { period: "Q3 2026", growth: 11.8 },
+    blurb: "The clear leader in cystic fibrosis medicines, which still bring in 95% of sales, now expanding into gene editing (Casgevy), pain (Journavx), rare endocrine diseases (Crinetics) and kidney disease. Q3 2026 revenue rose 11.8% to $3.44B, and the company still has net cash after the $10B Crinetics purchase. It scores well on margin, market position, ROIC and balance sheet; it misses on growth rates, cash conversion, gross-margin trend, insider ownership and a P/E above its own average.",
+    file: "companies/vertex.html"
+  },
+
   // Add the next company below this line, as a new {...} block ⬇
 
 ];
